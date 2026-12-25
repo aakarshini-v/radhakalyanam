@@ -2,7 +2,6 @@
 
 App for the 33rd Radha Kalyanam, Thiruvanaikoil, 9 and 10 January 2027.
 Live app: https://aakarshini-v.github.io/radhakalyanam/
-Install page to share: https://aakarshini-v.github.io/radhakalyanam/install/
 Sample version: https://aakarshini-v.github.io/radhakalyanam/live/?preview
 
 There is no sign-in, and visitors cannot add or change anything in this app.

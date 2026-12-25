@@ -67,14 +67,10 @@ a{color:var(--red)}
 /* header: red with a white kolam */
 header{background:var(--red);color:#fff;overflow:hidden;position:relative}
 header .wrap{position:relative;padding-top:26px;padding-bottom:30px;min-height:176px}
-.top{margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
 .tamil{font:700 20px/1.4 var(--display)}
-.side{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:stretch;gap:8px}
-.inst{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:4px 12px;border:2px solid #fff;border-radius:8px;background:var(--red);color:#fff;font-weight:600;font-size:15px}
-.inst svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-body.inner .inst{display:none}
-.switch{display:flex;background:#fff;border-radius:8px;padding:3px}
-.switch button{flex:1;border:0;background:none;color:var(--red);font-weight:600;font-size:15px;min-height:38px;padding:0 11px;border-radius:6px}
+.switch{display:flex;flex:none;margin-left:auto;background:#fff;border-radius:8px;padding:3px}
+.switch button{border:0;background:none;color:var(--red);font-weight:600;font-size:15px;min-height:38px;padding:0 11px;border-radius:6px}
 .switch button[aria-pressed=true]{background:var(--beige-deep);color:var(--red-deep)}
 html[lang=ta] h1{font-size:clamp(30px,8.2vw,54px);line-height:1.3}
 html[lang=ta] nav button{font-size:13.5px}
@@ -122,7 +118,7 @@ html[lang=ta] .slip th,html[lang=ta] .slip td:first-child{font-size:14px}
 .slip tfoot td{font-weight:700;font-size:19px;color:#fff;background:var(--red);border:0}
 body.inner header .wrap{min-height:0;padding-top:12px;padding-bottom:12px}
 body.inner .yr,body.inner .kolam,body.inner .when,body.inner .tamil{display:none}
-body.inner .top{margin:0;position:absolute;right:18px;top:10px}
+body.inner .top{position:absolute;right:18px;top:10px}
 body.inner h1{font-size:19px;line-height:1.3;margin:9px 0;max-width:calc(100% - 142px)}
 
 /* saman */
@@ -240,8 +236,7 @@ section>h2,#slipPage h2{margin-bottom:12px}
 <header><div class="wrap">
   <svg class="kolam" id="kolam" viewBox="0 0 300 300" aria-hidden="true"></svg>
   <div class="top"><p class="tamil" lang="ta">ஸ்ரீ ராதா கல்யாணம்</p>
-    <div class="side"><div class="switch" role="group" aria-label="Language / மொழி"><button data-lang="ta" lang="ta">தமிழ்</button><button data-lang="en" lang="en">English</button></div>
-      <button class="inst" id="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></svg><span data-t="install"></span></button></div></div>
+    <div class="switch" role="group" aria-label="Language / மொழி"><button data-lang="ta" lang="ta">தமிழ்</button><button data-lang="en" lang="en">English</button></div></div>
   <h1><span class="yr" data-t="yr"></span> <span data-t="title"></span></h1>
   <p class="when" data-t="place"></p>
 </div></header>
@@ -320,7 +315,7 @@ let data=null,shown=15,ready=DEMO,folder=null,photos=[],lbi=0;
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
 en:{yr:'33rd',title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip:'{d} Unchavruthi Samarpanam',sAll:'Total collections',sNote:'Note',sCount:'Count',sAmt:'Amount',sCoins:'Coins',sCash:'Cash total',sTotal:'Total',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
- install:'Install app',installed:'The app is now on your Home Screen.',programme:'Programme',gallery:'Gallery',fUv:'{d} Unchavruthi',fRk:'Radha Kalyanam',fP:'{n} photos',fP1:'1 photo',fV:'{n} videos',fV1:'1 video',fSoon:'Photos will be added soon.',latest:'Latest updates',older:'Show older updates',
+ programme:'Programme',gallery:'Gallery',fUv:'{d} Unchavruthi',fRk:'Radha Kalyanam',fP:'{n} photos',fP1:'1 photo',fV:'{n} videos',fV1:'1 video',fSoon:'Photos will be added soon.',latest:'Latest updates',older:'Show older updates',
  noSaman:'The unchavruthi saman list will be uploaded soon.',accLater:'These accounts will be uploaded later.',samanLeft:'{n} of {m} ready',
  now:'Happening now',relay:'Live relay',
  video:'Radha Kalyanam video',day:'Day',
@@ -334,7 +329,7 @@ en:{yr:'33rd',title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyan
  
  },
 ta:{yr:'33-ஆம் ஆண்டு',title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip:'{d} உஞ்சவ்ருத்தி ஸமர்ப்பணம்',sAll:'மொத்த வசூல்',sNote:'நோட்டு',sCount:'எண்ணிக்கை',sAmt:'தொகை',sCoins:'நாணயங்கள்',sCash:'ரொக்கம் மொத்தம்',sTotal:'மொத்தம்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
- install:'செயலியை நிறுவ',installed:'செயலி உங்கள் முகப்புத் திரையில் சேர்க்கப்பட்டது.',programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',fUv:'{d} உஞ்சவ்ருத்தி',fRk:'ராதா கல்யாணம்',fP:'{n} படங்கள்',fP1:'1 படம்',fV:'{n} வீடியோக்கள்',fV1:'1 வீடியோ',fSoon:'படங்கள் விரைவில் சேர்க்கப்படும்.',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
+ programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',fUv:'{d} உஞ்சவ்ருத்தி',fRk:'ராதா கல்யாணம்',fP:'{n} படங்கள்',fP1:'1 படம்',fV:'{n} வீடியோக்கள்',fV1:'1 வீடியோ',fSoon:'படங்கள் விரைவில் சேர்க்கப்படும்.',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
  noSaman:'உஞ்சவ்ருத்தி சாமான்கள் பட்டியல் விரைவில் பதிவேற்றப்படும்.',accLater:'இந்தக் கணக்குகள் பின்னர் பதிவேற்றப்படும்.',samanLeft:'{m}-இல் {n} தயார்',
  now:'இப்போது நடப்பது',relay:'நேரலை ஒளிபரப்பு',
  video:'ராதா கல்யாணம் வீடியோ',day:'நாள்',
@@ -537,15 +532,6 @@ $('lightbox').ontouchend=e=>{if(tx===null||photos.length<2)return;const d=e.chan
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)}
 
 /* ---------- start ---------- */
-/* ---------- install: one tap where the phone allows it, otherwise the page with the steps ---------- */
-(function(){
-  let ask=null;const b=$('install'),ua=navigator.userAgent;
-  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return; // already installed
-  b.hidden=!(/Android|iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1));
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false});
-  addEventListener('appinstalled',()=>{b.hidden=true;toast(t('installed'))});
-  b.onclick=()=>{if(!ask){location.href='install.html';return}ask.prompt();ask=null}; // a prompt can be used only once
-})();
 $('demo').hidden=!DEMO;setLang(lang);if(mustAsk){const ask=()=>$('ask').showModal();if($('splash')&&!$('splash').classList.contains('out'))addEventListener('splashend',ask,{once:true});else ask();}go(location.hash.slice(1));
 load();
 if(!DEMO){(function tick(){setTimeout(async()=>{if(!document.hidden)await load();tick()},25000+Math.random()*10000)})();
