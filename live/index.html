@@ -78,6 +78,9 @@ nav button{flex:1 1 auto;background:none;border:0;border-top:4px solid transpare
 html[lang=ta] nav button{font-size:13px}
 nav button[aria-current=page]{color:var(--red);border-top-color:var(--red)}
 .gap{margin-top:30px}
+.slipH{font-size:18px;font-weight:700;margin-bottom:8px}
+.slip{max-width:420px;margin-bottom:16px;border:1px solid var(--line)}
+.slip img{width:100%;height:auto}
 body.inner header .wrap{min-height:0;padding-top:12px;padding-bottom:12px}
 body.inner .kolam,body.inner .when,body.inner .tamil{display:none}
 body.inner .top{position:absolute;right:18px;top:10px}
@@ -202,7 +205,6 @@ section>h2{margin-bottom:12px}
     <h2 data-t="latest"></h2>
     <ul class="feed" id="feed"></ul>
     <button class="btn" id="more" hidden data-t="older"></button>
-    <div class="under"><button class="btn main" id="share" data-t="share"></button></div>
   </section>
 
   <section id="live" hidden>
@@ -217,8 +219,11 @@ section>h2{margin-bottom:12px}
   <section id="gallery" hidden><h2 data-t="gallery"></h2><div class="grid" id="grid"></div></section>
 
   <section id="accounts" hidden>
-    <h2 data-t="rk"></h2><div id="rkacc"></div>
-    <h2 class="gap" data-t="uv"></h2><div id="uvacc"></div>
+    <h2 data-t="uv"></h2>
+    <h3 class="slipH" data-t="slip1"></h3>
+    <button class="pic slip" id="slip1" data-photo="photos/unchavruthi-accounts-2026-12-13.jpg"><img src="photos/unchavruthi-accounts-2026-12-13.jpg" width="850" height="1100" loading="lazy" alt="500 x 35 = 17,500; 200 x 13 = 2,600; 100 x 50 = 5,000; 50 x 32 = 1,600; 20 x 4 = 80; 10 x 12 = 120; coins 50. Cash 26,950. GPay 501. Total 27,451."></button>
+    <div id="uvacc"></div>
+    <h2 class="gap" data-t="rk"></h2><div id="rkacc"></div>
     <h2 class="gap" data-t="samanH"></h2><div id="saman"></div>
   </section>
 
@@ -248,8 +253,8 @@ let data=null,shown=15,ready=DEMO,photos=[],lbi=0;
 
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
-en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
- programme:'Programme',gallery:'Gallery',share:'Share on WhatsApp',latest:'Latest updates',older:'Show older updates',
+en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip1:'From Unchavruthi, 13/12/2026',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
+ programme:'Programme',gallery:'Gallery',latest:'Latest updates',older:'Show older updates',
  noSaman:'The saman list will appear here soon.',accNote:'The accounts are in the organisers\u2019 Google Sheet. It opens only for people the sheet is shared with.',accSoon:'The accounts link will open here soon.',accOpen:'Open the accounts',samanLeft:'{n} of {m} ready',
  now:'Happening now',relay:'Live relay',
  video:'Radha Kalyanam video',day:'Day',
@@ -259,11 +264,11 @@ en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam account
  relayOn:'The live relay is on',watch:'Watch the relay',next:'Next: ',finished:'Finished',
  noUp:'Updates will appear here as the event unfolds.',noProg:'The programme will be posted here soon.',noPhoto:'Photos will appear here during the event.',
  niv:'Nivedhyam',photo:'Radha Kalyanam photo',open:'Open photo',of:'{a} of {b}',
- shareText:'33rd Sri Radha Kalyanam, Thiruvanaikoil, 9 and 10 January 2027. Watch the live relay, updates and photos here: ',
+ 
  
  },
-ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
- programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',share:'WhatsApp-இல் பகிர',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
+ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip1:'உஞ்சவ்ருத்தியிலிருந்து, 13/12/2026',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
+ programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
  noSaman:'சாமான் பட்டியல் விரைவில் இங்கே தோன்றும்.',accNote:'கணக்குகள் ஒருங்கிணைப்பாளர்களின் Google Sheet-இல் உள்ளன. அது பகிரப்பட்டவர்களுக்கு மட்டுமே திறக்கும்.',accSoon:'கணக்கு இணைப்பு விரைவில் இங்கே தோன்றும்.',accOpen:'கணக்கைத் திறக்க',samanLeft:'{m}-இல் {n} தயார்',
  now:'இப்போது நடப்பது',relay:'நேரலை ஒளிபரப்பு',
  video:'ராதா கல்யாணம் வீடியோ',day:'நாள்',
@@ -274,7 +279,7 @@ ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திர�
  relayOn:'நேரலை நடைபெறுகிறது',watch:'நேரலையைக் காண',next:'அடுத்து: ',finished:'நிறைவடைந்தது',
  noUp:'விழாவின் செய்திகள் இங்கே தோன்றும்.',noProg:'நிகழ்ச்சி நிரல் விரைவில் இங்கே வெளியிடப்படும்.',noPhoto:'விழாவின் படங்கள் இங்கே தோன்றும்.',
  niv:'நைவேத்யம்',photo:'ராதா கல்யாணம் படம்',open:'படத்தைத் திறக்க',of:'{a} / {b}',
- shareText:'33-ஆம் ஆண்டு ஸ்ரீ ராதா கல்யாணம், திருவானைக்கோவில், ஜனவரி 9 & 10, 2027. நேரலை, செய்திகள் மற்றும் படங்களை இங்கே காணுங்கள்: ',
+ 
  
  }
 };
@@ -413,8 +418,8 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.d
   try{if(location.hash.slice(1)!==p)history.pushState(null,'','#'+p)}catch(x){}go(p);scrollTo(0,0);};
 addEventListener('popstate',()=>go(location.hash.slice(1)));
 $('more').onclick=()=>{shown+=15;drawFeed()};
-$('share').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(t('shareText')+location.href.split(/[?#]/)[0]),'_blank','noopener');
 
+$('slip1').onclick=()=>openLb([{photo:$('slip1').dataset.photo,caption:t('slip1')}],0);
 function openLb(list,i){photos=list;lbi=i;showLb();$('lightbox').showModal()}
 function showLb(){const p=photos[lbi],v=p.type==='video';$('lbimg').hidden=v;$('lbvid').hidden=!v;
   $('lbvid').replaceChildren(...(!v?[]:[/^data:/.test(p.photo)?el('video',{src:p.photo,controls:'',playsinline:''}):el('iframe',{src:`https://drive.google.com/file/d/${encodeURIComponent(p.photo)}/preview`,title:p.caption||t('video'),allow:'autoplay; fullscreen',allowfullscreen:''})]));
