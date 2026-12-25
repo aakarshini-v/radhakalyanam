@@ -1,6 +1,7 @@
 {
-  "name": "Radha Kalyanam Live",
+  "name": "33rd Sri Radha Kalyanam",
   "short_name": "Radha Kalyanam",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
