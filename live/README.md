@@ -41,10 +41,14 @@ Open the app and choose **Organiser sign in** at the bottom of the first page. F
 - post an update, with or without a photo
 - mark what is happening now
 - paste the YouTube link and show or hide the relay
-- add photos to the Unchavruthi gallery, or remove a photo or update
+- remove a photo, video or update
 - add entries to either accounts page, and add or tick off saman
 
 Devotees see changes within about a minute, without reloading.
+
+## The gallery
+Anyone who opens the app can add photos and videos (up to 30 MB each) under **Unchavruthi > Gallery**. They appear straight away and are kept in the "Radha Kalyanam photos" folder in your Google Drive, so they use your Drive space. Organisers who are signed in can remove any of them.
+The first photos are in `live/photos/` and are listed in `PHOTOS` near the top of `live/index.html`.
 
 ## If you change Code.gs later
 Choose **Deploy > Manage deployments > Edit > New version**. This keeps the same link. A "New deployment" makes a different link.

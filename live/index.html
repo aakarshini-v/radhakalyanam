@@ -21,6 +21,8 @@
    While it is empty, the app opens with nothing posted yet.
    Add ?preview to the address to see sample content.        */
 const API_URL = "";
+// Photos kept with the app itself, shown after the ones people upload.
+const PHOTOS = [1,2,3,4,5].map(n => ({photo:`photos/unchavruthi-${n}.jpg`, caption:""}));
 const SIGNUP_LINK = "https://aakarshini-v.github.io/radha-kalyanam-nivedhyam/";
 /* ========================================================== */
 </script>
@@ -160,6 +162,13 @@ html[lang=ta] .tile{font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover}
 .grid .del{display:block}
+.grid .pic{position:relative;aspect-ratio:1}
+.grid .vid:after{content:"";position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.500v11l9-5.500z' fill='%23fff'/%3E%3C/svg%3E") center/30px no-repeat}
+.upload{background:var(--beige);border-radius:10px;padding:16px;margin:0 0 18px;max-width:620px}
+.upload h3{font:700 20px/1.3 var(--display);color:var(--red);margin-bottom:4px}
+.upload p{color:var(--quiet);font-size:15.5px;margin-bottom:12px}
+.upload label{display:block;font-weight:600;margin-bottom:12px}
+.upload input{display:block;width:100%;min-height:48px;margin-top:4px;border:1.5px solid #B99A69;border-radius:8px;background:#fff;padding:9px 12px;font-weight:400}
 
 #lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;color:#fff}
 #lightbox::backdrop{background:rgba(35,8,16,.95)}
@@ -168,6 +177,7 @@ html[lang=ta] .tile{font-size:18px}
 .lb .bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .lb p{text-align:center;padding:8px;min-height:40px}
 .lb .imgbox{min-height:0}
+.lb iframe,.lb video{width:100%;height:100%;border:0;background:#000}
 
 .org{max-width:620px}
 .org form,.org .box,.entry{border-top:1px solid var(--line);padding:18px 0}
@@ -245,7 +255,12 @@ html[lang=ta] .tile{font-size:18px}
   <section id="unchavruthi" hidden>
     <h2 data-t="uv"></h2><div id="uvbox"></div>
     <div class="tabs" role="tablist" data-tabs="unchavruthi"><button role="tab" data-sub="gallery" data-t="gallery"></button><button role="tab" data-sub="uvacc" data-t="accounts"></button><button role="tab" data-sub="saman" data-t="saman"></button></div>
-    <div id="gallery" role="tabpanel"><div class="grid" id="grid"></div></div>
+    <div id="gallery" role="tabpanel">
+      <form class="upload" id="fPhotos"><h3 data-t="addH"></h3><p id="upNote"></p>
+        <div id="upFields"><label><span data-t="photos"></span><input type="file" name="photos" accept="image/*,video/*" multiple required></label>
+        <label><span data-t="cap"></span><input name="caption" maxlength="140"></label>
+        <button class="btn main" data-t="add"></button></div></form>
+      <div class="grid" id="grid"></div></div>
     <div id="uvacc" role="tabpanel"></div>
     <div id="saman" role="tabpanel"></div>
   </section>
@@ -272,10 +287,6 @@ html[lang=ta] .tile{font-size:18px}
         <label><span data-t="yt"></span><input name="link" type="url" inputmode="url" placeholder="https://youtube.com/live/..."></label>
         <label class="check"><input type="checkbox" name="on"> <span data-t="relayShow"></span></label>
         <button class="btn main" data-t="relaySave"></button></form>
-      <form id="fPhotos"><h3 data-t="addH"></h3>
-        <label><span data-t="photos"></span><input type="file" name="photos" accept="image/*" multiple required></label>
-        <label><span data-t="cap"></span><input name="caption" maxlength="140"></label>
-        <button class="btn main" data-t="add"></button></form>
       <div class="box"><h3 data-t="remH"></h3>
         <p class="hint" data-t="remHint"></p>
         <button class="btn" id="logout" data-t="signout"></button></div>
@@ -285,7 +296,7 @@ html[lang=ta] .tile{font-size:18px}
 
 <dialog id="lightbox" aria-label="Photo"><div class="lb">
   <div class="bar"><button class="btn" data-lb="close" data-t="close"></button><span id="lbn"></span></div>
-  <div class="imgbox"><img id="lbimg" alt=""></div>
+  <div class="imgbox"><img id="lbimg" alt=""><div id="lbvid" style="height:100%" hidden></div></div>
   <div><p id="lbcap"></p><div class="bar"><button class="btn" data-lb="prev" data-t="prev"></button><button class="btn" data-lb="next" data-t="nextB"></button></div></div>
 </div></dialog>
 <dialog id="ask" aria-label="Language / மொழி"><div class="in">
@@ -310,7 +321,7 @@ en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',home:'Home',rk:'Radha Kaly
  programme:'Programme',gallery:'Gallery',share:'Share on WhatsApp',latest:'Latest updates',older:'Show older updates',
  orgLink:'Organiser sign in',lockT:'Only organisers can see this. Sign in with the organiser passcode.',received:'Received',spent:'Spent',balance:'Balance',noAcc:'No entries yet.',addEntry:'Add an entry',type:'Type',amount:'Amount (₹)',details:'Details (from whom, or for what)',date:'Date',saveEntry:'Add entry',okEntry:'Entry added',addSaman:'Add an item',samanItem:'Item',samanQty:'Quantity (optional)',samanWho:'Who is bringing it (optional)',saveSaman:'Add item',noSaman:'No items yet.',samanLeft:'{n} of {m} ready',eAmount:'Enter an amount above zero.',eDetails:'Write what the entry is for.',eItem:'Write the item name.',org:'Organiser',pass:'Passcode',signin:'Sign in',postH:'Post an update',what:'What is happening?',whatTa:'The same update in Tamil (optional)',photoOpt:'Photo (optional)',post:'Post update',
  now:'Happening now',nowHint:'Everything before the chosen item is marked as finished.',item:'Programme item',setNow:'Set as happening now',relay:'Live relay',yt:'YouTube link',relayShow:'Show the relay to everyone',relaySave:'Save relay',
- addH:'Add photos to the gallery',photos:'Photos',day:'Day',cap:'Caption (optional)',add:'Add photos',remH:'Remove something',remHint:'While you are signed in, a Remove button appears under each update, photo, account entry and saman item.',signout:'Sign out',
+ addH:'Add your photos and videos',photos:'Photos or videos',upNote:'Everyone who opens this app can see what you add. Each video can be up to 30 MB.',upSoon:'Uploads will open here soon.',eBig:'This video is over 30 MB. Please choose a shorter one: ',eKind:'Only photos and videos can be added: ',video:'Radha Kalyanam video',day:'Day',cap:'Caption (optional)',add:'Add to gallery',remH:'Remove something',remHint:'While you are signed in, a Remove button appears under each update, photo, account entry and saman item.',signout:'Sign out',
  close:'Close',prev:'Previous',nextB:'Next',day1:'Day 1, Saturday 9 January',day2:'Day 2, Sunday 10 January',
  stale:'Not able to refresh just now. Showing the last update received.',noload:'Not able to load yet. Check your internet connection; trying again shortly.',
  newUp:'New update: ',photoAdded:'photo added',justNow:'Just now',minAgo:'{n} min ago',remove:'Remove',sure:'Tap again to remove',removed:'Removed',
@@ -319,12 +330,12 @@ en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',home:'Home',rk:'Radha Kaly
  niv:'Nivedhyam',photo:'Radha Kalyanam photo',open:'Open photo',of:'{a} of {b}',
  shareText:'33rd Sri Radha Kalyanam, Thiruvanaikoil, 9 and 10 January 2027. Watch the live relay, updates and photos here: ',
  eSheet:'Connect the Google Sheet first. The steps are in the README.',eNet:'Could not reach the sheet. Check your internet and try again.',eAny:'That did not work. Please try again.',ePass:'That passcode is not right.',eEmpty:'Write a line or choose a photo first.',eProg:'Add the programme to the sheet first.',eLink:'Paste the link first.',ePhoto:'This photo could not be read. Try a JPG or a screenshot of it: ',
- bSign:'Signing in...',bPost:'Posting...',bSave:'Saving...',bAdd:'Adding...',bAddN:'Adding {a} of {b}...',okSign:'Signed in',okDemo:'Preview: any passcode works here',okPost:'Update posted',okNow:'Now: ',okOn:'The relay is showing',okOff:'The relay is hidden',okPhotos:'Photos added: {n}',partPhotos:'Added {n}, then stopped. '},
+ bSign:'Signing in...',bPost:'Posting...',bSave:'Saving...',bAdd:'Adding...',bAddN:'Adding {a} of {b}...',okSign:'Signed in',okDemo:'Preview: any passcode works here',okPost:'Update posted',okNow:'Now: ',okOn:'The relay is showing',okOff:'The relay is hidden',okPhotos:'Added to the gallery: {n}',partPhotos:'Added {n}, then stopped. '},
 ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',home:'முகப்பு',rk:'ராதா கல்யாணம்',uv:'உஞ்சவ்ருத்தி',back:'முகப்பு',tLive:'நேரலை',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',saman:'சாமான்',when2:'ஜனவரி 9 & 10, 2027',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
  programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',share:'WhatsApp-இல் பகிர',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
  orgLink:'ஒருங்கிணைப்பாளர் உள்நுழைவு',lockT:'இதை ஒருங்கிணைப்பாளர்கள் மட்டுமே காண முடியும். கடவுச்சொல்லுடன் உள்நுழையவும்.',received:'வரவு',spent:'செலவு',balance:'இருப்பு',noAcc:'பதிவுகள் எதுவும் இல்லை.',addEntry:'புதிய பதிவு',type:'வகை',amount:'தொகை (₹)',details:'விவரம் (யாரிடமிருந்து / எதற்காக)',date:'தேதி',saveEntry:'பதிவைச் சேர்க்க',okEntry:'பதிவு சேர்க்கப்பட்டது',addSaman:'சாமான் சேர்க்க',samanItem:'பொருள்',samanQty:'அளவு (விருப்பம்)',samanWho:'கொண்டு வருபவர் (விருப்பம்)',saveSaman:'சேர்க்க',noSaman:'சாமான்கள் எதுவும் இல்லை.',samanLeft:'{m}-இல் {n} தயார்',eAmount:'சரியான தொகையை உள்ளிடவும்.',eDetails:'விவரத்தை எழுதவும்.',eItem:'பொருளின் பெயரை எழுதவும்.',org:'ஒருங்கிணைப்பாளர்',pass:'கடவுச்சொல்',signin:'உள்நுழைக',postH:'செய்தி பதிவிட',what:'என்ன நடக்கிறது? (ஆங்கிலம்)',whatTa:'அதே செய்தி தமிழில் (விருப்பம்)',photoOpt:'படம் (விருப்பம்)',post:'பதிவிடுக',
  now:'இப்போது நடப்பது',nowHint:'தேர்ந்தெடுத்த நிகழ்ச்சிக்கு முந்தையவை நிறைவடைந்ததாகக் காட்டப்படும்.',item:'நிகழ்ச்சி',setNow:'இப்போது நடப்பதாகக் காட்டுக',relay:'நேரலை ஒளிபரப்பு',yt:'YouTube இணைப்பு',relayShow:'நேரலையை அனைவருக்கும் காட்டுக',relaySave:'சேமிக்க',
- addH:'படங்களைச் சேர்க்க',photos:'படங்கள்',day:'நாள்',cap:'படக்குறிப்பு (விருப்பம்)',add:'படங்களைச் சேர்க்க',remH:'நீக்க',remHint:'நீங்கள் உள்நுழைந்திருக்கும்போது ஒவ்வொரு செய்தி மற்றும் படத்தின் கீழும் "நீக்கு" பொத்தான் தோன்றும்.',signout:'வெளியேறுக',
+ addH:'உங்கள் படங்கள், வீடியோக்களைச் சேர்க்க',photos:'படங்கள் அல்லது வீடியோக்கள்',upNote:'நீங்கள் சேர்ப்பதை இந்த செயலியைத் திறக்கும் அனைவரும் காணலாம். ஒரு வீடியோ 30 MB வரை இருக்கலாம்.',upSoon:'பதிவேற்றம் விரைவில் இங்கே தொடங்கும்.',eBig:'இந்த வீடியோ 30 MB-க்கு மேல் உள்ளது. சிறிய வீடியோவைத் தேர்ந்தெடுக்கவும்: ',eKind:'படங்கள், வீடியோக்களை மட்டுமே சேர்க்கலாம்: ',video:'ராதா கல்யாணம் வீடியோ',day:'நாள்',cap:'படக்குறிப்பு (விருப்பம்)',add:'சேர்க்க',remH:'நீக்க',remHint:'நீங்கள் உள்நுழைந்திருக்கும்போது ஒவ்வொரு செய்தி மற்றும் படத்தின் கீழும் "நீக்கு" பொத்தான் தோன்றும்.',signout:'வெளியேறுக',
  close:'மூடுக',prev:'முந்தையது',nextB:'அடுத்தது',day1:'முதல் நாள், சனி, ஜனவரி 9',day2:'இரண்டாம் நாள், ஞாயிறு, ஜனவரி 10',
  days:'இன்னும் {n} நாட்கள்',tomorrow:'நாளை ஆரம்பம்',today1:'இன்று முதல் நாள்',today2:'இன்று இரண்டாம் நாள்',over:'ராதே கிருஷ்ணா! படங்களைக் காணுங்கள்',
  stale:'இப்போது புதுப்பிக்க இயலவில்லை. கடைசியாகக் கிடைத்த தகவல் காட்டப்படுகிறது.',noload:'தகவலைப் பெற இயலவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்; மீண்டும் முயற்சிக்கிறோம்.',
@@ -334,7 +345,7 @@ ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திர�
  niv:'நைவேத்யம்',photo:'ராதா கல்யாணம் படம்',open:'படத்தைத் திறக்க',of:'{a} / {b}',
  shareText:'33-ஆம் ஆண்டு ஸ்ரீ ராதா கல்யாணம், திருவானைக்கோவில், ஜனவரி 9 & 10, 2027. நேரலை, செய்திகள் மற்றும் படங்களை இங்கே காணுங்கள்: ',
  eSheet:'முதலில் Google Sheet-ஐ இணைக்கவும். வழிமுறைகள் README-இல் உள்ளன.',eNet:'இணைக்க இயலவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',eAny:'இயலவில்லை. மீண்டும் முயற்சிக்கவும்.',ePass:'கடவுச்சொல் சரியில்லை.',eEmpty:'செய்தி அல்லது படத்தைச் சேர்க்கவும்.',eProg:'முதலில் Sheet-இல் நிகழ்ச்சிகளைச் சேர்க்கவும்.',eLink:'முதலில் இணைப்பைச் சேர்க்கவும்.',ePhoto:'இந்தப் படத்தைத் திறக்க இயலவில்லை. JPG படத்தை முயற்சிக்கவும்: ',
- bSign:'உள்நுழைகிறது...',bPost:'பதிவிடப்படுகிறது...',bSave:'சேமிக்கப்படுகிறது...',bAdd:'சேர்க்கப்படுகிறது...',bAddN:'{a} / {b} சேர்க்கப்படுகிறது...',okSign:'உள்நுழைந்துவிட்டீர்கள்',okDemo:'மாதிரி: எந்தக் கடவுச்சொல்லும் ஏற்கப்படும்',okPost:'செய்தி பதிவானது',okNow:'இப்போது: ',okOn:'நேரலை காட்டப்படுகிறது',okOff:'நேரலை மறைக்கப்பட்டது',okPhotos:'சேர்க்கப்பட்ட படங்கள்: {n}',partPhotos:'{n} சேர்க்கப்பட்டன, பிறகு நின்றது. '}
+ bSign:'உள்நுழைகிறது...',bPost:'பதிவிடப்படுகிறது...',bSave:'சேமிக்கப்படுகிறது...',bAdd:'சேர்க்கப்படுகிறது...',bAddN:'{a} / {b} சேர்க்கப்படுகிறது...',okSign:'உள்நுழைந்துவிட்டீர்கள்',okDemo:'மாதிரி: எந்தக் கடவுச்சொல்லும் ஏற்கப்படும்',okPost:'செய்தி பதிவானது',okNow:'இப்போது: ',okOn:'நேரலை காட்டப்படுகிறது',okOff:'நேரலை மறைக்கப்பட்டது',okPhotos:'சேர்க்கப்பட்டவை: {n}',partPhotos:'{n} சேர்க்கப்பட்டன, பிறகு நின்றது. '}
 };
 const asked=new URLSearchParams(location.search).get('lang');
 let lang=TEXT[asked]?asked:store.get('rk_lang'); // same key as the nivedhyam site, so the choice carries over
@@ -380,7 +391,7 @@ const demoPriv={rkAccounts:[{id:'r1',date:'2026-12-20',type:'in',details:'Sample
 function demoCall(b){ // same actions as Code.gs, kept in this tab only
   const now=new Date().toISOString(),id=String(Date.now())+Math.random();
   if(b.action==='update')demo.updates.unshift({id,time:now,text:b.text,textTa:b.textTa,photo:b.image||''});
-  if(b.action==='photo')demo.gallery.unshift({id,photo:b.image,caption:b.caption});
+  if(b.action==='guest')demo.gallery.unshift({id,photo:b.file,caption:b.caption,type:/^data:video/.test(b.file)?'video':''});
   if(b.action==='relay'){demo.settings.relayLink=b.link;demo.settings.relayOn=b.on?'yes':'no';}
   if(b.action==='now'){let hit=false;demo.programme.forEach(p=>{if(p.row===b.row){p.status='now';hit=true}else p.status=hit?'':'done';});}
   if(b.action==='account')demoPriv[b.kind].push({id,date:b.date,type:b.type,details:b.details,amount:b.amount});
@@ -426,7 +437,7 @@ function apply(d,mine){
 }
 
 /* ---------- drawing ---------- */
-const src=(p,w)=>/^(data:|https?:)/.test(p)?p:`https://drive.google.com/thumbnail?id=${encodeURIComponent(p)}&sz=w${w}`;
+const src=(p,w)=>/^(data:|https?:|photos\/)/.test(p)?p:`https://drive.google.com/thumbnail?id=${encodeURIComponent(p)}&sz=w${w}`;
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:live\/|embed\/|shorts\/|watch\?(?:.*&)?v=))([\w-]{11})/);return m?m[1]:'';}
 function when(iso){const d=new Date(iso);if(isNaN(d))return '';const m=Math.round((Date.now()-d)/6e4);
@@ -463,8 +474,11 @@ function drawProgramme(){
   })))):[el('p',{class:'empty'},t('noProg'))]));
 }
 function drawGallery(){
-  const list=data.gallery;
-  $('grid').replaceChildren(...(list.length?list.map((g,i)=>el('div',{},el('button',{class:'pic','aria-label':t('open')+(g.caption?': '+g.caption:''),onclick:()=>openLb(list,i)},el('img',{src:src(g.photo,480),alt:g.caption||t('photo'),loading:'lazy'})),removeBtn('gallery',g.id))):[el('p',{class:'empty',style:'grid-column:1/-1'},t('noPhoto'))]));
+  const list=[...data.gallery,...PHOTOS];
+  $('upNote').textContent=t(OFFLINE?'upSoon':'upNote');$('upFields').hidden=OFFLINE;
+  $('grid').replaceChildren(...list.map((g,i)=>{const v=g.type==='video';
+    return el('div',{},el('button',{class:'pic'+(v?' vid':''),'aria-label':t(v?'video':'open')+(g.caption?': '+g.caption:''),onclick:()=>openLb(list,i)},
+      v&&/^data:/.test(g.photo)?null:el('img',{src:src(g.photo,480),alt:g.caption||t(v?'video':'photo'),loading:'lazy',onerror:e=>e.target.remove()})),g.id?removeBtn('gallery',g.id):null)}));
 }
 function drawUv(){
   const s=data.settings,text=pick(s,'unchavruthi'),list=data.unchavruthi||[];
@@ -541,11 +555,14 @@ $('more').onclick=()=>{shown+=15;drawFeed()};
 $('share').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(t('shareText')+location.href.split(/[?#]/)[0]),'_blank','noopener');
 
 function openLb(list,i){photos=list;lbi=i;showLb();$('lightbox').showModal()}
-function showLb(){const p=photos[lbi];$('lbimg').src=src(p.photo,1600);$('lbimg').alt=p.caption||t('photo');$('lbcap').textContent=p.caption||'';$('lbn').textContent=photos.length>1?t('of',{a:lbi+1,b:photos.length}):'';
+function showLb(){const p=photos[lbi],v=p.type==='video';$('lbimg').hidden=v;$('lbvid').hidden=!v;
+  $('lbvid').replaceChildren(...(!v?[]:[/^data:/.test(p.photo)?el('video',{src:p.photo,controls:'',playsinline:''}):el('iframe',{src:`https://drive.google.com/file/d/${encodeURIComponent(p.photo)}/preview`,title:p.caption||t('video'),allow:'autoplay; fullscreen',allowfullscreen:''})]));
+  if(v)$('lbimg').removeAttribute('src');else $('lbimg').src=src(p.photo,1600);$('lbimg').alt=p.caption||t('photo');$('lbcap').textContent=p.caption||'';$('lbn').textContent=photos.length>1?t('of',{a:lbi+1,b:photos.length}):'';
   document.querySelectorAll('[data-lb=prev],[data-lb=next]').forEach(b=>b.hidden=photos.length<2);}
 const step=n=>{lbi=(lbi+n+photos.length)%photos.length;showLb()};
 $('lightbox').onclick=e=>{const a=e.target.dataset.lb;if(a==='close')$('lightbox').close();if(a==='prev')step(-1);if(a==='next')step(1)};
 $('lightbox').onkeydown=e=>{if(photos.length<2)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+$('lightbox').onclose=()=>$('lbvid').replaceChildren(); // stops a playing video
 let tx=null;$('lightbox').ontouchstart=e=>tx=e.touches.length===1?e.touches[0].clientX:null;
 $('lightbox').ontouchend=e=>{if(tx===null||photos.length<2)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)step(d<0?1:-1);tx=null};
 
@@ -559,6 +576,16 @@ async function shrink(file){ // phone photos are large: resize before upload
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82);
   }catch(e){throw new Error(t('ePhoto')+file.name)}finally{URL.revokeObjectURL(url)}
 }
+const MAX_VIDEO=30*1024*1024;
+async function guestFile(x){ // photos are made smaller; videos are sent as they are
+  if(/^video\//.test(x.type)||/\.(mp4|mov|webm|3gp)$/i.test(x.name)){
+    if(x.size>MAX_VIDEO)throw new Error(t('eBig')+x.name);
+    const type=x.type||'video/mp4';
+    return new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(`data:${type.split(';')[0]};base64,`+String(f.result).split(',')[1]);f.onerror=()=>no(new Error(t('ePhoto')+x.name));f.readAsDataURL(x)});
+  }
+  if(x.type&&!/^image\//.test(x.type))throw new Error(t('eKind')+x.name);
+  return shrink(x);
+}
 function onForm(id,busy,fn){const f=$(id);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent=t(busy);
   try{const m=await fn(f,b);if(m)toast(m)}catch(x){toast(x.message)}finally{b.disabled=false;b.textContent=t(b.dataset.t)}}}
 onForm('login','bSign',async f=>{code=f.code.value.trim();await send({action:'check'});signedIn=true;store.set('rk-code',DEMO?null:code);f.reset();draw();drawPriv();if(afterLogin){openTab(afterLogin);afterLogin=''}return t(DEMO?'okDemo':'okSign')});
@@ -568,7 +595,7 @@ onForm('fNow','bSave',async f=>{const row=+f.row.value,p=data.programme.find(x=>
 $('fRelay').oninput=()=>$('fRelay').dataset.dirty=1;
 onForm('fRelay','bSave',async f=>{const link=f.link.value.trim(),on=f.on.checked;if(on&&!link)throw new Error(t('eLink'));await send({action:'relay',link,on});delete f.dataset.dirty;return t(on?'okOn':'okOff')});
 onForm('fPhotos','bAdd',async(f,b)=>{const files=[...f.photos.files];let n=0;
-  try{for(const x of files){b.textContent=t('bAddN',{a:n+1,b:files.length});await send({action:'photo',image:await shrink(x),caption:f.caption.value.trim()});n++;}}
+  try{for(const x of files){b.textContent=t('bAddN',{a:n+1,b:files.length});await send({action:'guest',file:await guestFile(x),caption:f.caption.value.trim()});n++;}}
   catch(e){throw new Error((n?t('partPhotos',{n}):'')+e.message)}
   f.reset();return t('okPhotos',{n})});
 $('logout').onclick=()=>{signedIn=false;code='';priv=null;store.set('rk-code',null);draw();drawPriv()};

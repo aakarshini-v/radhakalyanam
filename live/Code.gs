@@ -8,7 +8,7 @@ const TABS = {
   Programme: ['Day', 'Time', 'Title', 'Note', 'Status', 'Title Tamil', 'Note Tamil'],
   Unchavruthi: ['Date', 'Time', 'Place', 'Note', 'Place Tamil', 'Note Tamil'],
   Updates: ['Id', 'Time', 'Text', 'Photo', 'Text Tamil'],
-  Gallery: ['Id', 'Time', 'Photo', 'Caption'],
+  Gallery: ['Id', 'Time', 'File', 'Caption', 'Type'],
   'Radha Kalyanam Accounts': ['Id', 'Date', 'Type', 'Details', 'Amount'],
   'Unchavruthi Accounts': ['Id', 'Date', 'Type', 'Details', 'Amount'],
   'Unchavruthi Saman': ['Id', 'Item', 'Quantity', 'Who', 'Ready']
@@ -16,6 +16,7 @@ const TABS = {
 const SETTINGS = ['relayLink', 'relayOn', 'signupLink', 'unchavruthi', 'unchavruthiTa'];
 // These three are sent only to organisers who are signed in, never to the public.
 const PRIVATE = { rkAccounts: 'Radha Kalyanam Accounts', uvAccounts: 'Unchavruthi Accounts', saman: 'Unchavruthi Saman' };
+const GUEST_UPLOADS_PER_DAY = 500; // stops anyone from filling your Drive
 const CACHE_KEY = 'public-data';
 
 function onOpen() {
@@ -70,11 +71,12 @@ function doGet() {
   }
 }
 
-/** Organisers: every change needs the passcode. */
+/** Anyone may add a photo or video to the gallery. Every other change needs the passcode. */
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     const b = JSON.parse(e.postData.contents);
+    if (b.action === 'guest') return guest_(b, lock);
     const code = PropertiesService.getScriptProperties().getProperty('PASSCODE');
     if (!code) throw new Error('Set the organiser passcode from the sheet menu first.');
     if (String(b.code || '') !== code) { Utilities.sleep(700); throw new Error('That passcode is not right.'); }
@@ -102,9 +104,6 @@ function change_(b, photo) {
   if (b.action === 'update') {
     if (!b.text && !b.textTa && !photo) throw new Error('The update is empty.');
     append_('Updates', [Utilities.getUuid(), now, String(b.text || '').slice(0, 600), photo, String(b.textTa || '').slice(0, 600)]);
-  } else if (b.action === 'photo') {
-    if (!photo) throw new Error('No photo was received.');
-    append_('Gallery', [Utilities.getUuid(), now, photo, String(b.caption || '').slice(0, 140)]);
   } else if (b.action === 'relay') {
     setting_('relayLink', String(b.link || ''));
     setting_('relayOn', b.on ? 'yes' : 'no');
@@ -139,7 +138,11 @@ function change_(b, photo) {
     const s = tab_(name);
     const rows = s.getDataRange().getDisplayValues();
     for (let r = rows.length - 1; r > 0; r--) {
-      if (rows[r][0] === b.id) { s.deleteRow(r + 1); return; } // the photo itself stays in your Drive folder
+      if (rows[r][0] === b.id) { 
+        if (b.kind === 'gallery') try { DriveApp.getFileById(rows[r][2]).setTrashed(true); } catch (e) { /* already gone */ }
+        s.deleteRow(r + 1);
+        return;
+      }
     }
   } else {
     throw new Error('Unknown action.');
@@ -160,7 +163,7 @@ function read_() {
     updates: rows_('Updates').filter(function (r) { return r[0]; }).slice(-60).reverse()
       .map(function (r) { return { id: r[0], time: r[1], text: r[2], photo: r[3], textTa: r[4] || '' }; }),
     gallery: rows_('Gallery').filter(function (r) { return r[0] && r[2]; }).slice(-300).reverse()
-      .map(function (r) { return { id: r[0], photo: r[2], caption: r[3] }; })
+      .map(function (r) { return { id: r[0], photo: r[2], caption: r[3], type: r[4] }; })
   };
 }
 
@@ -216,11 +219,34 @@ function photoFolder_() {
   p.setProperty('FOLDER', f.getId());
   return f;
 }
+/** One photo or video from anyone. */
+function guest_(b, lock) {
+  const m = String(b.file || '').match(/^data:(image\/jpeg|video\/(?:mp4|quicktime|webm|3gpp));base64,/);
+  if (!m) throw new Error('Only photos and videos can be added.');
+  if (b.file.length > 42 * 1024 * 1024) throw new Error('That file is too big.');
+  const p = PropertiesService.getScriptProperties();
+  const today = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
+  lock.waitLock(20000);
+  const used = String(p.getProperty('GUEST') || '').split(' ');
+  const n = used[0] === today ? Number(used[1]) : 0;
+  if (n >= GUEST_UPLOADS_PER_DAY) throw new Error('The gallery is full for today. Please try again tomorrow.');
+  p.setProperty('GUEST', today + ' ' + (n + 1));
+  lock.releaseLock(); // saving the file is slow, so others need not wait for it
+  const video = m[1].indexOf('video') === 0;
+  const id = saveFile_(b.file.slice(m[0].length), m[1], { 'image/jpeg': 'jpg', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm', 'video/3gpp': '3gp' }[m[1]]);
+  lock.waitLock(20000);
+  append_('Gallery', [Utilities.getUuid(), new Date().toISOString(), id, String(b.caption || '').slice(0, 140), video ? 'video' : '']);
+  SpreadsheetApp.flush();
+  return text_(remember_(JSON.stringify(read_())));
+}
 function savePhoto_(dataUrl) {
   const m = String(dataUrl).match(/^data:image\/jpeg;base64,(.+)$/);
   if (!m) throw new Error('That photo format is not supported.');
-  const name = 'rk-' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd-HHmmss') + '.jpg';
-  const file = photoFolder_().createFile(Utilities.newBlob(Utilities.base64Decode(m[1]), 'image/jpeg', name));
+  return saveFile_(m[1], 'image/jpeg', 'jpg');
+}
+function saveFile_(base64, type, ext) {
+  const name = 'rk-' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd-HHmmss') + '.' + ext;
+  const file = photoFolder_().createFile(Utilities.newBlob(Utilities.base64Decode(base64), type, name));
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return file.getId();
 }
