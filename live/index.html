@@ -78,9 +78,16 @@ nav button{flex:1 1 auto;background:none;border:0;border-top:4px solid transpare
 html[lang=ta] nav button{font-size:13px}
 nav button[aria-current=page]{color:var(--red);border-top-color:var(--red)}
 .gap{margin-top:30px}
-.slipH{font-size:18px;font-weight:700;margin-bottom:8px}
-.slip{max-width:420px;margin-bottom:16px;border:1px solid var(--line)}
-.slip img{width:100%;height:auto}
+.slip{max-width:620px;margin-bottom:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.slip h3{background:var(--red);color:#fff;font:700 19px/1.35 var(--display);padding:11px 16px}
+.slip table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.slip th,.slip td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.slip th:first-child,.slip td:first-child{text-align:left;padding-left:16px}
+.slip th:last-child,.slip td:last-child{padding-right:16px;white-space:nowrap}
+html[lang=ta] .slip th,html[lang=ta] .slip td:first-child{font-size:14px}
+.slip th{font-size:15px;font-weight:600;color:var(--quiet);background:var(--beige)}
+.slip .sub td{font-weight:700;background:var(--beige)}
+.slip tfoot td{font-weight:700;font-size:19px;color:#fff;background:var(--red);border:0}
 body.inner header .wrap{min-height:0;padding-top:12px;padding-bottom:12px}
 body.inner .kolam,body.inner .when,body.inner .tamil{display:none}
 body.inner .top{position:absolute;right:18px;top:10px}
@@ -220,8 +227,20 @@ section>h2{margin-bottom:12px}
 
   <section id="accounts" hidden>
     <h2 data-t="uv"></h2>
-    <h3 class="slipH" data-t="slip1"></h3>
-    <button class="pic slip" id="slip1" data-photo="photos/unchavruthi-accounts-2026-12-13.jpg"><img src="photos/unchavruthi-accounts-2026-12-13.jpg" width="850" height="1100" loading="lazy" alt="500 x 35 = 17,500; 200 x 13 = 2,600; 100 x 50 = 5,000; 50 x 32 = 1,600; 20 x 4 = 80; 10 x 12 = 120; coins 50. Cash 26,950. GPay 501. Total 27,451."></button>
+    <div class="slip"><h3 data-t="slip1"></h3>
+      <table><thead><tr><th scope="col" data-t="sNote"></th><th scope="col" data-t="sCount"></th><th scope="col" data-t="sAmt"></th></tr></thead>
+      <tbody>
+        <tr><td>₹500</td><td>35</td><td>₹17,500</td></tr>
+        <tr><td>₹200</td><td>13</td><td>₹2,600</td></tr>
+        <tr><td>₹100</td><td>50</td><td>₹5,000</td></tr>
+        <tr><td>₹50</td><td>32</td><td>₹1,600</td></tr>
+        <tr><td>₹20</td><td>4</td><td>₹80</td></tr>
+        <tr><td>₹10</td><td>12</td><td>₹120</td></tr>
+        <tr><td data-t="sCoins"></td><td></td><td>₹50</td></tr>
+        <tr class="sub"><td colspan="2" data-t="sCash"></td><td>₹26,950</td></tr>
+        <tr><td colspan="2">GPay</td><td>₹501</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="2" data-t="sTotal"></td><td>₹27,451</td></tr></tfoot></table></div>
     <div id="uvacc"></div>
     <h2 class="gap" data-t="rk"></h2><div id="rkacc"></div>
     <h2 class="gap" data-t="samanH"></h2><div id="saman"></div>
@@ -253,7 +272,7 @@ let data=null,shown=15,ready=DEMO,photos=[],lbi=0;
 
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
-en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip1:'From Unchavruthi, 13/12/2026',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
+en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip1:'Unchavruthi 13/12 - Samarpanam',sNote:'Note',sCount:'Count',sAmt:'Amount',sCoins:'Coins',sCash:'Cash total',sTotal:'Total',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
  programme:'Programme',gallery:'Gallery',latest:'Latest updates',older:'Show older updates',
  noSaman:'The saman list will appear here soon.',accNote:'The accounts are in the organisers\u2019 Google Sheet. It opens only for people the sheet is shared with.',accSoon:'The accounts link will open here soon.',accOpen:'Open the accounts',samanLeft:'{n} of {m} ready',
  now:'Happening now',relay:'Live relay',
@@ -267,7 +286,7 @@ en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam account
  
  
  },
-ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip1:'உஞ்சவ்ருத்தியிலிருந்து, 13/12/2026',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
+ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip1:'உஞ்சவ்ருத்தி 13/12 - ஸமர்ப்பணம்',sNote:'நோட்டு',sCount:'எண்ணிக்கை',sAmt:'தொகை',sCoins:'நாணயங்கள்',sCash:'ரொக்கம் மொத்தம்',sTotal:'மொத்தம்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
  programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
  noSaman:'சாமான் பட்டியல் விரைவில் இங்கே தோன்றும்.',accNote:'கணக்குகள் ஒருங்கிணைப்பாளர்களின் Google Sheet-இல் உள்ளன. அது பகிரப்பட்டவர்களுக்கு மட்டுமே திறக்கும்.',accSoon:'கணக்கு இணைப்பு விரைவில் இங்கே தோன்றும்.',accOpen:'கணக்கைத் திறக்க',samanLeft:'{m}-இல் {n} தயார்',
  now:'இப்போது நடப்பது',relay:'நேரலை ஒளிபரப்பு',
@@ -419,7 +438,6 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.d
 addEventListener('popstate',()=>go(location.hash.slice(1)));
 $('more').onclick=()=>{shown+=15;drawFeed()};
 
-$('slip1').onclick=()=>openLb([{photo:$('slip1').dataset.photo,caption:t('slip1')}],0);
 function openLb(list,i){photos=list;lbi=i;showLb();$('lightbox').showModal()}
 function showLb(){const p=photos[lbi],v=p.type==='video';$('lbimg').hidden=v;$('lbvid').hidden=!v;
   $('lbvid').replaceChildren(...(!v?[]:[/^data:/.test(p.photo)?el('video',{src:p.photo,controls:'',playsinline:''}):el('iframe',{src:`https://drive.google.com/file/d/${encodeURIComponent(p.photo)}/preview`,title:p.caption||t('video'),allow:'autoplay; fullscreen',allowfullscreen:''})]));
