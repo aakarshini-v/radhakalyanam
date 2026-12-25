@@ -24,7 +24,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwwrglarS6LnBhZyChMOQtK
 // Photos added in the sheet's Gallery tab are shown in the Radha Kalyanam folder.
 const pic = n => ({photo:`photos/unchavruthi-${n}.jpg`, caption:""});
 const FOLDERS = [
-  {id:"13-12", date:"13/12", items:[3,4,5].map(pic)},
+  {id:"13-12", date:"13/12", items:[3,4,5].map(pic).concat([1,2,3,4].map(n => ({photo:`photos/unchavruthi-13-12-video-${n}.jpg`, video:`videos/unchavruthi-13-12-${n}.mp4`, type:"video", caption:""})))},
   {id:"25-12", date:"25/12", items:[6,7,1,8,9,10,2].map(pic).concat({photo:"photos/unchavruthi-video-1.jpg", video:"videos/unchavruthi-25-12.mp4", type:"video", caption:""})},
   {id:"radha-kalyanam", cover:"photos/thumb/radha-krishna.jpg", items:[]}
 ];
