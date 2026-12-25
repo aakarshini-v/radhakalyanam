@@ -29,17 +29,20 @@ Use a personal Gmail account. Some office accounts block public sharing.
 ### C. Fill in the sheet
 - **Programme**: Day (1 or 2), Time, Title, Note. Leave Status empty; the app fills it. Add Title Tamil and Note Tamil for the Tamil version.
 - **Unchavruthi**: Date, Time, Place, Note, and the Tamil columns. For a general message, use unchavruthi and unchavruthiTa in Settings.
-- **Settings**: venue, mapLink, contact, signupLink (leave empty to use the current nivedhyam page), notes, and venueTa and notesTa for Tamil. Empty ones stay hidden.
+- **Settings**: signupLink (leave empty to use the current nivedhyam site).
+- **Radha Kalyanam Accounts** and **Unchavruthi Accounts**: easiest to fill from the app. In the sheet: Date, Type (Received or Spent), Details, Amount. Leave Id empty.
+- **Unchavruthi Saman**: Item, Quantity, Who, Ready (yes when it is ready). Leave Id empty.
 - If only one language is filled in, both versions show that one.
 
-Everything on the app is public to anyone with the link, including the contact number and photos.
+Updates, the programme, the relay and photos are public to anyone with the link. The accounts and the saman list are sent only to organisers who sign in with the passcode.
 
 ## On the day
-Open the app, then **Visit > Organiser sign in**. From your phone you can:
+Open the app and choose **Organiser sign in** at the bottom of the first page. From your phone you can:
 - post an update, with or without a photo
 - mark what is happening now
 - paste the YouTube link and show or hide the relay
-- add photos to the gallery, or remove a photo or update
+- add photos to the Unchavruthi gallery, or remove a photo or update
+- add entries to either accounts page, and add or tick off saman
 
 Devotees see changes within about a minute, without reloading.
 

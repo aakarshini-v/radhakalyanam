@@ -7,7 +7,8 @@
 <meta name="description" content="Live relay, updates, programme and photos from the 33rd Radha Kalyanam, Thiruvanaikoil, 9 and 10 January 2027.">
 <meta property="og:title" content="33rd Sri Radha Kalyanam, Thiruvanaikoil">
 <meta property="og:description" content="Live relay, updates, programme and photos. 9 and 10 January 2027.">
-<meta name="theme-color" content="#F5BE1B">
+<meta name="theme-color" content="#A3182B">
+<meta name="color-scheme" content="only light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -27,87 +28,109 @@ const SIGNUP_LINK = "https://aakarshini-v.github.io/radha-kalyanam-nivedhyam/";
 /* English headings only. Tamil headings use Noto Serif Tamil, which joins the letters of Shri correctly. */
 @font-face{font-family:"Arima Latin";font-weight:700;font-display:swap;src:url(arima-latin-700.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
 :root{
-  --manjal:#F5BE1B; --manjal-pale:#FFF3C4; --kumkum:#86102F; --ink:#33101A;
-  --quiet:#74505A; --paper:#FFFEFA; --line:#EBD9A0; --leaf:#1C6B41; --leaf-pale:#E2F1E5;
+  --red:#A3182B; --red-deep:#7F1020; --beige:#F6ECDC; --beige-deep:#E9D8BD; --ink:#33101A;
+  --quiet:#74505A; --paper:#FFFFFF; --line:#E6D6BC;
   --display:"Arima Latin","Noto Serif Tamil",Georgia,serif; --body:"Mukta Malar",system-ui,sans-serif;
-  color-scheme:light;
+  color-scheme:only light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);padding-bottom:env(safe-area-inset-bottom)}
 h1,h2,h3,p{margin:0}
-h2{font:700 25px/1.25 var(--display);color:var(--kumkum);text-wrap:balance}
+h2{font:700 25px/1.25 var(--display);color:var(--red);text-wrap:balance}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:var(--kumkum)}
-:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--red-deep);outline-offset:2px}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
 
 .demo{background:var(--ink);color:#fff;font-size:15px;padding:8px 18px;text-align:center}
 
-/* header: the turmeric-yellow, kumkum-printed wedding invitation */
-header{background:var(--manjal);color:var(--kumkum);overflow:hidden;position:relative}
+/* header: red with a white kolam */
+header{background:var(--red);color:#fff;overflow:hidden;position:relative}
 header .wrap{position:relative;padding-top:26px;padding-bottom:30px;min-height:176px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
 .tamil{font:700 20px/1.4 var(--display)}
 .switch{display:flex;flex:none;margin-left:auto;background:#fff;border-radius:8px;padding:3px}
-.switch button{border:0;background:none;color:var(--kumkum);font-weight:600;font-size:15px;min-height:38px;padding:0 11px;border-radius:6px}
-.switch button[aria-pressed=true]{background:var(--kumkum);color:#fff}
+.switch button{border:0;background:none;color:var(--red);font-weight:600;font-size:15px;min-height:38px;padding:0 11px;border-radius:6px}
+.switch button[aria-pressed=true]{background:var(--beige-deep);color:var(--red-deep)}
 html[lang=ta] h1{font-size:clamp(30px,8.2vw,54px);line-height:1.3}
 html[lang=ta] nav button{font-size:13.5px}
 html[lang=ta] .tamil{display:none}
-#ask{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:var(--manjal);color:var(--kumkum)}
+#ask{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:var(--beige);color:var(--red)}
 #ask .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
 #ask svg{width:190px;height:190px;margin-bottom:20px}
 #ask .a{font:700 30px/1.35 var(--display)}
 #ask .q{margin:16px 0 14px;font-weight:600}
-#ask .btn{width:min(320px,100%);min-height:58px;font-size:20px;margin-bottom:12px;border-color:var(--kumkum)}
+#ask .btn{width:min(320px,100%);min-height:58px;font-size:20px;margin-bottom:12px;border-color:var(--red)}
 h1{font:700 clamp(38px,10.5vw,68px)/1.02 var(--display);margin:2px 0 12px;max-width:7em}
 .when{font-weight:600;max-width:17em}
 .kolam{position:absolute;right:-118px;top:50%;width:230px;height:230px;transform:translateY(-50%);opacity:.5}
-.kolam path,.kolam-ask path{fill:none;stroke:var(--kumkum);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.kolam circle,.kolam-ask circle{fill:var(--kumkum)}
+.kolam path,.kolam-ask path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.kolam circle,.kolam-ask circle{fill:currentColor}
 @media(prefers-reduced-motion:no-preference){header .kolam path{animation:draw 1.8s ease-out both}@keyframes draw{from{stroke-dashoffset:1}}}
 
-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 6px}
-nav button{background:none;border:0;border-top:4px solid transparent;min-height:62px;color:var(--quiet);font-weight:600;font-size:15px;padding:4px 0 0}
-nav button svg{display:block;margin:0 auto 1px;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-nav button[aria-current=page]{color:var(--kumkum);border-top-color:var(--kumkum)}
+.back{background:none;border:0;color:var(--red);font-weight:600;min-height:44px;padding:4px 12px 4px 0;margin-bottom:4px}
+body.inner header .wrap{min-height:0;padding-top:12px;padding-bottom:12px}
+body.inner .kolam,body.inner .when,body.inner .tamil{display:none}
+body.inner .top{position:absolute;right:18px;top:10px}
+body.inner h1{font-size:19px;line-height:1.3;margin:9px 0;max-width:calc(100% - 142px)}
+
+/* accounts and saman */
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px;max-width:620px}
+.sum div{background:var(--beige);border-radius:10px;padding:12px 14px}
+.sum div:last-child{grid-column:1/-1;background:var(--red);color:#fff}
+.sum b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.book{list-style:none;margin:0 0 22px;padding:0;max-width:620px}
+.book li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.book .d{flex:1;min-width:0;overflow-wrap:anywhere}
+.book small{display:block;color:var(--quiet);font-size:15px}
+.book .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.book input[type=checkbox]{flex:none;width:28px;height:28px;accent-color:var(--red);margin:0}
+.book li.got b{color:var(--quiet);font-weight:400;text-decoration:line-through}
+.book .del{display:block;min-height:36px;padding:2px 0}
+.lock{background:var(--beige);border-radius:10px;padding:18px;max-width:620px}
+.lock .btn{margin-top:12px}
+
+/* the nivedhyam planner, shown whole inside the app */
+body.niv{padding-bottom:0}
+body.niv main.wrap{padding:6px 0 0;max-width:none}
+body.niv .back{margin-left:18px}
+#nivedhyam iframe{display:block;width:100%;height:calc(100dvh - 116px);min-height:420px;border:0;background:var(--beige)}
 
 main.wrap{padding-top:22px;padding-bottom:36px}
 section>h2{margin-bottom:12px}
 
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:178px;padding:16px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--manjal-pale);color:var(--kumkum);font:700 20px/1.25 var(--display);text-align:center;text-decoration:none}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:178px;padding:16px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--beige);color:var(--red);font:700 20px/1.25 var(--display);text-align:center;text-decoration:none}
 .tile svg{width:104px;height:104px;fill:none}
-.tile.wide{grid-column:1/-1;flex-direction:row;gap:16px;min-height:124px;background:var(--leaf-pale);border-color:#BFDDC8;color:var(--leaf)}
+.tile.wide{grid-column:1/-1;flex-direction:row;gap:16px;min-height:124px;}
 .tile.wide svg{width:142px;height:88px;flex:none}
 .tile:active{transform:scale(.98)}
 html[lang=ta] .tile{font-size:18px}
 .dates{font-weight:600;font-size:19px;margin-bottom:6px}
 .lead{color:var(--quiet);margin-bottom:20px;max-width:36em}
-.uv{list-style:none;margin:0;padding:0;max-width:620px}
+.uv{list-style:none;margin:0 0 18px;padding:0;max-width:620px}
 .uv li{padding:14px 0;border-bottom:1px solid var(--line)}
-.uv b{display:block;color:var(--kumkum)}
-.now{background:var(--leaf-pale);border-radius:10px;padding:14px 16px;margin-bottom:18px}
-.now b{display:block;font:700 23px/1.25 var(--display);color:var(--leaf)}
-.now .lab{font-weight:600;color:var(--leaf)}
+.uv b{display:block;color:var(--red)}
+.now{background:var(--beige);border-radius:10px;padding:14px 16px;margin-bottom:18px}
+.now b{display:block;font:700 23px/1.25 var(--display);color:var(--red-deep)}
+.now .lab{font-weight:600;color:var(--red-deep)}
 .now .next{margin-top:5px;color:var(--ink)}
 
-.player{position:relative;aspect-ratio:16/9;background:var(--kumkum);border-radius:10px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
+.player{position:relative;aspect-ratio:16/9;background:var(--red);border-radius:10px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player .off{padding:16px 24px;position:relative;max-width:26em}
 .player .off b{display:block;font:700 22px/1.3 var(--display);margin-bottom:4px}
 .player .btn{margin-top:12px}
 .under{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 26px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border-radius:8px;border:1.5px solid var(--kumkum);background:#fff;color:var(--kumkum);font-weight:600;text-decoration:none}
-.btn.main{background:var(--kumkum);color:#fff}
-.btn.yellow{background:var(--manjal);border-color:var(--manjal);color:var(--kumkum)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border-radius:8px;border:1.5px solid var(--red);background:#fff;color:var(--red);font-weight:600;text-decoration:none}
+.btn.main{background:var(--red);color:#fff}
+.btn.yellow{background:var(--beige-deep);border-color:var(--beige-deep);color:var(--red-deep)}
 .btn:disabled{opacity:.55;cursor:default}
-.link{background:none;border:0;padding:8px 0;color:var(--kumkum);text-decoration:underline;min-height:40px}
+.link{background:none;border:0;padding:8px 0;color:var(--red);text-decoration:underline;min-height:40px}
 
 .feed{list-style:none;margin:0;padding:0}
 .feed li{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
@@ -116,32 +139,27 @@ html[lang=ta] .tile{font-size:18px}
 .feed p{white-space:pre-line}
 .feed .pic{margin-top:9px}
 .feed .pic img{width:100%;max-height:420px;object-fit:cover}
-.pic{display:block;padding:0;border:0;background:var(--manjal-pale);border-radius:8px;overflow:hidden;width:100%}
+.pic{display:block;padding:0;border:0;background:var(--beige);border-radius:8px;overflow:hidden;width:100%}
 .pic img{display:block}
-.empty,.feed li.empty:first-child{color:var(--quiet);background:var(--manjal-pale);border-radius:10px;padding:18px}
+.empty,.feed li.empty:first-child{color:var(--quiet);background:var(--beige);border-radius:10px;padding:18px}
 
 .day{margin-bottom:28px}
-.day h3{font:700 21px/1.3 var(--display);background:var(--manjal);color:var(--kumkum);padding:8px 14px;border-radius:8px;margin-bottom:4px}
+.day h3{font:700 21px/1.3 var(--display);background:var(--beige-deep);color:var(--red-deep);padding:8px 14px;border-radius:8px;margin-bottom:4px}
 .prog{list-style:none;margin:0;padding:0}
 .prog li{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .prog .t{font-weight:600;font-variant-numeric:tabular-nums;color:var(--quiet)}
 .prog strong{display:block;font-weight:700;line-height:1.35}
 .prog small{font-size:15.5px;color:var(--quiet)}
-.prog li.is-now{background:var(--leaf-pale);border-radius:8px;border-bottom-color:transparent}
-.prog .tag{font-weight:600;font-size:15px;color:var(--leaf)}
+.prog li.is-now{background:var(--beige);border-radius:8px;border-bottom-color:transparent}
+.prog .tag{font-weight:600;font-size:15px;color:var(--red-deep)}
 .prog li.is-done strong,.prog li.is-done .t{color:var(--quiet);font-weight:400}
 
-.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.filters button{min-height:42px;padding:4px 16px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:600}
-.filters button[aria-pressed=true]{background:var(--manjal);border-color:var(--manjal);color:var(--kumkum)}
+.tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.tabs button{flex:1 1 auto;min-height:48px;padding:4px 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover}
 .grid .del{display:block}
-
-.visit{display:grid;gap:22px;max-width:620px}
-.visit p{white-space:pre-line}
-.visit h3{font-weight:700;font-size:18px;margin-bottom:2px}
-.visit .btn{margin-top:10px}
 
 #lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;color:#fff}
 #lightbox::backdrop{background:rgba(35,8,16,.95)}
@@ -152,28 +170,22 @@ html[lang=ta] .tile{font-size:18px}
 .lb .imgbox{min-height:0}
 
 .org{max-width:620px}
-.org form,.org .box{border-top:1px solid var(--line);padding:18px 0}
-.org h3{font:700 20px/1.3 var(--display);color:var(--kumkum);margin-bottom:8px}
-.org label{display:block;font-weight:600;margin-bottom:12px}
-.org input:not([type=checkbox]),.org textarea,.org select{display:block;width:100%;min-height:48px;margin-top:4px;border:1.5px solid #B99A69;border-radius:8px;background:#fff;padding:9px 12px;font-weight:400}
+.org form,.org .box,.entry{border-top:1px solid var(--line);padding:18px 0}
+.org h3,.entry h3{font:700 20px/1.3 var(--display);color:var(--red);margin-bottom:8px}
+.org label,.entry label{display:block;font-weight:600;margin-bottom:12px}
+.org input:not([type=checkbox]),.org textarea,.org select,.entry input,.entry select{display:block;width:100%;min-height:48px;margin-top:4px;border:1.5px solid #B99A69;border-radius:8px;background:#fff;padding:9px 12px;font-weight:400}
+.entry{max-width:620px}
 .org textarea{min-height:96px;resize:vertical}
 .org .check{display:flex;gap:10px;align-items:center}
-.org input[type=checkbox]{width:24px;height:24px;accent-color:var(--kumkum)}
+.org input[type=checkbox]{width:24px;height:24px;accent-color:var(--red)}
 .org .hint{color:var(--quiet);font-size:15.5px;margin-bottom:10px}
 
-.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;width:max-content;max-width:calc(100vw - 32px)}
+.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;width:max-content;max-width:calc(100vw - 32px)}
 .stale{color:var(--quiet);font-size:15px;margin-bottom:10px}
 
 @media(min-width:820px){
   .tiles{grid-template-columns:1fr 1fr 1.25fr;gap:18px;margin-bottom:38px}
   .tile.wide{grid-column:auto}
-  body{padding-bottom:0}
-  nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;gap:26px;padding:0 18px}
-  html[lang=ta] nav button{font-size:16px}
-  nav button{border-top:0;border-bottom:4px solid transparent;min-height:54px;font-size:17px;padding:4px 0 0}
-  nav button[aria-current=page]{border-bottom-color:var(--kumkum)}
-  nav button svg{display:none}
   header .wrap{padding-top:40px;padding-bottom:44px}
   h1{max-width:none}.when{max-width:none}
   .kolam{right:165px;width:200px;height:200px;opacity:.85}
@@ -196,43 +208,49 @@ html[lang=ta] .tile{font-size:18px}
   <p class="when" data-t="place"></p>
 </div></header>
 
-<nav aria-label="Main"><div class="wrap" id="nav">
-  <button data-tab="live"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span data-t="home"></span></button>
-  <button data-tab="programme"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span data-t="programme"></span></button>
-  <button data-tab="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4"/></svg><span data-t="gallery"></span></button>
-  <button data-tab="visit"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg><span data-t="visit"></span></button>
-</div></nav>
-
 <main class="wrap">
+  <button class="back" id="back" data-go="live" hidden></button>
   <p class="stale" id="stale" role="status" hidden></p>
 
   <section id="live" hidden>
     <div class="tiles">
-      <button class="tile" data-go="programme"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(24 60 60)"><path d="M60 114V52" stroke="#1C6B41" stroke-width="4" stroke-linecap="round"/><path d="M60 100l-13-9M60 100l13-9M60 88l-16-11M60 88l16-11M60 76l-18-12M60 76l18-12" stroke="#1C6B41" stroke-width="3" stroke-linecap="round"/><path d="M60 4C82 18 88 38 80 54 75 64 67 68 60 68s-15-4-20-14C32 38 38 18 60 4z" fill="#1C6B41"/><ellipse cx="60" cy="41" rx="14.500" ry="19" fill="#F5BE1B"/><ellipse cx="60" cy="45" rx="10" ry="13" fill="#2A8FA8"/><path d="M60 57c-6 0-7.500-5-7-9 .4-4 3-7 7-3 4-4 6.600-1 7 3 .5 4-1 9-7 9z" fill="#1D2F6F"/></g><g transform="rotate(-24 60 84)"><rect x="6" y="78" width="108" height="12" rx="6" fill="#86102F"/><path d="M18 78v12M102 78v12" stroke="#F5BE1B" stroke-width="4"/><g fill="#FFF3C4"><circle cx="34" cy="84" r="2.600"/><circle cx="52" cy="84" r="2.600"/><circle cx="62" cy="84" r="2.600"/><circle cx="72" cy="84" r="2.600"/><circle cx="82" cy="84" r="2.600"/><circle cx="92" cy="84" r="2.600"/></g></g></svg><span data-t="rk"></span></button>
+      <button class="tile" data-go="radha"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(24 60 60)"><path d="M60 114V52" stroke="#1C6B41" stroke-width="4" stroke-linecap="round"/><path d="M60 100l-13-9M60 100l13-9M60 88l-16-11M60 88l16-11M60 76l-18-12M60 76l18-12" stroke="#1C6B41" stroke-width="3" stroke-linecap="round"/><path d="M60 4C82 18 88 38 80 54 75 64 67 68 60 68s-15-4-20-14C32 38 38 18 60 4z" fill="#1C6B41"/><ellipse cx="60" cy="41" rx="14.500" ry="19" fill="#F5BE1B"/><ellipse cx="60" cy="45" rx="10" ry="13" fill="#2A8FA8"/><path d="M60 57c-6 0-7.500-5-7-9 .4-4 3-7 7-3 4-4 6.600-1 7 3 .5 4-1 9-7 9z" fill="#1D2F6F"/></g><g transform="rotate(-24 60 84)"><rect x="6" y="78" width="108" height="12" rx="6" fill="#86102F"/><path d="M18 78v12M102 78v12" stroke="#F5BE1B" stroke-width="4"/><g fill="#FFF3C4"><circle cx="34" cy="84" r="2.600"/><circle cx="52" cy="84" r="2.600"/><circle cx="62" cy="84" r="2.600"/><circle cx="72" cy="84" r="2.600"/><circle cx="82" cy="84" r="2.600"/><circle cx="92" cy="84" r="2.600"/></g></g></svg><span data-t="rk"></span></button>
       <button class="tile" data-go="unchavruthi"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M36 28c3-13 13-19 24-19s21 6 24 19z" fill="#fff" stroke="#E3CF93" stroke-width="2"/><g fill="#E3CF93"><circle cx="51" cy="20" r="1.700"/><circle cx="60" cy="15" r="1.700"/><circle cx="69" cy="20" r="1.700"/><circle cx="60" cy="23" r="1.700"/></g><path d="M44 36h32l3 11c16 6 25 18 25 32 0 19-19 32-44 32S16 98 16 79c0-14 9-26 25-32z" fill="#B8741A"/><path d="M44 36h32l3 11c-12-3-26-3-38 0z" fill="#965B10"/><rect x="29" y="27" width="62" height="10" rx="5" fill="#D9952F"/><path d="M24 82c2 12 11 19 22 22" stroke="#E9B75E" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M22 56c10 21 66 21 76 0" fill="none" stroke="#1C6B41" stroke-width="3"/><circle cx="29" cy="61" r="5" fill="#F5BE1B"/><circle cx="38" cy="68" r="5" fill="#fff"/><circle cx="48" cy="72.5" r="5" fill="#F5BE1B"/><circle cx="60" cy="74" r="5" fill="#fff"/><circle cx="72" cy="72.5" r="5" fill="#F5BE1B"/><circle cx="82" cy="68" r="5" fill="#fff"/><circle cx="91" cy="61" r="5" fill="#F5BE1B"/></svg><span data-t="uv"></span></button>
-      <a class="tile wide" id="nivTile"><svg viewBox="0 0 180 110" aria-hidden="true"><path d="M6 58C24 20 78 8 122 14c26 4 44 20 52 42-10 24-32 40-62 43C68 104 22 94 6 58z" fill="#1C6B41"/><path d="M6 58c50-5 110-6 168-2" stroke="#8CC29D" stroke-width="3" fill="none"/><path d="M40 57l10-31M66 55l8-37M94 54l5-40M122 54l2-39M148 55l-4-31M40 58l12 30M66 58l9 39M94 57l5 42M122 57l2 40M148 57l-5 31" stroke="#2F8557" stroke-width="2"/><path d="M58 80c2-20 14-30 27-30s25 10 27 30c-14 6-40 6-54 0z" fill="#fff"/><g fill="#DCCB98"><circle cx="85" cy="56" r="1.600"/><circle cx="77" cy="62" r="1.600"/><circle cx="92" cy="63" r="1.600"/><circle cx="84" cy="67" r="1.600"/><circle cx="71" cy="72" r="1.600"/><circle cx="97" cy="73" r="1.600"/><circle cx="85" cy="77" r="1.600"/></g><g fill="#F5BE1B" stroke="#D9952F" stroke-width="2"><circle cx="126" cy="74" r="9"/><circle cx="143" cy="72" r="9"/><circle cx="134" cy="60" r="9"/></g><g fill="none" stroke="#B8741A" stroke-width="6"><circle cx="40" cy="70" r="7"/><circle cx="50" cy="41" r="7"/></g><ellipse cx="78" cy="32" rx="11" ry="7" fill="#86102F"/><ellipse cx="106" cy="31" rx="11" ry="7" fill="#E9B75E"/><ellipse cx="134" cy="34" rx="10" ry="7" fill="#fff"/></svg><span data-t="nivPlan"></span></a>
+      <button class="tile wide" data-go="nivedhyam"><svg viewBox="0 0 180 110" aria-hidden="true"><path d="M6 58C24 20 78 8 122 14c26 4 44 20 52 42-10 24-32 40-62 43C68 104 22 94 6 58z" fill="#1C6B41"/><path d="M6 58c50-5 110-6 168-2" stroke="#8CC29D" stroke-width="3" fill="none"/><path d="M40 57l10-31M66 55l8-37M94 54l5-40M122 54l2-39M148 55l-4-31M40 58l12 30M66 58l9 39M94 57l5 42M122 57l2 40M148 57l-5 31" stroke="#2F8557" stroke-width="2"/><path d="M58 80c2-20 14-30 27-30s25 10 27 30c-14 6-40 6-54 0z" fill="#fff"/><g fill="#DCCB98"><circle cx="85" cy="56" r="1.600"/><circle cx="77" cy="62" r="1.600"/><circle cx="92" cy="63" r="1.600"/><circle cx="84" cy="67" r="1.600"/><circle cx="71" cy="72" r="1.600"/><circle cx="97" cy="73" r="1.600"/><circle cx="85" cy="77" r="1.600"/></g><g fill="#F5BE1B" stroke="#D9952F" stroke-width="2"><circle cx="126" cy="74" r="9"/><circle cx="143" cy="72" r="9"/><circle cx="134" cy="60" r="9"/></g><g fill="none" stroke="#B8741A" stroke-width="6"><circle cx="40" cy="70" r="7"/><circle cx="50" cy="41" r="7"/></g><ellipse cx="78" cy="32" rx="11" ry="7" fill="#86102F"/><ellipse cx="106" cy="31" rx="11" ry="7" fill="#E9B75E"/><ellipse cx="134" cy="34" rx="10" ry="7" fill="#fff"/></svg><span data-t="niv"></span></button>
     </div>
-    <div class="livecols">
+    <div class="under"><button class="btn main" id="share" data-t="share"></button></div>
+    <button class="link" data-go="organiser" data-t="orgLink"></button>
+  </section>
+
+  <section id="radha" hidden>
+    <h2 data-t="rk"></h2><p class="dates" data-t="when2"></p>
+    <div class="tabs" role="tablist" data-tabs="radha"><button role="tab" data-sub="relay" data-t="tLive"></button><button role="tab" data-sub="programme" data-t="programme"></button><button role="tab" data-sub="rkacc" data-t="accounts"></button></div>
+    <div id="relay" role="tabpanel"><div class="livecols">
       <div>
+        <h2 style="margin-bottom:12px" data-t="relay"></h2>
         <div class="now" id="now" hidden></div>
         <div class="player" id="player"></div>
-        <div class="under">
-          <button class="btn yellow" id="share" data-t="share"></button>
-        </div>
+        <p class="empty" id="noRelay" data-t="noRelay"></p>
       </div>
       <div>
-        <h2 style="margin-bottom:12px" data-t="latest"></h2>
+        <h2 style="margin:22px 0 12px" data-t="latest"></h2>
         <ul class="feed" id="feed"></ul>
         <button class="btn" id="more" hidden data-t="older"></button>
       </div>
-    </div>
+    </div></div>
+    <div id="programme" role="tabpanel"><div class="days" id="days"></div></div>
+    <div id="rkacc" role="tabpanel"></div>
   </section>
 
-  <section id="unchavruthi" hidden><h2 data-t="uv"></h2><div id="uvbox"></div></section>
-  <section id="programme" hidden><h2 data-t="rk"></h2><p class="dates" data-t="when2"></p><p class="lead" data-t="rkLead"></p><div class="days" id="days"></div></section>
-  <section id="gallery" hidden><h2 data-t="gallery"></h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
-  <section id="visit" hidden><h2 data-t="visitH"></h2><div class="visit" id="visitbox"></div>
-    <p style="margin-top:30px"><button class="link" data-go="organiser" data-t="orgLink"></button></p></section>
+  <section id="unchavruthi" hidden>
+    <h2 data-t="uv"></h2><div id="uvbox"></div>
+    <div class="tabs" role="tablist" data-tabs="unchavruthi"><button role="tab" data-sub="gallery" data-t="gallery"></button><button role="tab" data-sub="uvacc" data-t="accounts"></button><button role="tab" data-sub="saman" data-t="saman"></button></div>
+    <div id="gallery" role="tabpanel"><div class="grid" id="grid"></div></div>
+    <div id="uvacc" role="tabpanel"></div>
+    <div id="saman" role="tabpanel"></div>
+  </section>
+
+  <section id="nivedhyam" hidden></section>
 
   <section id="organiser" class="org" hidden>
     <h2 data-t="org"></h2>
@@ -256,7 +274,6 @@ html[lang=ta] .tile{font-size:18px}
         <button class="btn main" data-t="relaySave"></button></form>
       <form id="fPhotos"><h3 data-t="addH"></h3>
         <label><span data-t="photos"></span><input type="file" name="photos" accept="image/*" multiple required></label>
-        <label><span data-t="day"></span><select name="day"><option value="1" data-t="d1"></option><option value="2" data-t="d2"></option></select></label>
         <label><span data-t="cap"></span><input name="caption" maxlength="140"></label>
         <button class="btn main" data-t="add"></button></form>
       <div class="box"><h3 data-t="remH"></h3>
@@ -285,36 +302,36 @@ const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const k in props){if(k==='class')n.className=props[k];else if(k.startsWith('on'))n[k]=props[k];else if(props[k]!=null)n.setAttribute(k,props[k]);}n.append(...kids.filter(k=>k!=null&&k!==false));return n;};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const DEMO=/[?&]preview\b/.test(location.search),OFFLINE=!DEMO&&!API_URL;
-let data=null,code=store.get('rk-code')||'',signedIn=false,shown=15,dayFilter='all',photos=[],lbi=0,failed=false,ver=0;
+let data=null,code=store.get('rk-code')||'',signedIn=false,shown=15,priv=null,sub={radha:'relay',unchavruthi:'gallery'},cur='live',afterLogin='',photos=[],lbi=0,failed=false,ver=0;
 
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
-en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',home:'Home',rk:'Radha Kalyanam',uv:'Unchavruthi',nivPlan:'Nivedhyam planner',rkLead:'33rd year. The live relay will play on the home page of this app.',noUv:'Unchavruthi details will be posted here soon.',when2:'9 and 10 January 2027',demo:'Preview with sample content. Nothing here is the real programme.',
- programme:'Programme',gallery:'Gallery',visit:'Visit',share:'Share on WhatsApp',latest:'Latest updates',older:'Show older updates',visitH:'Visit and take part',
- orgLink:'Organiser sign in',org:'Organiser',pass:'Passcode',signin:'Sign in',postH:'Post an update',what:'What is happening?',whatTa:'The same update in Tamil (optional)',photoOpt:'Photo (optional)',post:'Post update',
+en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',home:'Home',rk:'Radha Kalyanam',uv:'Unchavruthi',back:'Home',tLive:'Live',noRelay:'The live relay will play here.',accounts:'Accounts',saman:'Saman',when2:'9 and 10 January 2027',demo:'Preview with sample content. Nothing here is the real programme.',
+ programme:'Programme',gallery:'Gallery',share:'Share on WhatsApp',latest:'Latest updates',older:'Show older updates',
+ orgLink:'Organiser sign in',lockT:'Only organisers can see this. Sign in with the organiser passcode.',received:'Received',spent:'Spent',balance:'Balance',noAcc:'No entries yet.',addEntry:'Add an entry',type:'Type',amount:'Amount (₹)',details:'Details (from whom, or for what)',date:'Date',saveEntry:'Add entry',okEntry:'Entry added',addSaman:'Add an item',samanItem:'Item',samanQty:'Quantity (optional)',samanWho:'Who is bringing it (optional)',saveSaman:'Add item',noSaman:'No items yet.',samanLeft:'{n} of {m} ready',eAmount:'Enter an amount above zero.',eDetails:'Write what the entry is for.',eItem:'Write the item name.',org:'Organiser',pass:'Passcode',signin:'Sign in',postH:'Post an update',what:'What is happening?',whatTa:'The same update in Tamil (optional)',photoOpt:'Photo (optional)',post:'Post update',
  now:'Happening now',nowHint:'Everything before the chosen item is marked as finished.',item:'Programme item',setNow:'Set as happening now',relay:'Live relay',yt:'YouTube link',relayShow:'Show the relay to everyone',relaySave:'Save relay',
- addH:'Add photos to the gallery',photos:'Photos',day:'Day',d1:'Day 1, 9 January',d2:'Day 2, 10 January',cap:'Caption (optional)',add:'Add photos',remH:'Remove something',remHint:'While you are signed in, a Remove button appears under each update and photo.',signout:'Sign out',
- close:'Close',prev:'Previous',nextB:'Next',day1:'Day 1, Saturday 9 January',day2:'Day 2, Sunday 10 January',all:'All',f1:'Day 1',f2:'Day 2',
+ addH:'Add photos to the gallery',photos:'Photos',day:'Day',cap:'Caption (optional)',add:'Add photos',remH:'Remove something',remHint:'While you are signed in, a Remove button appears under each update, photo, account entry and saman item.',signout:'Sign out',
+ close:'Close',prev:'Previous',nextB:'Next',day1:'Day 1, Saturday 9 January',day2:'Day 2, Sunday 10 January',
  stale:'Not able to refresh just now. Showing the last update received.',noload:'Not able to load yet. Check your internet connection; trying again shortly.',
  newUp:'New update: ',photoAdded:'photo added',justNow:'Just now',minAgo:'{n} min ago',remove:'Remove',sure:'Tap again to remove',removed:'Removed',
  relayOn:'The live relay is on',watch:'Watch the relay',next:'Next: ',finished:'Finished',
- noUp:'Updates will appear here as the event unfolds.',noProg:'The programme will be posted here soon.',noPhoto:'Photos will appear here during the event.',noVisit:'Venue and contact details will be posted here soon.',
- where:'Where',maps:'Open in Maps',niv:'Nivedhyam',nivText:'Offer a dish for the poojai or ashtapathi.',nivBtn:'Sign up to bring a dish',contact:'Contact',notes:'Good to know',photo:'Radha Kalyanam photo',open:'Open photo',of:'{a} of {b}',
+ noUp:'Updates will appear here as the event unfolds.',noProg:'The programme will be posted here soon.',noPhoto:'Photos will appear here during the event.',
+ niv:'Nivedhyam',photo:'Radha Kalyanam photo',open:'Open photo',of:'{a} of {b}',
  shareText:'33rd Sri Radha Kalyanam, Thiruvanaikoil, 9 and 10 January 2027. Watch the live relay, updates and photos here: ',
  eSheet:'Connect the Google Sheet first. The steps are in the README.',eNet:'Could not reach the sheet. Check your internet and try again.',eAny:'That did not work. Please try again.',ePass:'That passcode is not right.',eEmpty:'Write a line or choose a photo first.',eProg:'Add the programme to the sheet first.',eLink:'Paste the link first.',ePhoto:'This photo could not be read. Try a JPG or a screenshot of it: ',
  bSign:'Signing in...',bPost:'Posting...',bSave:'Saving...',bAdd:'Adding...',bAddN:'Adding {a} of {b}...',okSign:'Signed in',okDemo:'Preview: any passcode works here',okPost:'Update posted',okNow:'Now: ',okOn:'The relay is showing',okOff:'The relay is hidden',okPhotos:'Photos added: {n}',partPhotos:'Added {n}, then stopped. '},
-ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',home:'முகப்பு',rk:'ராதா கல்யாணம்',uv:'உஞ்சவ்ருத்தி',nivPlan:'நைவேத்ய திட்டம்',rkLead:'33-ஆம் ஆண்டு. நேரலை இந்த செயலியின் முகப்புப் பக்கத்தில் ஒளிபரப்பாகும்.',noUv:'உஞ்சவ்ருத்தி விவரங்கள் விரைவில் இங்கே வெளியிடப்படும்.',when2:'ஜனவரி 9 & 10, 2027',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
- programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',visit:'விவரங்கள்',share:'WhatsApp-இல் பகிர',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',visitH:'இடம் மற்றும் விவரங்கள்',
- orgLink:'ஒருங்கிணைப்பாளர் உள்நுழைவு',org:'ஒருங்கிணைப்பாளர்',pass:'கடவுச்சொல்',signin:'உள்நுழைக',postH:'செய்தி பதிவிட',what:'என்ன நடக்கிறது? (ஆங்கிலம்)',whatTa:'அதே செய்தி தமிழில் (விருப்பம்)',photoOpt:'படம் (விருப்பம்)',post:'பதிவிடுக',
+ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',home:'முகப்பு',rk:'ராதா கல்யாணம்',uv:'உஞ்சவ்ருத்தி',back:'முகப்பு',tLive:'நேரலை',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',saman:'சாமான்',when2:'ஜனவரி 9 & 10, 2027',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
+ programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',share:'WhatsApp-இல் பகிர',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
+ orgLink:'ஒருங்கிணைப்பாளர் உள்நுழைவு',lockT:'இதை ஒருங்கிணைப்பாளர்கள் மட்டுமே காண முடியும். கடவுச்சொல்லுடன் உள்நுழையவும்.',received:'வரவு',spent:'செலவு',balance:'இருப்பு',noAcc:'பதிவுகள் எதுவும் இல்லை.',addEntry:'புதிய பதிவு',type:'வகை',amount:'தொகை (₹)',details:'விவரம் (யாரிடமிருந்து / எதற்காக)',date:'தேதி',saveEntry:'பதிவைச் சேர்க்க',okEntry:'பதிவு சேர்க்கப்பட்டது',addSaman:'சாமான் சேர்க்க',samanItem:'பொருள்',samanQty:'அளவு (விருப்பம்)',samanWho:'கொண்டு வருபவர் (விருப்பம்)',saveSaman:'சேர்க்க',noSaman:'சாமான்கள் எதுவும் இல்லை.',samanLeft:'{m}-இல் {n} தயார்',eAmount:'சரியான தொகையை உள்ளிடவும்.',eDetails:'விவரத்தை எழுதவும்.',eItem:'பொருளின் பெயரை எழுதவும்.',org:'ஒருங்கிணைப்பாளர்',pass:'கடவுச்சொல்',signin:'உள்நுழைக',postH:'செய்தி பதிவிட',what:'என்ன நடக்கிறது? (ஆங்கிலம்)',whatTa:'அதே செய்தி தமிழில் (விருப்பம்)',photoOpt:'படம் (விருப்பம்)',post:'பதிவிடுக',
  now:'இப்போது நடப்பது',nowHint:'தேர்ந்தெடுத்த நிகழ்ச்சிக்கு முந்தையவை நிறைவடைந்ததாகக் காட்டப்படும்.',item:'நிகழ்ச்சி',setNow:'இப்போது நடப்பதாகக் காட்டுக',relay:'நேரலை ஒளிபரப்பு',yt:'YouTube இணைப்பு',relayShow:'நேரலையை அனைவருக்கும் காட்டுக',relaySave:'சேமிக்க',
- addH:'படங்களைச் சேர்க்க',photos:'படங்கள்',day:'நாள்',d1:'முதல் நாள், ஜனவரி 9',d2:'இரண்டாம் நாள், ஜனவரி 10',cap:'படக்குறிப்பு (விருப்பம்)',add:'படங்களைச் சேர்க்க',remH:'நீக்க',remHint:'நீங்கள் உள்நுழைந்திருக்கும்போது ஒவ்வொரு செய்தி மற்றும் படத்தின் கீழும் "நீக்கு" பொத்தான் தோன்றும்.',signout:'வெளியேறுக',
- close:'மூடுக',prev:'முந்தையது',nextB:'அடுத்தது',day1:'முதல் நாள், சனி, ஜனவரி 9',day2:'இரண்டாம் நாள், ஞாயிறு, ஜனவரி 10',all:'அனைத்தும்',f1:'முதல் நாள்',f2:'இரண்டாம் நாள்',
+ addH:'படங்களைச் சேர்க்க',photos:'படங்கள்',day:'நாள்',cap:'படக்குறிப்பு (விருப்பம்)',add:'படங்களைச் சேர்க்க',remH:'நீக்க',remHint:'நீங்கள் உள்நுழைந்திருக்கும்போது ஒவ்வொரு செய்தி மற்றும் படத்தின் கீழும் "நீக்கு" பொத்தான் தோன்றும்.',signout:'வெளியேறுக',
+ close:'மூடுக',prev:'முந்தையது',nextB:'அடுத்தது',day1:'முதல் நாள், சனி, ஜனவரி 9',day2:'இரண்டாம் நாள், ஞாயிறு, ஜனவரி 10',
  days:'இன்னும் {n} நாட்கள்',tomorrow:'நாளை ஆரம்பம்',today1:'இன்று முதல் நாள்',today2:'இன்று இரண்டாம் நாள்',over:'ராதே கிருஷ்ணா! படங்களைக் காணுங்கள்',
  stale:'இப்போது புதுப்பிக்க இயலவில்லை. கடைசியாகக் கிடைத்த தகவல் காட்டப்படுகிறது.',noload:'தகவலைப் பெற இயலவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்; மீண்டும் முயற்சிக்கிறோம்.',
  newUp:'புதிய செய்தி: ',photoAdded:'படம் சேர்க்கப்பட்டது',justNow:'இப்போது',minAgo:'{n} நிமிடம் முன்பு',remove:'நீக்கு',sure:'நீக்க மீண்டும் தொடவும்',removed:'நீக்கப்பட்டது',
  relayOn:'நேரலை நடைபெறுகிறது',watch:'நேரலையைக் காண',next:'அடுத்து: ',finished:'நிறைவடைந்தது',
- noUp:'விழாவின் செய்திகள் இங்கே தோன்றும்.',noProg:'நிகழ்ச்சி நிரல் விரைவில் இங்கே வெளியிடப்படும்.',noPhoto:'விழாவின் படங்கள் இங்கே தோன்றும்.',noVisit:'இடம் மற்றும் தொடர்பு விவரங்கள் விரைவில் வெளியிடப்படும்.',
- where:'இடம்',maps:'வரைபடத்தில் காண',niv:'நைவேத்யம்',nivText:'பூஜை அல்லது அஷ்டபதிக்கு ஒரு பதார்த்தம் ஸமர்ப்பிக்கலாம்.',nivBtn:'பதார்த்தத்தைத் தேர்ந்தெடுக்க',contact:'தொடர்புக்கு',notes:'மேலும் விவரங்கள்',photo:'ராதா கல்யாணம் படம்',open:'படத்தைத் திறக்க',of:'{a} / {b}',
+ noUp:'விழாவின் செய்திகள் இங்கே தோன்றும்.',noProg:'நிகழ்ச்சி நிரல் விரைவில் இங்கே வெளியிடப்படும்.',noPhoto:'விழாவின் படங்கள் இங்கே தோன்றும்.',
+ niv:'நைவேத்யம்',photo:'ராதா கல்யாணம் படம்',open:'படத்தைத் திறக்க',of:'{a} / {b}',
  shareText:'33-ஆம் ஆண்டு ஸ்ரீ ராதா கல்யாணம், திருவானைக்கோவில், ஜனவரி 9 & 10, 2027. நேரலை, செய்திகள் மற்றும் படங்களை இங்கே காணுங்கள்: ',
  eSheet:'முதலில் Google Sheet-ஐ இணைக்கவும். வழிமுறைகள் README-இல் உள்ளன.',eNet:'இணைக்க இயலவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',eAny:'இயலவில்லை. மீண்டும் முயற்சிக்கவும்.',ePass:'கடவுச்சொல் சரியில்லை.',eEmpty:'செய்தி அல்லது படத்தைச் சேர்க்கவும்.',eProg:'முதலில் Sheet-இல் நிகழ்ச்சிகளைச் சேர்க்கவும்.',eLink:'முதலில் இணைப்பைச் சேர்க்கவும்.',ePhoto:'இந்தப் படத்தைத் திறக்க இயலவில்லை. JPG படத்தை முயற்சிக்கவும்: ',
  bSign:'உள்நுழைகிறது...',bPost:'பதிவிடப்படுகிறது...',bSave:'சேமிக்கப்படுகிறது...',bAdd:'சேர்க்கப்படுகிறது...',bAddN:'{a} / {b} சேர்க்கப்படுகிறது...',okSign:'உள்நுழைந்துவிட்டீர்கள்',okDemo:'மாதிரி: எந்தக் கடவுச்சொல்லும் ஏற்கப்படும்',okPost:'செய்தி பதிவானது',okNow:'இப்போது: ',okOn:'நேரலை காட்டப்படுகிறது',okOff:'நேரலை மறைக்கப்பட்டது',okPhotos:'சேர்க்கப்பட்ட படங்கள்: {n}',partPhotos:'{n} சேர்க்கப்பட்டன, பிறகு நின்றது. '}
@@ -327,7 +344,7 @@ const pick=(o,k)=>lang==='ta'?(o[k+'Ta']||o[k]||''):(o[k]||o[k+'Ta']||''); // po
 function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
   document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
-  if(data)draw();}
+  $('back').textContent='‹ '+t('back');if(data)draw();drawPriv();syncNiv();}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang,true);if($('ask').open)$('ask').close()});
 
 /* ---------- sikku kolam: one looping line drawn around a diamond of dots ---------- */
@@ -350,20 +367,27 @@ $('kolam').innerHTML=kolam(4,300);document.querySelector('.kolam-ask').innerHTML
 /* ---------- sample content, used only with ?preview in the address ---------- */
 const tile=(bg,fg,r)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="${bg}"/><g fill="none" stroke="${fg}" stroke-width="3">${kolam(r,300)}</g></svg>`);
 const demoData=()=>{const ago=m=>new Date(Date.now()-m*6e4).toISOString();return{
-  settings:{relayLink:'',relayOn:'no',venue:'Your venue name and address go here',venueTa:'இடத்தின் பெயரும் முகவரியும் இங்கே வரும்',mapLink:'https://maps.google.com/?q=Thiruvanaikoil',contact:'Contact name and number go here',signupLink:SIGNUP_LINK,notes:'Parking, prasadam timings and other notes go here',notesTa:'வாகன நிறுத்தம், ப்ரஸாத நேரம் போன்ற விவரங்கள் இங்கே வரும்'},
+  settings:{relayLink:'',relayOn:'no',signupLink:SIGNUP_LINK},
   programme:[[1,'6:30 AM','Sample: Morning pooja','','done','மாதிரி: காலை பூஜை'],[1,'9:00 AM','Sample: Ashtapathi bhajanai','Name of the bhagavathar','now','மாதிரி: அஷ்டபதி பஜனை'],[1,'6:00 PM','Sample: Divyanamam','','','மாதிரி: திவ்யநாமம்'],[2,'7:00 AM','Sample: Unchavruthi','','','மாதிரி: உஞ்சவ்ருத்தி'],[2,'10:00 AM','Sample: Radha Kalyanam','','','மாதிரி: ராதா கல்யாணம்'],[2,'12:30 PM','Sample: Prasadam','','','மாதிரி: ப்ரஸாதம்']].map((r,i)=>({row:i+2,day:String(r[0]),time:r[1],title:r[2],note:r[3],status:r[4],titleTa:r[5]})),
   unchavruthi:[{date:'Sample date',time:'6:30 AM',place:'Sample: starting point and streets',placeTa:'மாதிரி: தொடங்கும் இடம், வீதிகள்',note:'',noteTa:''}],
-  updates:[{id:'a',time:ago(4),text:'Sample update: the first ashtapathi has begun. Please join us in the main hall.',textTa:'மாதிரி: முதல் அஷ்டபதி தொடங்கியது. அனைவரும் வருக.',photo:''},{id:'b',time:ago(38),text:'Sample update: the kolam at the entrance is ready.',textTa:'மாதிரி: வாசலில் கோலம் தயார்.',photo:tile('#86102F','#fff',3)},{id:'c',time:ago(95),text:'Sample update: volunteers for nivedhyam, please assemble near the kitchen.',textTa:'மாதிரி: நைவேத்ய கைங்கர்யம் செய்பவர்கள் சமையலறை அருகே வரவும்.',photo:''}],
-  gallery:[['#F5BE1B','#86102F',2,1],['#86102F','#FFF3C4',4,1],['#1C6B41','#FFF3C4',3,1],['#FFF3C4','#86102F',5,2],['#33101A','#F5BE1B',3,2],['#86102F','#F5BE1B',2,2]].map((g,i)=>({id:'g'+i,photo:tile(g[0],g[1],g[2]),caption:'Sample photo '+(i+1),day:String(g[3])}))
+  updates:[{id:'a',time:ago(4),text:'Sample update: the first ashtapathi has begun. Please join us in the main hall.',textTa:'மாதிரி: முதல் அஷ்டபதி தொடங்கியது. அனைவரும் வருக.',photo:''},{id:'b',time:ago(38),text:'Sample update: the kolam at the entrance is ready.',textTa:'மாதிரி: வாசலில் கோலம் தயார்.',photo:tile('#A3182B','#fff',3)},{id:'c',time:ago(95),text:'Sample update: volunteers for nivedhyam, please assemble near the kitchen.',textTa:'மாதிரி: நைவேத்ய கைங்கர்யம் செய்பவர்கள் சமையலறை அருகே வரவும்.',photo:''}],
+  gallery:[['#F6ECDC','#A3182B',2],['#A3182B','#F6ECDC',4],['#7F1020','#FFFFFF',3],['#FFFFFF','#A3182B',5],['#E9D8BD','#7F1020',3],['#A3182B','#FFFFFF',2]].map((g,i)=>({id:'g'+i,photo:tile(g[0],g[1],g[2]),caption:'Sample photo '+(i+1)}))
 };};
 let demo=DEMO?demoData():null;
+const demoPriv={rkAccounts:[{id:'r1',date:'2026-12-20',type:'in',details:'Sample: donation',amount:5000},{id:'r2',date:'2026-12-22',type:'out',details:'Sample: flowers advance',amount:1500}],
+  uvAccounts:[{id:'u1',date:'2026-12-21',type:'in',details:'Sample: unchavruthi collection',amount:2400}],
+  saman:[{id:'s1',item:'Sample: rice',qty:'5 kg',who:'',done:true},{id:'s2',item:'Sample: sombu',qty:'2',who:'Name',done:false}]};
 function demoCall(b){ // same actions as Code.gs, kept in this tab only
   const now=new Date().toISOString(),id=String(Date.now())+Math.random();
   if(b.action==='update')demo.updates.unshift({id,time:now,text:b.text,textTa:b.textTa,photo:b.image||''});
-  if(b.action==='photo')demo.gallery.unshift({id,photo:b.image,caption:b.caption,day:b.day});
+  if(b.action==='photo')demo.gallery.unshift({id,photo:b.image,caption:b.caption});
   if(b.action==='relay'){demo.settings.relayLink=b.link;demo.settings.relayOn=b.on?'yes':'no';}
   if(b.action==='now'){let hit=false;demo.programme.forEach(p=>{if(p.row===b.row){p.status='now';hit=true}else p.status=hit?'':'done';});}
-  if(b.action==='remove')demo[b.kind]=demo[b.kind].filter(x=>x.id!==b.id);
+  if(b.action==='account')demoPriv[b.kind].push({id,date:b.date,type:b.type,details:b.details,amount:b.amount});
+  if(b.action==='saman')demoPriv.saman.push({id,item:b.item,qty:b.qty,who:b.who,done:false});
+  if(b.action==='tick')demoPriv.saman.find(x=>x.id===b.id).done=b.done;
+  if(b.action==='remove'){const o=demoPriv[b.kind]?demoPriv:demo;o[b.kind]=o[b.kind].filter(x=>x.id!==b.id);}
+  priv=JSON.parse(JSON.stringify(demoPriv));
   return JSON.parse(JSON.stringify(demo));
 }
 
@@ -381,14 +405,15 @@ async function load(){
 }
 async function send(body){
   ver++;
-  if(DEMO){const d=demoCall(body);if(body.action!=='check')apply(d,true);return;}
+  if(DEMO){apply(demoCall(body),true);drawPriv();return;}
   if(OFFLINE)throw new Error(t('eSheet'));
   let j;
   try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,code})});j=await r.json();}
   catch(e){throw new Error(t('eNet'));}
   finally{ver++;}
   if(!j.ok)throw new Error(/passcode is not right/.test(j.error)?t('ePass'):j.error||t('eAny'));
-  apply(j,true);
+  if(j.private)priv=j.private;delete j.private; // accounts and saman: only ever sent to signed-in organisers
+  apply(j,true);drawPriv();
 }
 let last='';
 function apply(d,mine){
@@ -415,7 +440,7 @@ let relayKey=null;
 function drawRelay(){
   const s=data.settings,on=/^(yes|true|on)$/i.test(s.relayOn||''),link=safeUrl(s.relayLink),id=ytId(link),key=on+'|'+link+(on&&id?'':lang);
   if(key===relayKey)return;relayKey=key; // never rebuild a playing video
-  const p=$('player');p.replaceChildren();p.hidden=!(on&&link);
+  const p=$('player');p.replaceChildren();p.hidden=!(on&&link);$('noRelay').hidden=!p.hidden;
   if(on&&id)p.append(el('iframe',{src:`https://www.youtube.com/embed/${id}?playsinline=1&rel=0`,title:'Radha Kalyanam live relay',allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:'',referrerpolicy:'strict-origin-when-cross-origin'}));
   else if(on&&link)p.append(el('div',{class:'off'},el('b',{},t('relayOn')),el('a',{class:'btn yellow',href:link,target:'_blank',rel:'noopener'},t('watch'))));
 }
@@ -438,27 +463,59 @@ function drawProgramme(){
   })))):[el('p',{class:'empty'},t('noProg'))]));
 }
 function drawGallery(){
-  const has=d=>data.gallery.some(g=>g.day===d);
-  const opts=[['all',t('all')],['1',t('f1')],['2',t('f2')]].filter(o=>o[0]==='all'||has(o[0]));
-  if(!opts.some(o=>o[0]===dayFilter))dayFilter='all';
-  $('filters').hidden=opts.length<3;
-  $('filters').replaceChildren(...opts.map(o=>el('button',{'aria-pressed':String(o[0]===dayFilter),onclick:()=>{dayFilter=o[0];drawGallery()}},o[1])));
-  const list=data.gallery.filter(g=>dayFilter==='all'||g.day===dayFilter);
+  const list=data.gallery;
   $('grid').replaceChildren(...(list.length?list.map((g,i)=>el('div',{},el('button',{class:'pic','aria-label':t('open')+(g.caption?': '+g.caption:''),onclick:()=>openLb(list,i)},el('img',{src:src(g.photo,480),alt:g.caption||t('photo'),loading:'lazy'})),removeBtn('gallery',g.id))):[el('p',{class:'empty',style:'grid-column:1/-1'},t('noPhoto'))]));
 }
 function drawUv(){
   const s=data.settings,text=pick(s,'unchavruthi'),list=data.unchavruthi||[];
   $('uvbox').replaceChildren(...(text?[el('p',{class:'lead',style:'white-space:pre-line'},text)]:[]),
-    ...(list.length?[el('ul',{class:'uv'},...list.map(u=>el('li',{},el('b',{},[u.date,u.time].filter(Boolean).join(', ')),el('div',{},pick(u,'place')),pick(u,'note')?el('small',{},pick(u,'note')):'')))]:text?[]:[el('p',{class:'empty'},t('noUv'))]));
-  $('nivTile').href=safeUrl(s.signupLink)||SIGNUP_LINK;
+    ...(list.length?[el('ul',{class:'uv'},...list.map(u=>el('li',{},el('b',{},[u.date,u.time].filter(Boolean).join(', ')),el('div',{},pick(u,'place')),pick(u,'note')?el('small',{},pick(u,'note')):'')))]:[]));
 }
-function drawVisit(){
-  const s={...data.settings,signupLink:data.settings.signupLink||SIGNUP_LINK},parts=[],add=(h,t,u,l)=>{u=safeUrl(u);if(t||u)parts.push(el('div',{},el('h3',{},h),t?el('p',{},t):null,u?el('a',{class:'btn main',href:u,target:'_blank',rel:'noopener'},l):null));};
-  add(t('where'),pick(s,'venue'),s.mapLink,t('maps'));
-  add(t('niv'),safeUrl(s.signupLink)?t('nivText'):'',s.signupLink,t('nivBtn'));
-  add(t('contact'),s.contact);add(t('notes'),pick(s,'notes'));
-  $('visitbox').replaceChildren(...(parts.length?parts:[el('p',{class:'empty'},t('noVisit'))]));
+/* ---------- accounts and saman: organisers only ---------- */
+const money=n=>(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const day=d=>/^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+'T00:00:00').toLocaleDateString(lang==='ta'?'ta-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}):d;
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+const locked=()=>el('div',{class:'lock'},el('p',{},t('lockT')),el('button',{class:'btn main',onclick:()=>{afterLogin=cur;openTab('organiser')}},t('signin')));
+const field=(label,input)=>el('label',{},t(label),input);
+function entryForm(title,button,fields,save){
+  const b=el('button',{class:'btn main'},t(button)),f=el('form',{class:'entry'},el('h3',{},t(title)),...fields,b);
+  f.onsubmit=async e=>{e.preventDefault();b.disabled=true;b.textContent=t('bSave');
+    try{const v=save(f);f.dataset.sent=1;await send(v);toast(t('okEntry'))}catch(x){delete f.dataset.sent;b.disabled=false;b.textContent=t(button);toast(x.message)}};
+  return f;
 }
+function drawAccounts(box,kind){
+  if(!signedIn||!priv){box.replaceChildren(locked());return;}
+  const rows=priv[kind],tot=k=>rows.filter(r=>r.type===k).reduce((a,r)=>a+r.amount,0),i=tot('in'),o=tot('out');
+  const cell=(l,n)=>el('div',{},t(l),el('b',{},money(n)));
+  box.replaceChildren(el('div',{class:'sum'},cell('received',i),cell('spent',o),cell('balance',i-o)),
+    rows.length?el('ul',{class:'book'},...rows.slice().reverse().map(r=>el('li',{},el('div',{class:'d'},el('b',{},r.details),el('small',{},[t(r.type==='out'?'spent':'received'),day(r.date)].filter(Boolean).join(', ')),removeBtn(kind,r.id)),el('span',{class:'amt'},(r.type==='out'?'- ':'+ ')+money(r.amount))))):el('p',{class:'empty',style:'margin-bottom:18px'},t('noAcc')),
+    entryForm('addEntry','saveEntry',[field('type',el('select',{name:'type'},el('option',{value:'in'},t('received')),el('option',{value:'out'},t('spent')))),
+      field('amount',el('input',{name:'amount',type:'number',inputmode:'decimal',min:'0',step:'0.01',required:''})),field('details',el('input',{name:'details',maxlength:'140',required:''})),field('date',el('input',{name:'date',type:'date',value:today()}))],
+      f=>{const amount=+f.amount.value,details=f.details.value.trim();if(!(amount>0))throw new Error(t('eAmount'));if(!details)throw new Error(t('eDetails'));return{action:'account',kind,type:f.elements.type.value,amount,details,date:f.date.value}}));
+}
+function drawSaman(){
+  const box=$('saman');if(!signedIn||!priv){box.replaceChildren(locked());return;}
+  const rows=priv.saman,tick=(r,c)=>{c.disabled=true;send({action:'tick',id:r.id,done:c.checked}).catch(x=>{c.checked=r.done;c.disabled=false;toast(x.message)})};
+  box.replaceChildren(rows.length?el('p',{class:'dates'},t('samanLeft',{n:rows.filter(r=>r.done).length,m:rows.length})):'',
+    rows.length?el('ul',{class:'book'},...rows.map((r,i)=>{const c=el('input',{type:'checkbox','aria-label':r.item,onchange:e=>tick(r,e.target)});c.checked=r.done;
+      return el('li',{class:r.done?'got':''},c,el('div',{class:'d'},el('b',{},r.item),r.who?el('small',{},r.who):null,removeBtn('saman',r.id)),el('span',{class:'amt'},r.qty))})):el('p',{class:'empty',style:'margin-bottom:18px'},t('noSaman')),
+    entryForm('addSaman','saveSaman',[field('samanItem',el('input',{name:'thing',maxlength:'80',required:''})),field('samanQty',el('input',{name:'qty',maxlength:'40'})),field('samanWho',el('input',{name:'who',maxlength:'60'}))],
+      f=>{const item=f.thing.value.trim();if(!item)throw new Error(t('eItem'));return{action:'saman',item,qty:f.qty.value.trim(),who:f.who.value.trim()}}));
+}
+function drawPriv(){ // a half-typed entry is kept: only redraw a list whose form is untouched or just saved
+  const typing=id=>[...$(id).querySelectorAll('.entry')].some(f=>!f.dataset.sent&&[...f.querySelectorAll('input:not([type=date])')].some(i=>i.value));
+  if(!signedIn||!typing('rkacc'))drawAccounts($('rkacc'),'rkAccounts');
+  if(!signedIn||!typing('uvacc'))drawAccounts($('uvacc'),'uvAccounts');
+  if(!signedIn||!typing('saman'))drawSaman();
+}
+
+/* ---------- nivedhyam: the whole sign-up site, always its newest version ---------- */
+function syncNiv(){ // same website address, so the chosen language can be passed on
+  const f=document.querySelector('#nivedhyam iframe');if(!f)return;
+  try{const d=f.contentDocument;if(d.getElementById('lang').classList.contains('on'))d.querySelector(`[data-lang=${lang}]`).click();
+    else if(d.documentElement.lang!==lang)d.querySelector('[data-act=lang]').click();}catch(e){}
+}
+function openNiv(){if(!document.querySelector('#nivedhyam iframe'))$('nivedhyam').append(el('iframe',{src:safeUrl(data&&data.settings.signupLink)||SIGNUP_LINK,title:'Nivedhyam',onload:syncNiv}));}
 function drawOrg(){
   $('login').hidden=signedIn;$('panel').hidden=!signedIn;if(!signedIn||!data)return;
   const sel=$('fNow').row;
@@ -466,15 +523,18 @@ function drawOrg(){
     sel.replaceChildren(...data.programme.map(p=>el('option',{value:p.row},`${t('day')} ${p.day}, ${p.time} ${pick(p,'title')}`)));if(cur)sel.value=cur.row;}
   const f=$('fRelay');if(!f.contains(document.activeElement)&&!f.dataset.dirty){f.link.value=data.settings.relayLink||'';f.on.checked=/^(yes|true|on)$/i.test(data.settings.relayOn||'');}
 }
-function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();drawVisit();drawUv();drawOrg();}
+function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();drawUv();drawOrg();}
 
 
 /* ---------- moving around ---------- */
-const TABS=['live','unchavruthi','programme','gallery','visit','organiser'];
-function go(t){if(!TABS.includes(t))t='live';TABS.forEach(x=>$(x).hidden=x!==t);
-  document.querySelectorAll('#nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));}
-function openTab(t){try{if(location.hash.slice(1)!==t)history.pushState(null,'','#'+t)}catch(e){}go(t);const y=document.querySelector('main').getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo(0,y);}
-$('nav').onclick=e=>{const b=e.target.closest('button');if(b)openTab(b.dataset.tab)};
+const PAGES=['live','radha','unchavruthi','nivedhyam','organiser'];
+function go(p){if(!PAGES.includes(p))p='live';cur=p;PAGES.forEach(x=>$(x).hidden=x!==p);
+  document.body.classList.toggle('inner',p!=='live');document.body.classList.toggle('niv',p==='nivedhyam');$('back').hidden=p==='live';
+  if(p==='nivedhyam')openNiv();if(sub[p])showSub(p,sub[p]);}
+function showSub(p,id){sub[p]=id;document.querySelectorAll(`[data-tabs=${p}] button`).forEach(b=>{const on=b.dataset.sub===id;b.setAttribute('aria-selected',String(on));$(b.dataset.sub).hidden=!on});}
+document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{showSub(b.closest('[data-tabs]').dataset.tabs,b.dataset.sub);
+  if(signedIn&&!DEMO&&/acc$|saman/.test(b.dataset.sub))send({action:'check'}).catch(()=>{});}); // fetch entries added by other organisers
+function openTab(p){try{if(location.hash.slice(1)!==p)history.pushState(null,'','#'+p)}catch(e){}go(p);scrollTo(0,0);}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go));
 addEventListener('popstate',()=>go(location.hash.slice(1))); // the phone's Back button returns to the icons
 $('more').onclick=()=>{shown+=15;drawFeed()};
@@ -501,21 +561,21 @@ async function shrink(file){ // phone photos are large: resize before upload
 }
 function onForm(id,busy,fn){const f=$(id);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent=t(busy);
   try{const m=await fn(f,b);if(m)toast(m)}catch(x){toast(x.message)}finally{b.disabled=false;b.textContent=t(b.dataset.t)}}}
-onForm('login','bSign',async f=>{code=f.code.value.trim();await send({action:'check'});signedIn=true;store.set('rk-code',DEMO?null:code);f.reset();draw();return t(DEMO?'okDemo':'okSign')});
+onForm('login','bSign',async f=>{code=f.code.value.trim();await send({action:'check'});signedIn=true;store.set('rk-code',DEMO?null:code);f.reset();draw();drawPriv();if(afterLogin){openTab(afterLogin);afterLogin=''}return t(DEMO?'okDemo':'okSign')});
 onForm('fUpdate','bPost',async f=>{const text=f.text.value.trim(),textTa=f.textTa.value.trim(),file=f.photo.files[0];if(!text&&!textTa&&!file)throw new Error(t('eEmpty'));
   await send({action:'update',text,textTa,image:file?await shrink(file):''});f.reset();return t('okPost')});
 onForm('fNow','bSave',async f=>{const row=+f.row.value,p=data.programme.find(x=>x.row===row);if(!p)throw new Error(t('eProg'));await send({action:'now',row,title:p.title});return t('okNow')+pick(p,'title')});
 $('fRelay').oninput=()=>$('fRelay').dataset.dirty=1;
 onForm('fRelay','bSave',async f=>{const link=f.link.value.trim(),on=f.on.checked;if(on&&!link)throw new Error(t('eLink'));await send({action:'relay',link,on});delete f.dataset.dirty;return t(on?'okOn':'okOff')});
 onForm('fPhotos','bAdd',async(f,b)=>{const files=[...f.photos.files];let n=0;
-  try{for(const x of files){b.textContent=t('bAddN',{a:n+1,b:files.length});await send({action:'photo',image:await shrink(x),caption:f.caption.value.trim(),day:f.day.value});n++;}}
+  try{for(const x of files){b.textContent=t('bAddN',{a:n+1,b:files.length});await send({action:'photo',image:await shrink(x),caption:f.caption.value.trim()});n++;}}
   catch(e){throw new Error((n?t('partPhotos',{n}):'')+e.message)}
   f.reset();return t('okPhotos',{n})});
-$('logout').onclick=()=>{signedIn=false;code='';store.set('rk-code',null);draw()};
+$('logout').onclick=()=>{signedIn=false;code='';priv=null;store.set('rk-code',null);draw();drawPriv()};
 
 /* ---------- start ---------- */
-$('demo').hidden=!DEMO;$('nivTile').href=SIGNUP_LINK;setLang(lang);if(mustAsk)$('ask').showModal();go(location.hash.slice(1));
-load().then(()=>{if(code&&!DEMO)send({action:'check'}).then(()=>{signedIn=true;draw()}).catch(()=>{})});
+$('demo').hidden=!DEMO;setLang(lang);if(mustAsk)$('ask').showModal();go(location.hash.slice(1));
+load().then(()=>{if(code&&!DEMO)send({action:'check'}).then(()=>{signedIn=true;draw();drawPriv()}).catch(()=>{})});
 if(!DEMO&&!OFFLINE){(function tick(){setTimeout(async()=>{if(!document.hidden)await load();tick()},25000+Math.random()*10000)})();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});}
 setInterval(()=>{if(data)document.querySelectorAll('.feed time').forEach(n=>n.textContent=when(n.dateTime))},60000);

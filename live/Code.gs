@@ -8,9 +8,14 @@ const TABS = {
   Programme: ['Day', 'Time', 'Title', 'Note', 'Status', 'Title Tamil', 'Note Tamil'],
   Unchavruthi: ['Date', 'Time', 'Place', 'Note', 'Place Tamil', 'Note Tamil'],
   Updates: ['Id', 'Time', 'Text', 'Photo', 'Text Tamil'],
-  Gallery: ['Id', 'Time', 'Photo', 'Caption', 'Day']
+  Gallery: ['Id', 'Time', 'Photo', 'Caption'],
+  'Radha Kalyanam Accounts': ['Id', 'Date', 'Type', 'Details', 'Amount'],
+  'Unchavruthi Accounts': ['Id', 'Date', 'Type', 'Details', 'Amount'],
+  'Unchavruthi Saman': ['Id', 'Item', 'Quantity', 'Who', 'Ready']
 };
-const SETTINGS = ['relayLink', 'relayOn', 'venue', 'mapLink', 'contact', 'signupLink', 'notes', 'venueTa', 'notesTa', 'unchavruthi', 'unchavruthiTa'];
+const SETTINGS = ['relayLink', 'relayOn', 'signupLink', 'unchavruthi', 'unchavruthiTa'];
+// These three are sent only to organisers who are signed in, never to the public.
+const PRIVATE = { rkAccounts: 'Radha Kalyanam Accounts', uvAccounts: 'Unchavruthi Accounts', saman: 'Unchavruthi Saman' };
 const CACHE_KEY = 'public-data';
 
 function onOpen() {
@@ -78,8 +83,13 @@ function doPost(e) {
       lock.waitLock(20000);
       change_(b, photo);
       SpreadsheetApp.flush();
+    } else {
+      lock.waitLock(20000);
     }
-    return text_(remember_(JSON.stringify(read_())));
+    const out = read_();
+    remember_(JSON.stringify(out)); // saved for the public BEFORE the private part is added
+    out.private = private_();
+    return text_(JSON.stringify(out));
   } catch (err) {
     return text_(JSON.stringify({ ok: false, error: String(err.message || err) }));
   } finally {
@@ -94,7 +104,7 @@ function change_(b, photo) {
     append_('Updates', [Utilities.getUuid(), now, String(b.text || '').slice(0, 600), photo, String(b.textTa || '').slice(0, 600)]);
   } else if (b.action === 'photo') {
     if (!photo) throw new Error('No photo was received.');
-    append_('Gallery', [Utilities.getUuid(), now, photo, String(b.caption || '').slice(0, 140), b.day === '2' ? '2' : '1']);
+    append_('Gallery', [Utilities.getUuid(), now, photo, String(b.caption || '').slice(0, 140)]);
   } else if (b.action === 'relay') {
     setting_('relayLink', String(b.link || ''));
     setting_('relayOn', b.on ? 'yes' : 'no');
@@ -108,8 +118,23 @@ function change_(b, photo) {
     const status = [];
     for (let k = 0; k < n; k++) status.push([k < i ? 'done' : k === i ? 'now' : '']);
     s.getRange(2, 5, n, 1).setValues(status);
+  } else if (b.action === 'account') {
+    const amount = Number(b.amount);
+    if (b.kind !== 'rkAccounts' && b.kind !== 'uvAccounts') throw new Error('Unknown accounts.');
+    if (!(amount > 0) || !b.details) throw new Error('Enter the amount and what it is for.');
+    const s = tab_(PRIVATE[b.kind]);
+    append_(PRIVATE[b.kind], [Utilities.getUuid(), String(b.date || '').slice(0, 20), b.type === 'out' ? 'Spent' : 'Received', String(b.details).slice(0, 140), '']);
+    s.getRange(s.getLastRow(), 5).setNumberFormat('0.00').setValue(amount); // a real number, so you can total it in the sheet
+  } else if (b.action === 'saman') {
+    if (!b.item) throw new Error('Write the item name.');
+    append_(PRIVATE.saman, [Utilities.getUuid(), String(b.item).slice(0, 80), String(b.qty || '').slice(0, 40), String(b.who || '').slice(0, 60), '']);
+  } else if (b.action === 'tick') {
+    const s = tab_(PRIVATE.saman);
+    const at = s.getDataRange().getDisplayValues().map(function (r) { return r[0]; }).indexOf(String(b.id));
+    if (at < 1) throw new Error('That item is no longer in the list.');
+    s.getRange(at + 1, 5).setValue(b.done ? 'yes' : '');
   } else if (b.action === 'remove') {
-    const name = { updates: 'Updates', gallery: 'Gallery' }[b.kind];
+    const name = { updates: 'Updates', gallery: 'Gallery', rkAccounts: PRIVATE.rkAccounts, uvAccounts: PRIVATE.uvAccounts, saman: PRIVATE.saman }[b.kind];
     if (!name) throw new Error('Unknown item.');
     const s = tab_(name);
     const rows = s.getDataRange().getDisplayValues();
@@ -135,7 +160,27 @@ function read_() {
     updates: rows_('Updates').filter(function (r) { return r[0]; }).slice(-60).reverse()
       .map(function (r) { return { id: r[0], time: r[1], text: r[2], photo: r[3], textTa: r[4] || '' }; }),
     gallery: rows_('Gallery').filter(function (r) { return r[0] && r[2]; }).slice(-300).reverse()
-      .map(function (r) { return { id: r[0], photo: r[2], caption: r[3], day: r[4] }; })
+      .map(function (r) { return { id: r[0], photo: r[2], caption: r[3] }; })
+  };
+}
+
+/** Accounts and saman. Rows typed straight into the sheet get an Id here, so they can be removed from the app too. */
+function private_() {
+  const get = function (name) {
+    const s = tab_(name);
+    return s.getDataRange().getDisplayValues().map(function (r, i) {
+      if (i > 0 && !r[0] && (r[1] || r[3])) { r[0] = Utilities.getUuid(); s.getRange(i + 1, 1).setValue(r[0]); }
+      return r;
+    }).slice(1).filter(function (r) { return r[0]; });
+  };
+  const book = function (name) {
+    return get(name).map(function (r) {
+      return { id: r[0], date: r[1], type: /^(spent|out|expense)/i.test(r[2].trim()) ? 'out' : 'in', details: r[3], amount: Number(r[4].replace(/[^\d.]/g, '')) || 0 };
+    });
+  };
+  return {
+    rkAccounts: book(PRIVATE.rkAccounts), uvAccounts: book(PRIVATE.uvAccounts),
+    saman: get(PRIVATE.saman).map(function (r) { return { id: r[0], item: r[1], qty: r[2], who: r[3], done: /^(yes|y|true|done|ready)/i.test(r[4].trim()) }; })
   };
 }
 
