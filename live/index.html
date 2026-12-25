@@ -357,7 +357,7 @@ async function load(){
 }
 let last='';
 function apply(d){
-  if(!DEMO){const at=u=>{const n=+new Date(u.time);return isNaN(n)?Infinity:n};d={...d,updates:[...d.updates,...POSTED].sort((a,b)=>at(b)===at(a)?0:at(b)-at(a))};}
+  if(!DEMO){const at=u=>{const n=+stamp(u.time);return isNaN(n)?Infinity:n};d={...d,updates:[...d.updates,...POSTED].sort((a,b)=>at(b)===at(a)?0:at(b)-at(a))};}
   $('stale').hidden=true;
   const sig=ready+JSON.stringify(d);if(sig===last)return;
   const old=data&&data.updates[0]&&data.updates[0].id,fresh=d.updates[0];
@@ -370,7 +370,13 @@ function apply(d){
 const src=(p,w)=>/^(data:|https?:|photos\/)/.test(p)?p:`https://drive.google.com/thumbnail?id=${encodeURIComponent(p)}&sz=w${w}`;
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:live\/|embed\/|shorts\/|watch\?(?:.*&)?v=))([\w-]{11})/);return m?m[1]:'';}
-function when(iso){const d=new Date(iso);if(isNaN(d))return iso||'';const m=Math.round((Date.now()-d)/6e4);
+// Times typed in the sheet, such as "25 Dec 2026, 3:45 PM", are Indian time on every phone.
+function stamp(x){
+  const m=String(x).trim().match(/^(\d{1,2})\s+([a-z]{3})[a-z]*\.?\s+(\d{4})(?:,?\s+(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?)?$/i),k=m?'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[2].toLowerCase()):-1;
+  if(!m||k<0||k%3)return new Date(/^\d{4}-\d\d-\d\dT/.test(x)?x:NaN);
+  return new Date(Date.UTC(+m[3],k/3,+m[1],(+m[4]||0)%12+(/p/i.test(m[6]||'')?12:0),+m[5]||0)-198e5);
+}
+function when(iso){const d=stamp(iso);if(isNaN(d))return iso||'';const m=Math.round((Date.now()-d)/6e4);
   if(m<1)return t('justNow');if(m<60)return t('minAgo',{n:m});
   return d.toLocaleString(lang==='ta'?'ta-IN':'en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
 
