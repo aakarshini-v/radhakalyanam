@@ -59,6 +59,8 @@ header .wrap{position:relative;padding-top:26px;padding-bottom:30px;min-height:1
 html[lang=ta] h1{font-size:clamp(30px,8.2vw,54px);line-height:1.3}
 html[lang=ta] nav button{font-size:13.5px}
 html[lang=ta] .tamil{display:none}
+html[lang=ta] body:not(.inner) h1{max-width:none;margin-top:0}
+html[lang=ta] body:not(.inner) .yr{display:block;font-size:.72em}
 #ask{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:var(--beige);color:var(--red)}
 #ask .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
 #ask svg{width:190px;height:190px;margin-bottom:20px}
@@ -91,7 +93,7 @@ html[lang=ta] .slip th,html[lang=ta] .slip td:first-child{font-size:14px}
 .slip .sub td{font-weight:700;background:var(--beige)}
 .slip tfoot td{font-weight:700;font-size:19px;color:#fff;background:var(--red);border:0}
 body.inner header .wrap{min-height:0;padding-top:12px;padding-bottom:12px}
-body.inner .kolam,body.inner .when,body.inner .tamil{display:none}
+body.inner .yr,body.inner .kolam,body.inner .when,body.inner .tamil{display:none}
 body.inner .top{position:absolute;right:18px;top:10px}
 body.inner h1{font-size:19px;line-height:1.3;margin:9px 0;max-width:calc(100% - 142px)}
 
@@ -192,7 +194,7 @@ section>h2{margin-bottom:12px}
   <svg class="kolam" id="kolam" viewBox="0 0 300 300" aria-hidden="true"></svg>
   <div class="top"><p class="tamil" lang="ta">ஸ்ரீ ராதா கல்யாணம்</p>
     <div class="switch" role="group" aria-label="Language / மொழி"><button data-lang="ta" lang="ta">தமிழ்</button><button data-lang="en" lang="en">English</button></div></div>
-  <h1 data-t="title"></h1>
+  <h1><span class="yr" data-t="yr"></span> <span data-t="title"></span></h1>
   <p class="when" data-t="place"></p>
 </div></header>
 
@@ -276,9 +278,9 @@ let data=null,shown=15,ready=DEMO,photos=[],lbi=0;
 
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
-en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip1:'13/12 Unchavruthi Samarpanam',sNote:'Note',sCount:'Count',sAmt:'Amount',sCoins:'Coins',sCash:'Cash total',sTotal:'Total',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
+en:{yr:'33rd',title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip1:'13/12 Unchavruthi Samarpanam',sNote:'Note',sCount:'Count',sAmt:'Amount',sCoins:'Coins',sCash:'Cash total',sTotal:'Total',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
  programme:'Programme',gallery:'Gallery',latest:'Latest updates',older:'Show older updates',
- noSaman:'The saman list will appear here soon.',accLater:'These accounts will be uploaded later.',samanLeft:'{n} of {m} ready',
+ noSaman:'The unchavruthi saman list will be uploaded soon.',accLater:'These accounts will be uploaded later.',samanLeft:'{n} of {m} ready',
  now:'Happening now',relay:'Live relay',
  video:'Radha Kalyanam video',day:'Day',
  close:'Close',prev:'Previous',nextB:'Next',day1:'Day 1, Saturday 9 January',day2:'Day 2, Sunday 10 January',
@@ -290,9 +292,9 @@ en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam account
  
  
  },
-ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip1:'13/12 உஞ்சவ்ருத்தி ஸமர்ப்பணம்',sNote:'நோட்டு',sCount:'எண்ணிக்கை',sAmt:'தொகை',sCoins:'நாணயங்கள்',sCash:'ரொக்கம் மொத்தம்',sTotal:'மொத்தம்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
+ta:{yr:'33-ஆம் ஆண்டு',title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip1:'13/12 உஞ்சவ்ருத்தி ஸமர்ப்பணம்',sNote:'நோட்டு',sCount:'எண்ணிக்கை',sAmt:'தொகை',sCoins:'நாணயங்கள்',sCash:'ரொக்கம் மொத்தம்',sTotal:'மொத்தம்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
  programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
- noSaman:'சாமான் பட்டியல் விரைவில் இங்கே தோன்றும்.',accLater:'இந்தக் கணக்குகள் பின்னர் பதிவேற்றப்படும்.',samanLeft:'{m}-இல் {n} தயார்',
+ noSaman:'உஞ்சவ்ருத்தி சாமான்கள் பட்டியல் விரைவில் பதிவேற்றப்படும்.',accLater:'இந்தக் கணக்குகள் பின்னர் பதிவேற்றப்படும்.',samanLeft:'{m}-இல் {n} தயார்',
  now:'இப்போது நடப்பது',relay:'நேரலை ஒளிபரப்பு',
  video:'ராதா கல்யாணம் வீடியோ',day:'நாள்',
  close:'மூடுக',prev:'முந்தையது',nextB:'அடுத்தது',day1:'முதல் நாள், சனி, ஜனவரி 9',day2:'இரண்டாம் நாள், ஞாயிறு, ஜனவரி 10',
