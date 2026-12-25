@@ -71,6 +71,14 @@ html[lang=ta] nav button{font-size:13.5px}
 html[lang=ta] .tamil{display:none}
 html[lang=ta] body:not(.inner) h1{max-width:none;margin-top:0}
 html[lang=ta] body:not(.inner) .yr{display:block;font-size:.72em}
+#splash{position:fixed;inset:0;z-index:60;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity .4s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .ph{width:min(100%,560px);border:6px solid var(--beige);border-radius:14px;overflow:hidden;margin-bottom:22px;background:var(--red-deep)}
+#splash img{display:block;width:100%;max-height:62dvh;object-fit:cover}
+#splash .n1{font:700 24px/1.4 var(--display)}
+#splash .n2{font:700 21px/1.4 var(--display)}
+#splash .n3{margin-top:6px;color:var(--beige)}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
 #ask{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:var(--beige);color:var(--red)}
 #ask .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
 #ask svg{width:190px;height:190px;margin-bottom:20px}
@@ -198,6 +206,19 @@ section>h2,#slipPage h2{margin-bottom:12px}
 </style>
 </head>
 <body>
+<div id="splash" hidden><div class="ph"><img src="photos/radha-krishna.jpg" alt="Radha Krishna"></div>
+  <p class="n1">33-ஆம் ஆண்டு ஸ்ரீ ராதா கல்யாணம்</p><p class="n2">33rd Sri Radha Kalyanam</p><p class="n3">திருவானைக்கோவில் · Thiruvanaikoil</p></div>
+<script>
+/* Opening photo: once each time the app is opened, not when a page refreshes itself. Tap to skip. */
+(function(){var s=document.getElementById('splash');
+  try{if(sessionStorage.getItem('rk_splash'))return s.remove();sessionStorage.setItem('rk_splash','1')}catch(e){}
+  s.hidden=false;var img=s.querySelector('img'),gone=false,timer;
+  function end(){if(gone)return;gone=true;clearTimeout(timer);s.classList.add('out');setTimeout(function(){s.remove()},450);dispatchEvent(new Event('splashend'))}
+  s.onclick=end;timer=setTimeout(end,6000); // never waits longer than this on a slow connection
+  function shown(){clearTimeout(timer);timer=setTimeout(end,3000)}
+  if(img.complete&&img.naturalWidth)shown();else{img.onload=shown;img.onerror=end}
+})();
+</script>
 <div class="demo" id="demo" data-t="demo" hidden></div>
 
 <header><div class="wrap">
@@ -481,7 +502,7 @@ $('lightbox').ontouchend=e=>{if(tx===null||photos.length<2)return;const d=e.chan
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)}
 
 /* ---------- start ---------- */
-$('demo').hidden=!DEMO;setLang(lang);if(mustAsk)$('ask').showModal();go(location.hash.slice(1));
+$('demo').hidden=!DEMO;setLang(lang);if(mustAsk){const ask=()=>$('ask').showModal();if($('splash')&&!$('splash').classList.contains('out'))addEventListener('splashend',ask,{once:true});else ask();}go(location.hash.slice(1));
 load();
 if(!DEMO){(function tick(){setTimeout(async()=>{if(!document.hidden)await load();tick()},25000+Math.random()*10000)})();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});}
