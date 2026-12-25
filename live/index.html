@@ -37,7 +37,7 @@ const SIGNUP_LINK = "https://aakarshini-v.github.io/radha-kalyanam-nivedhyam/";
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 h1,h2,h3,p{margin:0}
 h2{font:700 25px/1.25 var(--display);color:var(--red);text-wrap:balance}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -72,7 +72,12 @@ h1{font:700 clamp(38px,10.5vw,68px)/1.02 var(--display);margin:2px 0 12px;max-wi
 .kolam circle,.kolam-ask circle{fill:currentColor}
 @media(prefers-reduced-motion:no-preference){header .kolam path{animation:draw 1.8s ease-out both}@keyframes draw{from{stroke-dashoffset:1}}}
 
-.back{background:none;border:0;color:var(--red);font-weight:600;min-height:44px;padding:4px 12px 4px 0;margin-bottom:4px}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:flex;padding:0 4px}
+nav button{flex:1 1 auto;background:none;border:0;border-top:4px solid transparent;min-height:56px;padding:0 4px 4px;color:var(--quiet);font-weight:600;font-size:15px}
+html[lang=ta] nav button{font-size:13px}
+nav button[aria-current=page]{color:var(--red);border-top-color:var(--red)}
+.gap{margin-top:30px}
 body.inner header .wrap{min-height:0;padding-top:12px;padding-bottom:12px}
 body.inner .kolam,body.inner .when,body.inner .tamil{display:none}
 body.inner .top{position:absolute;right:18px;top:10px}
@@ -91,21 +96,12 @@ body.inner h1{font-size:19px;line-height:1.3;margin:9px 0;max-width:calc(100% - 
 .lock .btn{margin-top:12px}
 
 /* the nivedhyam planner, shown whole inside the app */
-body.niv{padding-bottom:0}
-body.niv main.wrap{padding:6px 0 0;max-width:none}
-body.niv .back{margin-left:18px}
-#nivedhyam iframe{display:block;width:100%;height:calc(100dvh - 116px);min-height:420px;border:0;background:var(--beige)}
+body.niv main.wrap{padding:0;max-width:none}
+#nivedhyam iframe{display:block;width:100%;height:calc(100dvh - 131px - env(safe-area-inset-bottom));min-height:420px;border:0;background:var(--beige)}
 
 main.wrap{padding-top:22px;padding-bottom:36px}
 section>h2{margin-bottom:12px}
 
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:178px;padding:16px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--beige);color:var(--red);font:700 20px/1.25 var(--display);text-align:center;text-decoration:none}
-.tile svg{width:104px;height:104px;fill:none}
-.tile.wide{grid-column:1/-1;flex-direction:row;gap:16px;min-height:124px;}
-.tile.wide svg{width:142px;height:88px;flex:none}
-.tile:active{transform:scale(.98)}
-html[lang=ta] .tile{font-size:18px}
 .dates{font-weight:600;font-size:19px;margin-bottom:6px}
 .lead{color:var(--quiet);margin-bottom:20px;max-width:36em}
 .uv{list-style:none;margin:0 0 18px;padding:0;max-width:620px}
@@ -151,9 +147,6 @@ html[lang=ta] .tile{font-size:18px}
 .prog .tag{font-weight:600;font-size:15px;color:var(--red-deep)}
 .prog li.is-done strong,.prog li.is-done .t{color:var(--quiet);font-weight:400}
 
-.tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
-.tabs button{flex:1 1 auto;min-height:48px;padding:4px 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:600}
-.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover}
 .grid .del{display:block}
@@ -169,20 +162,16 @@ html[lang=ta] .tile{font-size:18px}
 .lb .imgbox{min-height:0}
 .lb iframe,.lb video{width:100%;height:100%;border:0;background:#000}
 
-.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;width:max-content;max-width:calc(100vw - 32px)}
+.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;width:max-content;max-width:calc(100vw - 32px)}
 .stale{color:var(--quiet);font-size:15px;margin-bottom:10px}
 
 @media(min-width:820px){
-  .tiles{grid-template-columns:1fr 1fr 1.25fr;gap:18px;margin-bottom:38px}
-  .tile.wide{grid-column:auto}
   header .wrap{padding-top:40px;padding-bottom:44px}
   h1{max-width:none}.when{max-width:none}
   .kolam{right:165px;width:200px;height:200px;opacity:.85}
   main.wrap{padding-top:30px}
-  .livecols{display:grid;grid-template-columns:1.65fr 1fr;gap:34px}
   .days{display:grid;grid-template-columns:1fr 1fr;gap:34px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
-  .toast{bottom:28px}
 }
 </style>
 </head>
@@ -197,50 +186,43 @@ html[lang=ta] .tile{font-size:18px}
   <p class="when" data-t="place"></p>
 </div></header>
 
+<nav aria-label="Main"><div class="wrap" id="nav">
+  <button data-tab="updates" data-t="tUpdates"></button>
+  <button data-tab="live" data-t="tLive"></button>
+  <button data-tab="gallery" data-t="gallery"></button>
+  <button data-tab="accounts" data-t="accounts"></button>
+  <button data-tab="nivedhyam" data-t="niv"></button>
+</div></nav>
+
 <main class="wrap">
-  <button class="back" id="back" data-go="live" hidden></button>
   <p class="stale" id="stale" role="status" hidden></p>
 
-  <section id="live" hidden>
-    <div class="tiles">
-      <button class="tile" data-go="radha"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(24 60 60)"><path d="M60 114V52" stroke="#1C6B41" stroke-width="4" stroke-linecap="round"/><path d="M60 100l-13-9M60 100l13-9M60 88l-16-11M60 88l16-11M60 76l-18-12M60 76l18-12" stroke="#1C6B41" stroke-width="3" stroke-linecap="round"/><path d="M60 4C82 18 88 38 80 54 75 64 67 68 60 68s-15-4-20-14C32 38 38 18 60 4z" fill="#1C6B41"/><ellipse cx="60" cy="41" rx="14.500" ry="19" fill="#F5BE1B"/><ellipse cx="60" cy="45" rx="10" ry="13" fill="#2A8FA8"/><path d="M60 57c-6 0-7.500-5-7-9 .4-4 3-7 7-3 4-4 6.600-1 7 3 .5 4-1 9-7 9z" fill="#1D2F6F"/></g><g transform="rotate(-24 60 84)"><rect x="6" y="78" width="108" height="12" rx="6" fill="#86102F"/><path d="M18 78v12M102 78v12" stroke="#F5BE1B" stroke-width="4"/><g fill="#FFF3C4"><circle cx="34" cy="84" r="2.600"/><circle cx="52" cy="84" r="2.600"/><circle cx="62" cy="84" r="2.600"/><circle cx="72" cy="84" r="2.600"/><circle cx="82" cy="84" r="2.600"/><circle cx="92" cy="84" r="2.600"/></g></g></svg><span data-t="rk"></span></button>
-      <button class="tile" data-go="unchavruthi"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M36 28c3-13 13-19 24-19s21 6 24 19z" fill="#fff" stroke="#E3CF93" stroke-width="2"/><g fill="#E3CF93"><circle cx="51" cy="20" r="1.700"/><circle cx="60" cy="15" r="1.700"/><circle cx="69" cy="20" r="1.700"/><circle cx="60" cy="23" r="1.700"/></g><path d="M44 36h32l3 11c16 6 25 18 25 32 0 19-19 32-44 32S16 98 16 79c0-14 9-26 25-32z" fill="#B8741A"/><path d="M44 36h32l3 11c-12-3-26-3-38 0z" fill="#965B10"/><rect x="29" y="27" width="62" height="10" rx="5" fill="#D9952F"/><path d="M24 82c2 12 11 19 22 22" stroke="#E9B75E" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M22 56c10 21 66 21 76 0" fill="none" stroke="#1C6B41" stroke-width="3"/><circle cx="29" cy="61" r="5" fill="#F5BE1B"/><circle cx="38" cy="68" r="5" fill="#fff"/><circle cx="48" cy="72.5" r="5" fill="#F5BE1B"/><circle cx="60" cy="74" r="5" fill="#fff"/><circle cx="72" cy="72.5" r="5" fill="#F5BE1B"/><circle cx="82" cy="68" r="5" fill="#fff"/><circle cx="91" cy="61" r="5" fill="#F5BE1B"/></svg><span data-t="uv"></span></button>
-      <button class="tile wide" data-go="nivedhyam"><svg viewBox="0 0 180 110" aria-hidden="true"><path d="M6 58C24 20 78 8 122 14c26 4 44 20 52 42-10 24-32 40-62 43C68 104 22 94 6 58z" fill="#1C6B41"/><path d="M6 58c50-5 110-6 168-2" stroke="#8CC29D" stroke-width="3" fill="none"/><path d="M40 57l10-31M66 55l8-37M94 54l5-40M122 54l2-39M148 55l-4-31M40 58l12 30M66 58l9 39M94 57l5 42M122 57l2 40M148 57l-5 31" stroke="#2F8557" stroke-width="2"/><path d="M58 80c2-20 14-30 27-30s25 10 27 30c-14 6-40 6-54 0z" fill="#fff"/><g fill="#DCCB98"><circle cx="85" cy="56" r="1.600"/><circle cx="77" cy="62" r="1.600"/><circle cx="92" cy="63" r="1.600"/><circle cx="84" cy="67" r="1.600"/><circle cx="71" cy="72" r="1.600"/><circle cx="97" cy="73" r="1.600"/><circle cx="85" cy="77" r="1.600"/></g><g fill="#F5BE1B" stroke="#D9952F" stroke-width="2"><circle cx="126" cy="74" r="9"/><circle cx="143" cy="72" r="9"/><circle cx="134" cy="60" r="9"/></g><g fill="none" stroke="#B8741A" stroke-width="6"><circle cx="40" cy="70" r="7"/><circle cx="50" cy="41" r="7"/></g><ellipse cx="78" cy="32" rx="11" ry="7" fill="#86102F"/><ellipse cx="106" cy="31" rx="11" ry="7" fill="#E9B75E"/><ellipse cx="134" cy="34" rx="10" ry="7" fill="#fff"/></svg><span data-t="niv"></span></button>
-    </div>
+  <section id="updates" hidden>
+    <div id="uvbox"></div>
+    <h2 data-t="latest"></h2>
+    <ul class="feed" id="feed"></ul>
+    <button class="btn" id="more" hidden data-t="older"></button>
     <div class="under"><button class="btn main" id="share" data-t="share"></button></div>
   </section>
 
-  <section id="radha" hidden>
-    <h2 data-t="rk"></h2><p class="dates" data-t="when2"></p>
-    <div class="tabs" role="tablist" data-tabs="radha"><button role="tab" data-sub="relay" data-t="tLive"></button><button role="tab" data-sub="programme" data-t="programme"></button><button role="tab" data-sub="rkacc" data-t="accounts"></button></div>
-    <div id="relay" role="tabpanel"><div class="livecols">
-      <div>
-        <h2 style="margin-bottom:12px" data-t="relay"></h2>
-        <div class="now" id="now" hidden></div>
-        <div class="player" id="player"></div>
-        <p class="empty" id="noRelay" data-t="noRelay"></p>
-      </div>
-      <div>
-        <h2 style="margin:22px 0 12px" data-t="latest"></h2>
-        <ul class="feed" id="feed"></ul>
-        <button class="btn" id="more" hidden data-t="older"></button>
-      </div>
-    </div></div>
-    <div id="programme" role="tabpanel"><div class="days" id="days"></div></div>
-    <div id="rkacc" role="tabpanel"></div>
+  <section id="live" hidden>
+    <h2 data-t="relay"></h2>
+    <div class="now" id="now" hidden></div>
+    <div class="player" id="player"></div>
+    <p class="empty" id="noRelay" data-t="noRelay"></p>
+    <h2 class="gap" data-t="programme"></h2>
+    <div class="days" id="days"></div>
   </section>
 
-  <section id="unchavruthi" hidden>
-    <h2 data-t="uv"></h2><div id="uvbox"></div>
-    <div class="tabs" role="tablist" data-tabs="unchavruthi"><button role="tab" data-sub="gallery" data-t="gallery"></button><button role="tab" data-sub="uvacc" data-t="accounts"></button><button role="tab" data-sub="saman" data-t="saman"></button></div>
-    <div id="gallery" role="tabpanel">
-      <div class="grid" id="grid"></div></div>
-    <div id="uvacc" role="tabpanel"></div>
-    <div id="saman" role="tabpanel"></div>
+  <section id="gallery" hidden><h2 data-t="gallery"></h2><div class="grid" id="grid"></div></section>
+
+  <section id="accounts" hidden>
+    <h2 data-t="rk"></h2><div id="rkacc"></div>
+    <h2 class="gap" data-t="uv"></h2><div id="uvacc"></div>
+    <h2 class="gap" data-t="samanH"></h2><div id="saman"></div>
   </section>
 
   <section id="nivedhyam" hidden></section>
-
 </main>
 
 <dialog id="lightbox" aria-label="Photo"><div class="lb">
@@ -262,11 +244,11 @@ const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const k in props){if(k==='class')n.className=props[k];else if(k.startsWith('on'))n[k]=props[k];else if(props[k]!=null)n.setAttribute(k,props[k]);}n.append(...kids.filter(k=>k!=null&&k!==false));return n;};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const DEMO=/[?&]preview\b/.test(location.search);
-let data=null,shown=15,ready=DEMO,sub={radha:'relay',unchavruthi:'gallery'},photos=[],lbi=0;
+let data=null,shown=15,ready=DEMO,photos=[],lbi=0;
 
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
-en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',home:'Home',rk:'Radha Kalyanam',uv:'Unchavruthi',back:'Home',tLive:'Live',noRelay:'The live relay will play here.',accounts:'Accounts',saman:'Saman',when2:'9 and 10 January 2027',demo:'Preview with sample content. Nothing here is the real programme.',
+en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
  programme:'Programme',gallery:'Gallery',share:'Share on WhatsApp',latest:'Latest updates',older:'Show older updates',
  noSaman:'The saman list will appear here soon.',accNote:'The accounts are in the organisers\u2019 Google Sheet. It opens only for people the sheet is shared with.',accSoon:'The accounts link will open here soon.',accOpen:'Open the accounts',samanLeft:'{n} of {m} ready',
  now:'Happening now',relay:'Live relay',
@@ -280,7 +262,7 @@ en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',home:'Home',rk:'Radha Kaly
  shareText:'33rd Sri Radha Kalyanam, Thiruvanaikoil, 9 and 10 January 2027. Watch the live relay, updates and photos here: ',
  
  },
-ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',home:'முகப்பு',rk:'ராதா கல்யாணம்',uv:'உஞ்சவ்ருத்தி',back:'முகப்பு',tLive:'நேரலை',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',saman:'சாமான்',when2:'ஜனவரி 9 & 10, 2027',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
+ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
  programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',share:'WhatsApp-இல் பகிர',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
  noSaman:'சாமான் பட்டியல் விரைவில் இங்கே தோன்றும்.',accNote:'கணக்குகள் ஒருங்கிணைப்பாளர்களின் Google Sheet-இல் உள்ளன. அது பகிரப்பட்டவர்களுக்கு மட்டுமே திறக்கும்.',accSoon:'கணக்கு இணைப்பு விரைவில் இங்கே தோன்றும்.',accOpen:'கணக்கைத் திறக்க',samanLeft:'{m}-இல் {n} தயார்',
  now:'இப்போது நடப்பது',relay:'நேரலை ஒளிபரப்பு',
@@ -304,7 +286,7 @@ const pick=(o,k)=>lang==='ta'?(o[k+'Ta']||o[k]||''):(o[k]||o[k+'Ta']||''); // po
 function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
   document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
-  $('back').textContent='‹ '+t('back');if(data)draw();syncNiv();}
+  if(data)draw();syncNiv();}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang,true);if($('ask').open)$('ask').close()});
 
 /* ---------- sikku kolam: one looping line drawn around a diamond of dots ---------- */
@@ -422,15 +404,14 @@ function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();d
 
 
 /* ---------- moving around ---------- */
-const PAGES=['live','radha','unchavruthi','nivedhyam'];
-function go(p){if(!PAGES.includes(p))p='live';PAGES.forEach(x=>$(x).hidden=x!==p);
-  document.body.classList.toggle('inner',p!=='live');document.body.classList.toggle('niv',p==='nivedhyam');$('back').hidden=p==='live';
-  if(p==='nivedhyam')openNiv();if(sub[p])showSub(p,sub[p]);}
-function showSub(p,id){sub[p]=id;document.querySelectorAll(`[data-tabs=${p}] button`).forEach(b=>{const on=b.dataset.sub===id;b.setAttribute('aria-selected',String(on));$(b.dataset.sub).hidden=!on});}
-document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{showSub(b.closest('[data-tabs]').dataset.tabs,b.dataset.sub)});
-function openTab(p){try{if(location.hash.slice(1)!==p)history.pushState(null,'','#'+p)}catch(e){}go(p);scrollTo(0,0);}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go));
-addEventListener('popstate',()=>go(location.hash.slice(1))); // the phone's Back button returns to the icons
+const PAGES=['updates','live','gallery','accounts','nivedhyam'];
+function go(p){if(!PAGES.includes(p))p='updates';PAGES.forEach(x=>$(x).hidden=x!==p);
+  document.body.classList.toggle('inner',p!=='updates');document.body.classList.toggle('niv',p==='nivedhyam');
+  document.querySelectorAll('#nav button').forEach(b=>b.dataset.tab===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(p==='nivedhyam')openNiv();}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.tab;
+  try{if(location.hash.slice(1)!==p)history.pushState(null,'','#'+p)}catch(x){}go(p);scrollTo(0,0);};
+addEventListener('popstate',()=>go(location.hash.slice(1)));
 $('more').onclick=()=>{shown+=15;drawFeed()};
 $('share').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(t('shareText')+location.href.split(/[?#]/)[0]),'_blank','noopener');
 
