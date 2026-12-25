@@ -12,7 +12,7 @@ The script and its set-up steps are in the nivedhyam repository: https://github.
 - **Programme**: Day (1 or 2), Time, Title, Note. Put `now` in Status for what is going on, and `done` for what is over.
 - **App settings**: paste the YouTube link in relayLink and put `yes` in relayOn to show the relay.
 - **Unchavruthi**: Date, Time, Place. **Unchavruthi Saman**: Item, Quantity, and `yes` in Ready.
-- **Gallery**: to add a photo, paste its Google Drive link under File (share the photo as "Anyone with the link"). For a video, also put `video` under Type. Delete a row to remove it.
+- **Gallery**: to add a photo, paste its Google Drive link under File (share the photo as "Anyone with the link"). For a video, also put `video` under Type. Delete a row to remove it. These appear in the Radha Kalyanam folder.
 - **Radha Kalyanam Accounts** and **Unchavruthi Accounts**: private to people the sheet is shared with; the app does not link to them. Accounts shown in the app are in `live/index.html`.
 
-The app picks up sheet changes within about a minute. When a new version of the app is published, pages that are already open refresh themselves within a few minutes. The first photos are in `live/photos/`.
+The app picks up sheet changes within about a minute. When a new version of the app is published, pages that are already open refresh themselves within a few minutes. The other photos and videos are in `live/photos/` and `live/videos/`, listed in `FOLDERS` in `live/index.html`.

@@ -20,8 +20,14 @@
    Until that script is updated, the app opens with nothing posted.
    Add ?preview to the address to see sample content. */
 const API_URL = "https://script.google.com/macros/s/AKfycbwwrglarS6LnBhZyChMOQtKL83Kv949-2L5RqSixXJaGThoRhYkSnFvoo4CWnR47RMRHw/exec";
-// Photos kept with the app itself, shown after any added in the sheet's Gallery tab.
-const PHOTOS = [1,2,3,4,5].map(n => ({photo:`photos/unchavruthi-${n}.jpg`, caption:""}));
+// Gallery folders. Photos are in live/photos (with a small copy in live/photos/thumb), videos in live/videos.
+// Photos added in the sheet's Gallery tab are shown in the Radha Kalyanam folder.
+const pic = n => ({photo:`photos/unchavruthi-${n}.jpg`, caption:""});
+const FOLDERS = [
+  {id:"13-12", date:"13/12", items:[3,4,5].map(pic)},
+  {id:"25-12", date:"25/12", items:[6,7,1,8,9,10,2].map(pic).concat({photo:"photos/unchavruthi-video-1.jpg", video:"videos/unchavruthi-25-12.mp4", type:"video", caption:""})},
+  {id:"radha-kalyanam", cover:"photos/thumb/radha-krishna.jpg", items:[]}
+];
 // Unchavruthi collections. count = how many of each note. The totals are worked out by the app.
 const SLIPS = [
   {date:"13/12", count:{500:35, 200:13, 100:50, 50:32, 20:4, 10:12}, coins:50, gpay:501},
@@ -177,6 +183,12 @@ section>h2,#slipPage h2{margin-bottom:12px}
 .prog .tag{font-weight:600;font-size:15px;color:var(--red-deep)}
 .prog li.is-done strong,.prog li.is-done .t{color:var(--quiet);font-weight:400}
 
+.folder{display:flex;align-items:center;gap:16px;width:100%;max-width:620px;margin-bottom:12px;padding:10px;background:var(--beige);border:1px solid var(--line);border-radius:12px;text-align:left}
+.folder img{flex:none;width:92px;height:92px;object-fit:cover;border-radius:8px;background:var(--beige-deep)}
+.folder .fn{flex:1;min-width:0}
+.folder b{display:block;font:700 20px/1.35 var(--display);color:var(--red)}
+.folder small{color:var(--quiet);font-size:15px}
+.folder:after{content:"";flex:none;width:10px;height:10px;margin-right:8px;border:solid var(--red);border-width:3px 3px 0 0;transform:rotate(45deg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover}
 .grid .del{display:block}
@@ -256,7 +268,13 @@ section>h2,#slipPage h2{margin-bottom:12px}
     <div class="days" id="days"></div>
   </section>
 
-  <section id="gallery" hidden><h2 data-t="gallery"></h2><div class="grid" id="grid"></div></section>
+  <section id="gallery" hidden><h2 data-t="gallery"></h2><div id="folders"></div></section>
+
+  <section id="folder" hidden>
+    <button class="back" id="backG"></button>
+    <h2 id="folderName"></h2>
+    <div class="grid" id="grid"></div>
+  </section>
 
   <section id="accounts" hidden>
     <h2 data-t="uv"></h2>
@@ -292,12 +310,12 @@ const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const k in props){if(k==='class')n.className=props[k];else if(k.startsWith('on'))n[k]=props[k];else if(props[k]!=null)n.setAttribute(k,props[k]);}n.append(...kids.filter(k=>k!=null&&k!==false));return n;};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const DEMO=/[?&]preview\b/.test(location.search);
-let data=null,shown=15,ready=DEMO,photos=[],lbi=0;
+let data=null,shown=15,ready=DEMO,folder=null,photos=[],lbi=0;
 
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
 en:{yr:'33rd',title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip:'{d} Unchavruthi Samarpanam',sAll:'Total collections',sNote:'Note',sCount:'Count',sAmt:'Amount',sCoins:'Coins',sCash:'Cash total',sTotal:'Total',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
- programme:'Programme',gallery:'Gallery',latest:'Latest updates',older:'Show older updates',
+ programme:'Programme',gallery:'Gallery',fUv:'{d} Unchavruthi',fRk:'Radha Kalyanam',fP:'{n} photos',fP1:'1 photo',fV:'{n} videos',fV1:'1 video',fSoon:'Photos will be added soon.',latest:'Latest updates',older:'Show older updates',
  noSaman:'The unchavruthi saman list will be uploaded soon.',accLater:'These accounts will be uploaded later.',samanLeft:'{n} of {m} ready',
  now:'Happening now',relay:'Live relay',
  video:'Radha Kalyanam video',day:'Day',
@@ -311,7 +329,7 @@ en:{yr:'33rd',title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyan
  
  },
 ta:{yr:'33-ஆம் ஆண்டு',title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip:'{d} உஞ்சவ்ருத்தி ஸமர்ப்பணம்',sAll:'மொத்த வசூல்',sNote:'நோட்டு',sCount:'எண்ணிக்கை',sAmt:'தொகை',sCoins:'நாணயங்கள்',sCash:'ரொக்கம் மொத்தம்',sTotal:'மொத்தம்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
- programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
+ programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',fUv:'{d} உஞ்சவ்ருத்தி',fRk:'ராதா கல்யாணம்',fP:'{n} படங்கள்',fP1:'1 படம்',fV:'{n} வீடியோக்கள்',fV1:'1 வீடியோ',fSoon:'படங்கள் விரைவில் சேர்க்கப்படும்.',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
  noSaman:'உஞ்சவ்ருத்தி சாமான்கள் பட்டியல் விரைவில் பதிவேற்றப்படும்.',accLater:'இந்தக் கணக்குகள் பின்னர் பதிவேற்றப்படும்.',samanLeft:'{m}-இல் {n} தயார்',
  now:'இப்போது நடப்பது',relay:'நேரலை ஒளிபரப்பு',
  video:'ராதா கல்யாணம் வீடியோ',day:'நாள்',
@@ -331,7 +349,7 @@ let lang=TEXT[asked]?asked:store.get('rk_lang'); // same key as the nivedhyam si
 const mustAsk=!TEXT[lang];if(mustAsk)lang='ta';
 const t=(k,v)=>{let s=TEXT[lang][k]||TEXT.en[k]||k;for(const x in v||{})s=s.replace('{'+x+'}',v[x]);return s};
 const pick=(o,k)=>lang==='ta'?(o[k+'Ta']||o[k]||''):(o[k]||o[k+'Ta']||''); // posted content: use the other language if one is missing
-function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;$('back').textContent='‹ '+t('accounts');drawSlips();
+function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;$('back').textContent='‹ '+t('accounts');$('backG').textContent='‹ '+t('gallery');drawSlips();
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
   document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
   if(data)draw();syncNiv();}
@@ -427,11 +445,22 @@ function drawProgramme(){
     return el('li',{class:st==='now'?'is-now':st==='done'?'is-done':''},el('span',{class:'t'},p.time),el('div',{},el('strong',{},pick(p,'title')),pick(p,'note')?el('small',{},pick(p,'note')):null,st==='now'?el('div',{class:'tag'},t('now')):st==='done'?el('div',{},el('small',{},t('finished'))):null));
   })))):[el('p',{class:'empty'},t('noProg'))]));
 }
+const itemsOf=f=>f.id==='radha-kalyanam'?[...data.gallery,...f.items]:f.items;
+const nameOf=f=>f.date?t('fUv',{d:f.date}):t('fRk');
+const thumb=g=>g.photo.startsWith('photos/')?g.photo.replace('photos/','photos/thumb/'):src(g.photo,480);
+const countOf=l=>{const v=l.filter(g=>g.type==='video').length,p=l.length-v;return [p&&t(p===1?'fP1':'fP',{n:p}),v&&t(v===1?'fV1':'fV',{n:v})].filter(Boolean).join(', ')||t('fSoon')};
 function drawGallery(){
-  const list=[...data.gallery,...PHOTOS];
-  $('grid').replaceChildren(...list.map((g,i)=>{const v=g.type==='video';
-    return el('div',{},el('button',{class:'pic'+(v?' vid':''),'aria-label':t(v?'video':'open')+(g.caption?': '+g.caption:''),onclick:()=>openLb(list,i)},
-      v&&/^data:/.test(g.photo)?null:el('img',{src:src(g.photo,480),alt:g.caption||t(v?'video':'photo'),loading:'lazy',onerror:e=>e.target.remove()})))}));
+  $('folders').replaceChildren(...FOLDERS.map(f=>{const list=itemsOf(f);
+    return el('button',{class:'folder',onclick:()=>open_('gallery-'+f.id)},
+      el('img',{src:f.cover||thumb(list[0]),alt:'',loading:'lazy'}),
+      el('span',{class:'fn'},el('b',{},nameOf(f)),el('small',{},countOf(list))));}));
+  if(folder)drawFolder();
+}
+function drawFolder(){
+  const list=itemsOf(folder);$('folderName').textContent=nameOf(folder);
+  $('grid').replaceChildren(...(list.length?list.map((g,i)=>{const v=g.type==='video';
+    return el('button',{class:'pic'+(v?' vid':''),'aria-label':t(v?'video':'open')+(g.caption?': '+g.caption:''),onclick:()=>openLb(list,i)},
+      v&&/^data:/.test(g.photo)?null:el('img',{src:thumb(g),alt:g.caption||t(v?'video':'photo'),loading:'lazy',onerror:e=>e.target.remove()}))}):[el('p',{class:'empty',style:'grid-column:1/-1'},t('fSoon'))]));
 }
 function drawUv(){
   const s=data.settings,text=pick(s,'unchavruthi'),list=data.unchavruthi||[];
@@ -475,21 +504,22 @@ function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();d
 
 
 /* ---------- moving around ---------- */
-const PAGES=['updates','live','gallery','accounts','nivedhyam','samarpanam'];
+const PAGES=['updates','live','gallery','accounts','nivedhyam','samarpanam','folder'];
 let slip=null;
-function go(p){slip=SLIPS.find(x=>p==='samarpanam-'+x.date.replace('/','-'));p=slip?'samarpanam':p==='samarpanam'?'accounts':p;if(slip)drawSlip();if(!PAGES.includes(p))p='updates';PAGES.forEach(x=>$(x).hidden=x!==p);
+function go(p){folder=FOLDERS.find(x=>p==='gallery-'+x.id)||null;if(folder){p='folder';if(data)drawFolder();}else if(p==='folder')p='gallery';
+  slip=SLIPS.find(x=>p==='samarpanam-'+x.date.replace('/','-'));p=slip?'samarpanam':p==='samarpanam'?'accounts':p;if(slip)drawSlip();if(!PAGES.includes(p))p='updates';PAGES.forEach(x=>$(x).hidden=x!==p);
   document.body.classList.toggle('inner',p!=='updates');document.body.classList.toggle('niv',p==='nivedhyam');
-  document.querySelectorAll('#nav button').forEach(b=>b.dataset.tab===(p==='samarpanam'?'accounts':p)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('#nav button').forEach(b=>b.dataset.tab===(p==='samarpanam'?'accounts':p==='folder'?'gallery':p)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(p==='nivedhyam')openNiv();}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;open_(b.dataset.tab)};
 function open_(p){try{if(location.hash.slice(1)!==p)history.pushState(null,'','#'+p)}catch(x){}go(p);scrollTo(0,0);}
-$('back').onclick=()=>open_('accounts');
+$('back').onclick=()=>open_('accounts');$('backG').onclick=()=>open_('gallery');
 addEventListener('popstate',()=>go(location.hash.slice(1)));
 $('more').onclick=()=>{shown+=15;drawFeed()};
 
 function openLb(list,i){photos=list;lbi=i;showLb();$('lightbox').showModal()}
 function showLb(){const p=photos[lbi],v=p.type==='video';$('lbimg').hidden=v;$('lbvid').hidden=!v;
-  $('lbvid').replaceChildren(...(!v?[]:[/^data:/.test(p.photo)?el('video',{src:p.photo,controls:'',playsinline:''}):el('iframe',{src:`https://drive.google.com/file/d/${encodeURIComponent(p.photo)}/preview`,title:p.caption||t('video'),allow:'autoplay; fullscreen',allowfullscreen:''})]));
+  $('lbvid').replaceChildren(...(!v?[]:[p.video?el('video',{src:p.video,poster:p.photo,controls:'',playsinline:'',preload:'metadata'}):/^data:/.test(p.photo)?el('video',{src:p.photo,controls:'',playsinline:''}):el('iframe',{src:`https://drive.google.com/file/d/${encodeURIComponent(p.photo)}/preview`,title:p.caption||t('video'),allow:'autoplay; fullscreen',allowfullscreen:''})]));
   if(v)$('lbimg').removeAttribute('src');else $('lbimg').src=src(p.photo,1600);$('lbimg').alt=p.caption||t('photo');$('lbcap').textContent=p.caption||'';$('lbn').textContent=photos.length>1?t('of',{a:lbi+1,b:photos.length}):'';
   document.querySelectorAll('[data-lb=prev],[data-lb=next]').forEach(b=>b.hidden=photos.length<2);}
 const step=n=>{lbi=(lbi+n+photos.length)%photos.length;showLb()};
