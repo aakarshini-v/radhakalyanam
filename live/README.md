@@ -13,6 +13,6 @@ The script and its set-up steps are in the nivedhyam repository: https://github.
 - **App settings**: paste the YouTube link in relayLink and put `yes` in relayOn to show the relay.
 - **Unchavruthi**: Date, Time, Place. **Unchavruthi Saman**: Item, Quantity, and `yes` in Ready.
 - **Gallery**: to add a photo, paste its Google Drive link under File (share the photo as "Anyone with the link"). For a video, also put `video` under Type. Delete a row to remove it.
-- **Radha Kalyanam Accounts** and **Unchavruthi Accounts**: only people the sheet is shared with can open them. Keep the sheet's sharing **Restricted**.
+- **Radha Kalyanam Accounts** and **Unchavruthi Accounts**: private to people the sheet is shared with; the app does not link to them. Accounts shown in the app are in `live/index.html`.
 
 The app picks up changes within about a minute. The first photos are in `live/photos/`.

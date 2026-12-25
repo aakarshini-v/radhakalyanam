@@ -79,11 +79,9 @@ html[lang=ta] nav button{font-size:13px}
 nav button[aria-current=page]{color:var(--red);border-top-color:var(--red)}
 .gap{margin-top:30px}
 .slip{max-width:620px;margin-bottom:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.slip summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;background:var(--red);color:#fff;font:700 19px/1.35 var(--display);padding:11px 16px;cursor:pointer;list-style:none}
-.slip summary::-webkit-details-marker{display:none}
-.slip summary:after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0 0;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
-.slip[open] summary:after{transform:rotate(225deg);margin-top:5px}
-.slip summary:focus-visible{outline-offset:-4px;outline-color:#fff}
+.boxlink{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:620px;min-height:62px;margin-bottom:16px;border:0;border-radius:10px;background:var(--red);color:#fff;font:700 19px/1.35 var(--display);padding:11px 16px;text-align:left}
+.boxlink:after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid #fff;border-width:3px 3px 0 0;transform:rotate(45deg)}
+.back{background:none;border:0;color:var(--red);font-weight:600;min-height:44px;padding:4px 12px 4px 0}
 .slip table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .slip th,.slip td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
 .slip th:first-child,.slip td:first-child{text-align:left;padding-left:16px}
@@ -106,8 +104,6 @@ body.inner h1{font-size:19px;line-height:1.3;margin:9px 0;max-width:calc(100% - 
 .book .tick{flex:none;width:26px;height:26px;border:2px solid var(--red);border-radius:6px;color:#fff;font-weight:700;line-height:22px;text-align:center}
 .book .got .tick{background:var(--red)}
 .book li.got b{color:var(--quiet);font-weight:400;text-decoration:line-through}
-.lock{background:var(--beige);border-radius:10px;padding:18px;max-width:620px}
-.lock .btn{margin-top:12px}
 
 /* the nivedhyam planner, shown whole inside the app */
 body.niv main.wrap{padding:0;max-width:none}
@@ -231,8 +227,15 @@ section>h2{margin-bottom:12px}
 
   <section id="accounts" hidden>
     <h2 data-t="uv"></h2>
-    <details class="slip"><summary><span data-t="slip1"></span></summary>
-      <table><thead><tr><th scope="col" data-t="sNote"></th><th scope="col" data-t="sCount"></th><th scope="col" data-t="sAmt"></th></tr></thead>
+    <button class="boxlink" id="open1312"><span data-t="slip1"></span></button>
+    <h2 class="gap" data-t="rk"></h2><p class="empty" data-t="accLater"></p>
+    <h2 class="gap" data-t="samanH"></h2><div id="saman"></div>
+  </section>
+
+  <section id="samarpanam-13-12" hidden>
+    <button class="back" id="back"></button>
+    <h2 data-t="slip1"></h2>
+    <div class="slip"><table><thead><tr><th scope="col" data-t="sNote"></th><th scope="col" data-t="sCount"></th><th scope="col" data-t="sAmt"></th></tr></thead>
       <tbody>
         <tr><td>₹500</td><td>35</td><td>₹17,500</td></tr>
         <tr><td>₹200</td><td>13</td><td>₹2,600</td></tr>
@@ -244,10 +247,7 @@ section>h2{margin-bottom:12px}
         <tr class="sub"><td colspan="2" data-t="sCash"></td><td>₹26,950</td></tr>
         <tr><td colspan="2">GPay</td><td>₹501</td></tr>
       </tbody>
-      <tfoot><tr><td colspan="2" data-t="sTotal"></td><td>₹27,451</td></tr></tfoot></table></details>
-    <div id="uvacc"></div>
-    <h2 class="gap" data-t="rk"></h2><div id="rkacc"></div>
-    <h2 class="gap" data-t="samanH"></h2><div id="saman"></div>
+      <tfoot><tr><td colspan="2" data-t="sTotal"></td><td>₹27,451</td></tr></tfoot></table></div>
   </section>
 
   <section id="nivedhyam" hidden></section>
@@ -278,7 +278,7 @@ let data=null,shown=15,ready=DEMO,photos=[],lbi=0;
 const TEXT={
 en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip1:'13/12 Unchavruthi Samarpanam',sNote:'Note',sCount:'Count',sAmt:'Amount',sCoins:'Coins',sCash:'Cash total',sTotal:'Total',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
  programme:'Programme',gallery:'Gallery',latest:'Latest updates',older:'Show older updates',
- noSaman:'The saman list will appear here soon.',accNote:'The accounts are in the organisers\u2019 Google Sheet. It opens only for people the sheet is shared with.',accSoon:'The accounts link will open here soon.',accOpen:'Open the accounts',samanLeft:'{n} of {m} ready',
+ noSaman:'The saman list will appear here soon.',accLater:'These accounts will be uploaded later.',samanLeft:'{n} of {m} ready',
  now:'Happening now',relay:'Live relay',
  video:'Radha Kalyanam video',day:'Day',
  close:'Close',prev:'Previous',nextB:'Next',day1:'Day 1, Saturday 9 January',day2:'Day 2, Sunday 10 January',
@@ -292,7 +292,7 @@ en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam account
  },
 ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip1:'13/12 உஞ்சவ்ருத்தி ஸமர்ப்பணம்',sNote:'நோட்டு',sCount:'எண்ணிக்கை',sAmt:'தொகை',sCoins:'நாணயங்கள்',sCash:'ரொக்கம் மொத்தம்',sTotal:'மொத்தம்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
  programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
- noSaman:'சாமான் பட்டியல் விரைவில் இங்கே தோன்றும்.',accNote:'கணக்குகள் ஒருங்கிணைப்பாளர்களின் Google Sheet-இல் உள்ளன. அது பகிரப்பட்டவர்களுக்கு மட்டுமே திறக்கும்.',accSoon:'கணக்கு இணைப்பு விரைவில் இங்கே தோன்றும்.',accOpen:'கணக்கைத் திறக்க',samanLeft:'{m}-இல் {n} தயார்',
+ noSaman:'சாமான் பட்டியல் விரைவில் இங்கே தோன்றும்.',accLater:'இந்தக் கணக்குகள் பின்னர் பதிவேற்றப்படும்.',samanLeft:'{m}-இல் {n} தயார்',
  now:'இப்போது நடப்பது',relay:'நேரலை ஒளிபரப்பு',
  video:'ராதா கல்யாணம் வீடியோ',day:'நாள்',
  close:'மூடுக',prev:'முந்தையது',nextB:'அடுத்தது',day1:'முதல் நாள், சனி, ஜனவரி 9',day2:'இரண்டாம் நாள், ஞாயிறு, ஜனவரி 10',
@@ -311,7 +311,7 @@ let lang=TEXT[asked]?asked:store.get('rk_lang'); // same key as the nivedhyam si
 const mustAsk=!TEXT[lang];if(mustAsk)lang='ta';
 const t=(k,v)=>{let s=TEXT[lang][k]||TEXT.en[k]||k;for(const x in v||{})s=s.replace('{'+x+'}',v[x]);return s};
 const pick=(o,k)=>lang==='ta'?(o[k+'Ta']||o[k]||''):(o[k]||o[k+'Ta']||''); // posted content: use the other language if one is missing
-function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;
+function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;$('back').textContent='‹ '+t('accounts');
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
   document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
   if(data)draw();syncNiv();}
@@ -411,10 +411,7 @@ function drawUv(){
   $('uvbox').replaceChildren(...(text?[el('p',{class:'lead',style:'white-space:pre-line'},text)]:[]),
     ...(list.length?[el('ul',{class:'uv'},...list.map(u=>el('li',{},el('b',{},[u.date,u.time].filter(Boolean).join(', ')),el('div',{},pick(u,'place')),pick(u,'note')?el('small',{},pick(u,'note')):'')))]:[]));
 }
-/* ---------- accounts open in the Google Sheet, so Google decides who may see them ---------- */
-function drawAccounts(id,link){
-  $(id).replaceChildren(el('div',{class:'lock'},el('p',{},t(safeUrl(link)?'accNote':'accSoon')),safeUrl(link)?el('a',{class:'btn main',href:link,target:'_blank',rel:'noopener'},t('accOpen')):null));
-}
+/* ---------- unchavruthi saman ---------- */
 function drawSaman(){
   const rows=data.saman||[];
   $('saman').replaceChildren(...(rows.length?[el('p',{class:'dates'},t('samanLeft',{n:rows.filter(r=>r.done).length,m:rows.length})),
@@ -428,17 +425,18 @@ function syncNiv(){ // same website address, so the chosen language can be passe
     else if(d.documentElement.lang!==lang)d.querySelector('[data-act=lang]').click();}catch(e){}
 }
 function openNiv(){if(!document.querySelector('#nivedhyam iframe'))$('nivedhyam').append(el('iframe',{src:SIGNUP_LINK,title:'Nivedhyam',onload:syncNiv}));}
-function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();drawUv();drawSaman();drawAccounts('rkacc',data.rkLink);drawAccounts('uvacc',data.uvLink);}
+function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();drawUv();drawSaman();}
 
 
 /* ---------- moving around ---------- */
-const PAGES=['updates','live','gallery','accounts','nivedhyam'];
+const PAGES=['updates','live','gallery','accounts','nivedhyam','samarpanam-13-12'];
 function go(p){if(!PAGES.includes(p))p='updates';PAGES.forEach(x=>$(x).hidden=x!==p);
   document.body.classList.toggle('inner',p!=='updates');document.body.classList.toggle('niv',p==='nivedhyam');
-  document.querySelectorAll('#nav button').forEach(b=>b.dataset.tab===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('#nav button').forEach(b=>b.dataset.tab===(p==='samarpanam-13-12'?'accounts':p)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(p==='nivedhyam')openNiv();}
-$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.tab;
-  try{if(location.hash.slice(1)!==p)history.pushState(null,'','#'+p)}catch(x){}go(p);scrollTo(0,0);};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;open_(b.dataset.tab)};
+function open_(p){try{if(location.hash.slice(1)!==p)history.pushState(null,'','#'+p)}catch(x){}go(p);scrollTo(0,0);}
+$('open1312').onclick=()=>open_('samarpanam-13-12');$('back').onclick=()=>open_('accounts');
 addEventListener('popstate',()=>go(location.hash.slice(1)));
 $('more').onclick=()=>{shown+=15;drawFeed()};
 
