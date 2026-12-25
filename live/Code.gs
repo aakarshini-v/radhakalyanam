@@ -5,11 +5,11 @@
  */
 const TABS = {
   Settings: ['Key', 'Value'],
-  Programme: ['Day', 'Time', 'Title', 'Note', 'Status'],
-  Updates: ['Id', 'Time', 'Text', 'Photo'],
+  Programme: ['Day', 'Time', 'Title', 'Note', 'Status', 'Title Tamil', 'Note Tamil'],
+  Updates: ['Id', 'Time', 'Text', 'Photo', 'Text Tamil'],
   Gallery: ['Id', 'Time', 'Photo', 'Caption', 'Day']
 };
-const SETTINGS = ['relayLink', 'relayOn', 'venue', 'mapLink', 'contact', 'signupLink', 'notes'];
+const SETTINGS = ['relayLink', 'relayOn', 'venue', 'mapLink', 'contact', 'signupLink', 'notes', 'venueTa', 'notesTa'];
 const CACHE_KEY = 'public-data';
 
 function onOpen() {
@@ -22,8 +22,16 @@ function onOpen() {
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   Object.keys(TABS).forEach(function (name) {
-    if (ss.getSheetByName(name)) return;
-    const s = ss.insertSheet(name);
+    let s = ss.getSheetByName(name);
+    if (s) { // already there: only refresh the headings and add any new setting names
+      s.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold');
+      if (name === 'Settings') {
+        const have = s.getDataRange().getDisplayValues().map(function (r) { return r[0]; });
+        SETTINGS.forEach(function (k) { if (have.indexOf(k) < 0) setting_(k, ''); });
+      }
+      return;
+    }
+    s = ss.insertSheet(name);
     s.getRange(1, 1, s.getMaxRows(), TABS[name].length).setNumberFormat('@'); // plain text, so times stay as typed
     s.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold');
     s.setFrozenRows(1);
@@ -81,8 +89,8 @@ function doPost(e) {
 function change_(b, photo) {
   const now = new Date().toISOString();
   if (b.action === 'update') {
-    if (!b.text && !photo) throw new Error('The update is empty.');
-    append_('Updates', [Utilities.getUuid(), now, String(b.text || '').slice(0, 600), photo]);
+    if (!b.text && !b.textTa && !photo) throw new Error('The update is empty.');
+    append_('Updates', [Utilities.getUuid(), now, String(b.text || '').slice(0, 600), photo, String(b.textTa || '').slice(0, 600)]);
   } else if (b.action === 'photo') {
     if (!photo) throw new Error('No photo was received.');
     append_('Gallery', [Utilities.getUuid(), now, photo, String(b.caption || '').slice(0, 140), b.day === '2' ? '2' : '1']);
@@ -117,12 +125,12 @@ function read_() {
   rows_('Settings').forEach(function (r) { if (SETTINGS.indexOf(r[0]) >= 0) settings[r[0]] = r[1]; });
   const programme = [];
   rows_('Programme').forEach(function (r, i) {
-    if (r[2]) programme.push({ row: i + 2, day: r[0].replace(/\D/g, '') || '1', time: r[1], title: r[2], note: r[3], status: r[4] });
+    if (r[2] || r[5]) programme.push({ row: i + 2, day: r[0].replace(/\D/g, '') || '1', time: r[1], title: r[2], note: r[3], status: r[4], titleTa: r[5] || '', noteTa: r[6] || '' });
   });
   return {
     ok: true, settings: settings, programme: programme,
     updates: rows_('Updates').filter(function (r) { return r[0]; }).slice(-60).reverse()
-      .map(function (r) { return { id: r[0], time: r[1], text: r[2], photo: r[3] }; }),
+      .map(function (r) { return { id: r[0], time: r[1], text: r[2], photo: r[3], textTa: r[4] || '' }; }),
     gallery: rows_('Gallery').filter(function (r) { return r[0] && r[2]; }).slice(-300).reverse()
       .map(function (r) { return { id: r[0], photo: r[2], caption: r[3], day: r[4] }; })
   };

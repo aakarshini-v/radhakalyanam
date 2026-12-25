@@ -47,13 +47,27 @@ a{color:var(--kumkum)}
 /* header: the turmeric-yellow, kumkum-printed wedding invitation */
 header{background:var(--manjal);color:var(--kumkum);overflow:hidden;position:relative}
 header .wrap{position:relative;padding-top:26px;padding-bottom:30px;min-height:228px}
-.tamil{font:700 21px/1.4 var(--display)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.tamil{font:700 20px/1.4 var(--display)}
+.switch{display:flex;flex:none;margin-left:auto;background:#fff;border-radius:8px;padding:3px}
+.switch button{border:0;background:none;color:var(--kumkum);font-weight:600;font-size:15px;min-height:38px;padding:0 11px;border-radius:6px}
+.switch button[aria-pressed=true]{background:var(--kumkum);color:#fff}
+html[lang=ta] h1{font-size:clamp(33px,9vw,60px);line-height:1.2}
+html[lang=ta] nav button{font-size:13.5px}
+html[lang=ta] .tamil{display:none}
+html[lang=ta] .when{max-width:11em}
+#ask{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:var(--manjal);color:var(--kumkum)}
+#ask .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+#ask svg{width:190px;height:190px;margin-bottom:20px}
+#ask .a{font:700 30px/1.35 var(--display)}
+#ask .q{margin:16px 0 14px;font-weight:600}
+#ask .btn{width:min(320px,100%);min-height:58px;font-size:20px;margin-bottom:12px;border-color:var(--kumkum)}
 h1{font:700 clamp(38px,10.5vw,68px)/1.02 var(--display);margin:2px 0 12px;max-width:7em}
 .when{font-weight:600;max-width:17em}
 .count{display:inline-block;margin-top:14px;background:var(--kumkum);color:#fff;font-weight:600;padding:5px 14px;border-radius:6px}
 .kolam{position:absolute;right:-118px;top:50%;width:270px;height:270px;transform:translateY(-50%);opacity:.5}
-.kolam path{fill:none;stroke:var(--kumkum);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.kolam circle{fill:var(--kumkum)}
+.kolam path,.kolam-ask path{fill:none;stroke:var(--kumkum);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.kolam circle,.kolam-ask circle{fill:var(--kumkum)}
 @media(prefers-reduced-motion:no-preference){header .kolam path{animation:draw 1.8s ease-out both}@keyframes draw{from{stroke-dashoffset:1}}}
 
 nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -117,8 +131,8 @@ section>h2{margin-bottom:12px}
 .visit h3{font-weight:700;font-size:18px;margin-bottom:2px}
 .visit .btn{margin-top:10px}
 
-dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;color:#fff}
-dialog::backdrop{background:rgba(35,8,16,.95)}
+#lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;color:#fff}
+#lightbox::backdrop{background:rgba(35,8,16,.95)}
 .lb{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:12px}
 .lb img{width:100%;height:100%;min-height:0;object-fit:contain}
 .lb .bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -142,12 +156,14 @@ dialog::backdrop{background:rgba(35,8,16,.95)}
   body{padding-bottom:0}
   nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;gap:26px;padding:0 18px}
+  html[lang=ta] nav button{font-size:16px}
+  html[lang=ta] .when{max-width:none}
   nav button{border-top:0;border-bottom:4px solid transparent;min-height:54px;font-size:17px;padding:4px 0 0}
   nav button[aria-current=page]{border-bottom-color:var(--kumkum)}
   nav button svg{display:none}
   header .wrap{padding-top:40px;padding-bottom:44px}
   h1{max-width:none}.when{max-width:none}
-  .kolam{right:18px;width:280px;height:280px;opacity:.85}
+  .kolam{right:190px;width:280px;height:280px;opacity:.85}
   main.wrap{padding-top:30px}
   .livecols{display:grid;grid-template-columns:1.65fr 1fr;gap:34px}
   .days{display:grid;grid-template-columns:1fr 1fr;gap:34px}
@@ -157,21 +173,22 @@ dialog::backdrop{background:rgba(35,8,16,.95)}
 </style>
 </head>
 <body>
-<div class="demo" id="demo" hidden>Preview with sample content. Nothing here is the real programme.</div>
+<div class="demo" id="demo" data-t="demo" hidden></div>
 
 <header><div class="wrap">
   <svg class="kolam" id="kolam" viewBox="0 0 300 300" aria-hidden="true"></svg>
-  <p class="tamil" lang="ta">ஸ்ரீ ராதா கல்யாணம்</p>
-  <h1>Sri Radha Kalyanam</h1>
-  <p class="when">33rd year, Thiruvanaikoil<br>9 and 10 January 2027</p>
+  <div class="top"><p class="tamil" lang="ta">ஸ்ரீ ராதா கல்யாணம்</p>
+    <div class="switch" role="group" aria-label="Language / மொழி"><button data-lang="ta" lang="ta">தமிழ்</button><button data-lang="en" lang="en">English</button></div></div>
+  <h1 data-t="title"></h1>
+  <p class="when"><span data-t="when1"></span><br><span data-t="when2"></span></p>
   <p class="count" id="count"></p>
 </div></header>
 
 <nav aria-label="Main"><div class="wrap" id="nav">
-  <button data-tab="live"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Live</button>
-  <button data-tab="programme"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></svg>Programme</button>
-  <button data-tab="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4"/></svg>Gallery</button>
-  <button data-tab="visit"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg>Visit</button>
+  <button data-tab="live"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span data-t="live"></span></button>
+  <button data-tab="programme"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span data-t="programme"></span></button>
+  <button data-tab="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4"/></svg><span data-t="gallery"></span></button>
+  <button data-tab="visit"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg><span data-t="visit"></span></button>
 </div></nav>
 
 <main class="wrap">
@@ -183,57 +200,65 @@ dialog::backdrop{background:rgba(35,8,16,.95)}
         <div class="now" id="now" hidden></div>
         <div class="player" id="player"></div>
         <div class="under">
-          <button class="btn yellow" id="share">Share on WhatsApp</button>
+          <button class="btn yellow" id="share" data-t="share"></button>
         </div>
       </div>
       <div>
-        <h2 style="margin-bottom:12px">Latest updates</h2>
+        <h2 style="margin-bottom:12px" data-t="latest"></h2>
         <ul class="feed" id="feed"></ul>
-        <button class="btn" id="more" hidden>Show older updates</button>
+        <button class="btn" id="more" hidden data-t="older"></button>
       </div>
     </div>
   </section>
 
-  <section id="programme" hidden><h2>Programme</h2><div class="days" id="days"></div></section>
-  <section id="gallery" hidden><h2>Gallery</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
-  <section id="visit" hidden><h2>Visit and take part</h2><div class="visit" id="visitbox"></div>
-    <p style="margin-top:30px"><button class="link" data-go="organiser">Organiser sign in</button></p></section>
+  <section id="programme" hidden><h2 data-t="programme"></h2><div class="days" id="days"></div></section>
+  <section id="gallery" hidden><h2 data-t="gallery"></h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+  <section id="visit" hidden><h2 data-t="visitH"></h2><div class="visit" id="visitbox"></div>
+    <p style="margin-top:30px"><button class="link" data-go="organiser" data-t="orgLink"></button></p></section>
 
   <section id="organiser" class="org" hidden>
-    <h2>Organiser</h2>
+    <h2 data-t="org"></h2>
     <form id="login">
-      <label>Passcode<input type="password" name="code" autocomplete="current-password" required></label>
-      <button class="btn main">Sign in</button>
+      <label><span data-t="pass"></span><input type="password" name="code" autocomplete="current-password" required></label>
+      <button class="btn main" data-t="signin"></button>
     </form>
     <div id="panel" hidden>
-      <form id="fUpdate"><h3>Post an update</h3>
-        <label>What is happening?<textarea name="text" maxlength="600"></textarea></label>
-        <label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
-        <button class="btn main">Post update</button></form>
-      <form id="fNow"><h3>Happening now</h3>
-        <p class="hint">Everything before the chosen item is marked as finished.</p>
-        <label>Programme item<select name="row"></select></label>
-        <button class="btn main">Set as happening now</button></form>
-      <form id="fRelay"><h3>Live relay</h3>
-        <label>YouTube link<input name="link" type="url" inputmode="url" placeholder="https://youtube.com/live/..."></label>
-        <label class="check"><input type="checkbox" name="on"> Show the relay to everyone</label>
-        <button class="btn main">Save relay</button></form>
-      <form id="fPhotos"><h3>Add photos to the gallery</h3>
-        <label>Photos<input type="file" name="photos" accept="image/*" multiple required></label>
-        <label>Day<select name="day"><option value="1">Day 1, 9 January</option><option value="2">Day 2, 10 January</option></select></label>
-        <label>Caption (optional)<input name="caption" maxlength="140"></label>
-        <button class="btn main">Add photos</button></form>
-      <div class="box"><h3>Remove something</h3>
-        <p class="hint">While you are signed in, a Remove button appears under each update and photo.</p>
-        <button class="btn" id="logout">Sign out</button></div>
+      <form id="fUpdate"><h3 data-t="postH"></h3>
+        <label><span data-t="what"></span><textarea name="text" maxlength="600"></textarea></label>
+        <label><span data-t="whatTa"></span><textarea name="textTa" maxlength="600" lang="ta"></textarea></label>
+        <label><span data-t="photoOpt"></span><input type="file" name="photo" accept="image/*"></label>
+        <button class="btn main" data-t="post"></button></form>
+      <form id="fNow"><h3 data-t="now"></h3>
+        <p class="hint" data-t="nowHint"></p>
+        <label><span data-t="item"></span><select name="row"></select></label>
+        <button class="btn main" data-t="setNow"></button></form>
+      <form id="fRelay"><h3 data-t="relay"></h3>
+        <label><span data-t="yt"></span><input name="link" type="url" inputmode="url" placeholder="https://youtube.com/live/..."></label>
+        <label class="check"><input type="checkbox" name="on"> <span data-t="relayShow"></span></label>
+        <button class="btn main" data-t="relaySave"></button></form>
+      <form id="fPhotos"><h3 data-t="addH"></h3>
+        <label><span data-t="photos"></span><input type="file" name="photos" accept="image/*" multiple required></label>
+        <label><span data-t="day"></span><select name="day"><option value="1" data-t="d1"></option><option value="2" data-t="d2"></option></select></label>
+        <label><span data-t="cap"></span><input name="caption" maxlength="140"></label>
+        <button class="btn main" data-t="add"></button></form>
+      <div class="box"><h3 data-t="remH"></h3>
+        <p class="hint" data-t="remHint"></p>
+        <button class="btn" id="logout" data-t="signout"></button></div>
     </div>
   </section>
 </main>
 
 <dialog id="lightbox" aria-label="Photo"><div class="lb">
-  <div class="bar"><button class="btn" data-lb="close">Close</button><span id="lbn"></span></div>
+  <div class="bar"><button class="btn" data-lb="close" data-t="close"></button><span id="lbn"></span></div>
   <div class="imgbox"><img id="lbimg" alt=""></div>
-  <div><p id="lbcap"></p><div class="bar"><button class="btn" data-lb="prev">Previous</button><button class="btn" data-lb="next">Next</button></div></div>
+  <div><p id="lbcap"></p><div class="bar"><button class="btn" data-lb="prev" data-t="prev"></button><button class="btn" data-lb="next" data-t="nextB"></button></div></div>
+</div></dialog>
+<dialog id="ask" aria-label="Language / மொழி"><div class="in">
+  <svg class="kolam-ask" viewBox="0 0 300 300" aria-hidden="true"></svg>
+  <p class="a" lang="ta">ஸ்ரீ ராதா கல்யாணம்</p><p class="a">Sri Radha Kalyanam</p>
+  <p class="q"><span lang="ta">மொழியைத் தேர்ந்தெடுக்கவும்</span><br>Choose your language</p>
+  <button class="btn main" data-lang="ta" lang="ta">தமிழ்</button>
+  <button class="btn" data-lang="en" lang="en">English</button>
 </div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -241,9 +266,52 @@ dialog::backdrop{background:rgba(35,8,16,.95)}
 const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const k in props){if(k==='class')n.className=props[k];else if(k.startsWith('on'))n[k]=props[k];else if(props[k]!=null)n.setAttribute(k,props[k]);}n.append(...kids.filter(k=>k!=null&&k!==false));return n;};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const DAYS={1:'Day 1, Saturday 9 January',2:'Day 2, Sunday 10 January'};
 const DEMO=/[?&]preview\b/.test(location.search),OFFLINE=!DEMO&&!API_URL;
 let data=null,code=store.get('rk-code')||'',signedIn=false,shown=15,dayFilter='all',photos=[],lbi=0,failed=false,ver=0;
+
+/* ---------- the two languages: change any wording here ---------- */
+const TEXT={
+en:{title:'Sri Radha Kalyanam',when1:'33rd year, Thiruvanaikoil',when2:'9 and 10 January 2027',demo:'Preview with sample content. Nothing here is the real programme.',
+ live:'Live',programme:'Programme',gallery:'Gallery',visit:'Visit',share:'Share on WhatsApp',latest:'Latest updates',older:'Show older updates',visitH:'Visit and take part',
+ orgLink:'Organiser sign in',org:'Organiser',pass:'Passcode',signin:'Sign in',postH:'Post an update',what:'What is happening?',whatTa:'The same update in Tamil (optional)',photoOpt:'Photo (optional)',post:'Post update',
+ now:'Happening now',nowHint:'Everything before the chosen item is marked as finished.',item:'Programme item',setNow:'Set as happening now',relay:'Live relay',yt:'YouTube link',relayShow:'Show the relay to everyone',relaySave:'Save relay',
+ addH:'Add photos to the gallery',photos:'Photos',day:'Day',d1:'Day 1, 9 January',d2:'Day 2, 10 January',cap:'Caption (optional)',add:'Add photos',remH:'Remove something',remHint:'While you are signed in, a Remove button appears under each update and photo.',signout:'Sign out',
+ close:'Close',prev:'Previous',nextB:'Next',day1:'Day 1, Saturday 9 January',day2:'Day 2, Sunday 10 January',all:'All',f1:'Day 1',f2:'Day 2',
+ days:'{n} days to go',tomorrow:'Begins tomorrow',today1:'Today is day 1',today2:'Today is day 2',over:'Radhe Krishna! See the photos in the gallery',
+ stale:'Not able to refresh just now. Showing the last update received.',noload:'Not able to load yet. Check your internet connection; trying again shortly.',
+ newUp:'New update: ',photoAdded:'photo added',justNow:'Just now',minAgo:'{n} min ago',remove:'Remove',sure:'Tap again to remove',removed:'Removed',
+ relayOn:'The live relay is on',watch:'Watch the relay',relayOff:'The live relay will play here',relayWait:'It begins when the celebrations start. Keep this page open.',next:'Next: ',finished:'Finished',
+ noUp:'Updates will appear here as the event unfolds.',noProg:'The programme will be posted here soon.',noPhoto:'Photos will appear here during the event.',noVisit:'Venue and contact details will be posted here soon.',
+ where:'Where',maps:'Open in Maps',niv:'Nivedhyam',nivText:'Offer a dish for the poojai or ashtapathi.',nivBtn:'Sign up to bring a dish',contact:'Contact',notes:'Good to know',photo:'Radha Kalyanam photo',open:'Open photo',of:'{a} of {b}',
+ shareText:'33rd Sri Radha Kalyanam, Thiruvanaikoil, 9 and 10 January 2027. Watch the live relay, updates and photos here: ',
+ eSheet:'Connect the Google Sheet first. The steps are in the README.',eNet:'Could not reach the sheet. Check your internet and try again.',eAny:'That did not work. Please try again.',ePass:'That passcode is not right.',eEmpty:'Write a line or choose a photo first.',eProg:'Add the programme to the sheet first.',eLink:'Paste the link first.',ePhoto:'This photo could not be read. Try a JPG or a screenshot of it: ',
+ bSign:'Signing in...',bPost:'Posting...',bSave:'Saving...',bAdd:'Adding...',bAddN:'Adding {a} of {b}...',okSign:'Signed in',okDemo:'Preview: any passcode works here',okPost:'Update posted',okNow:'Now: ',okOn:'The relay is showing',okOff:'The relay is hidden',okPhotos:'Photos added: {n}',partPhotos:'Added {n}, then stopped. '},
+ta:{title:'ஸ்ரீ ராதா கல்யாணம்',when1:'33-ஆம் ஆண்டு, திருவானைக்கோவில்',when2:'ஜனவரி 9 & 10, 2027',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
+ live:'நேரலை',programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',visit:'விவரங்கள்',share:'WhatsApp-இல் பகிர',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',visitH:'இடம் மற்றும் விவரங்கள்',
+ orgLink:'ஒருங்கிணைப்பாளர் உள்நுழைவு',org:'ஒருங்கிணைப்பாளர்',pass:'கடவுச்சொல்',signin:'உள்நுழைக',postH:'செய்தி பதிவிட',what:'என்ன நடக்கிறது? (ஆங்கிலம்)',whatTa:'அதே செய்தி தமிழில் (விருப்பம்)',photoOpt:'படம் (விருப்பம்)',post:'பதிவிடுக',
+ now:'இப்போது நடப்பது',nowHint:'தேர்ந்தெடுத்த நிகழ்ச்சிக்கு முந்தையவை நிறைவடைந்ததாகக் காட்டப்படும்.',item:'நிகழ்ச்சி',setNow:'இப்போது நடப்பதாகக் காட்டுக',relay:'நேரலை ஒளிபரப்பு',yt:'YouTube இணைப்பு',relayShow:'நேரலையை அனைவருக்கும் காட்டுக',relaySave:'சேமிக்க',
+ addH:'படங்களைச் சேர்க்க',photos:'படங்கள்',day:'நாள்',d1:'முதல் நாள், ஜனவரி 9',d2:'இரண்டாம் நாள், ஜனவரி 10',cap:'படக்குறிப்பு (விருப்பம்)',add:'படங்களைச் சேர்க்க',remH:'நீக்க',remHint:'நீங்கள் உள்நுழைந்திருக்கும்போது ஒவ்வொரு செய்தி மற்றும் படத்தின் கீழும் "நீக்கு" பொத்தான் தோன்றும்.',signout:'வெளியேறுக',
+ close:'மூடுக',prev:'முந்தையது',nextB:'அடுத்தது',day1:'முதல் நாள், சனி, ஜனவரி 9',day2:'இரண்டாம் நாள், ஞாயிறு, ஜனவரி 10',all:'அனைத்தும்',f1:'முதல் நாள்',f2:'இரண்டாம் நாள்',
+ days:'இன்னும் {n} நாட்கள்',tomorrow:'நாளை ஆரம்பம்',today1:'இன்று முதல் நாள்',today2:'இன்று இரண்டாம் நாள்',over:'ராதே கிருஷ்ணா! படங்களைக் காணுங்கள்',
+ stale:'இப்போது புதுப்பிக்க இயலவில்லை. கடைசியாகக் கிடைத்த தகவல் காட்டப்படுகிறது.',noload:'தகவலைப் பெற இயலவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்; மீண்டும் முயற்சிக்கிறோம்.',
+ newUp:'புதிய செய்தி: ',photoAdded:'படம் சேர்க்கப்பட்டது',justNow:'இப்போது',minAgo:'{n} நிமிடம் முன்பு',remove:'நீக்கு',sure:'நீக்க மீண்டும் தொடவும்',removed:'நீக்கப்பட்டது',
+ relayOn:'நேரலை நடைபெறுகிறது',watch:'நேரலையைக் காண',relayOff:'நேரலை இங்கே ஒளிபரப்பாகும்',relayWait:'விழா தொடங்கியதும் நேரலை ஆரம்பமாகும். இந்தப் பக்கத்தைத் திறந்து வைத்திருங்கள்.',next:'அடுத்து: ',finished:'நிறைவடைந்தது',
+ noUp:'விழாவின் செய்திகள் இங்கே தோன்றும்.',noProg:'நிகழ்ச்சி நிரல் விரைவில் இங்கே வெளியிடப்படும்.',noPhoto:'விழாவின் படங்கள் இங்கே தோன்றும்.',noVisit:'இடம் மற்றும் தொடர்பு விவரங்கள் விரைவில் வெளியிடப்படும்.',
+ where:'இடம்',maps:'வரைபடத்தில் காண',niv:'நைவேத்யம்',nivText:'பூஜை அல்லது அஷ்டபதிக்கு ஒரு பதார்த்தம் ஸமர்ப்பிக்கலாம்.',nivBtn:'பதார்த்தத்தைத் தேர்ந்தெடுக்க',contact:'தொடர்புக்கு',notes:'மேலும் விவரங்கள்',photo:'ராதா கல்யாணம் படம்',open:'படத்தைத் திறக்க',of:'{a} / {b}',
+ shareText:'33-ஆம் ஆண்டு ஸ்ரீ ராதா கல்யாணம், திருவானைக்கோவில், ஜனவரி 9 & 10, 2027. நேரலை, செய்திகள் மற்றும் படங்களை இங்கே காணுங்கள்: ',
+ eSheet:'முதலில் Google Sheet-ஐ இணைக்கவும். வழிமுறைகள் README-இல் உள்ளன.',eNet:'இணைக்க இயலவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',eAny:'இயலவில்லை. மீண்டும் முயற்சிக்கவும்.',ePass:'கடவுச்சொல் சரியில்லை.',eEmpty:'செய்தி அல்லது படத்தைச் சேர்க்கவும்.',eProg:'முதலில் Sheet-இல் நிகழ்ச்சிகளைச் சேர்க்கவும்.',eLink:'முதலில் இணைப்பைச் சேர்க்கவும்.',ePhoto:'இந்தப் படத்தைத் திறக்க இயலவில்லை. JPG படத்தை முயற்சிக்கவும்: ',
+ bSign:'உள்நுழைகிறது...',bPost:'பதிவிடப்படுகிறது...',bSave:'சேமிக்கப்படுகிறது...',bAdd:'சேர்க்கப்படுகிறது...',bAddN:'{a} / {b} சேர்க்கப்படுகிறது...',okSign:'உள்நுழைந்துவிட்டீர்கள்',okDemo:'மாதிரி: எந்தக் கடவுச்சொல்லும் ஏற்கப்படும்',okPost:'செய்தி பதிவானது',okNow:'இப்போது: ',okOn:'நேரலை காட்டப்படுகிறது',okOff:'நேரலை மறைக்கப்பட்டது',okPhotos:'சேர்க்கப்பட்ட படங்கள்: {n}',partPhotos:'{n} சேர்க்கப்பட்டன, பிறகு நின்றது. '}
+};
+const asked=new URLSearchParams(location.search).get('lang');
+let lang=TEXT[asked]?asked:store.get('rk_lang'); // same key as the nivedhyam site, so the choice carries over
+const mustAsk=!TEXT[lang];if(mustAsk)lang='ta';
+const t=(k,v)=>{let s=TEXT[lang][k]||TEXT.en[k]||k;for(const x in v||{})s=s.replace('{'+x+'}',v[x]);return s};
+const pick=(o,k)=>lang==='ta'?(o[k+'Ta']||o[k]||''):(o[k]||o[k+'Ta']||''); // posted content: use the other language if one is missing
+function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+  document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  countdown();if(data)draw();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang,true);if($('ask').open)$('ask').close()});
 
 /* ---------- sikku kolam: one looping line drawn around a diamond of dots ---------- */
 function kolam(R,size){
@@ -260,20 +328,20 @@ function kolam(R,size){
     }}
   return paths+dots;
 }
-$('kolam').innerHTML=kolam(4,300);
+$('kolam').innerHTML=kolam(4,300);document.querySelector('.kolam-ask').innerHTML=kolam(3,300);
 
 /* ---------- sample content, used only with ?preview in the address ---------- */
 const tile=(bg,fg,r)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="${bg}"/><g fill="none" stroke="${fg}" stroke-width="3">${kolam(r,300)}</g></svg>`);
-const demoData=()=>{const t=m=>new Date(Date.now()-m*6e4).toISOString();return{
-  settings:{relayLink:'',relayOn:'no',venue:'Your venue name and address go here',mapLink:'https://maps.google.com/?q=Thiruvanaikoil',contact:'Contact name and number go here',signupLink:SIGNUP_LINK,notes:'Parking, prasadam timings and other notes go here'},
-  programme:[[1,'6:30 AM','Sample: Morning pooja','','done'],[1,'9:00 AM','Sample: Ashtapathi bhajanai','Name of the bhagavathar','now'],[1,'6:00 PM','Sample: Divyanamam','',''],[2,'7:00 AM','Sample: Unchavrithi','',''],[2,'10:00 AM','Sample: Radha Kalyanam','',''],[2,'12:30 PM','Sample: Prasadam','','']].map((r,i)=>({row:i+2,day:String(r[0]),time:r[1],title:r[2],note:r[3],status:r[4]})),
-  updates:[{id:'a',time:t(4),text:'Sample update: the first ashtapathi has begun. Please join us in the main hall.',photo:''},{id:'b',time:t(38),text:'Sample update: the kolam at the entrance is ready.',photo:tile('#86102F','#fff',3)},{id:'c',time:t(95),text:'Sample update: volunteers for nivedhyam, please assemble near the kitchen.',photo:''}],
+const demoData=()=>{const ago=m=>new Date(Date.now()-m*6e4).toISOString();return{
+  settings:{relayLink:'',relayOn:'no',venue:'Your venue name and address go here',venueTa:'இடத்தின் பெயரும் முகவரியும் இங்கே வரும்',mapLink:'https://maps.google.com/?q=Thiruvanaikoil',contact:'Contact name and number go here',signupLink:SIGNUP_LINK,notes:'Parking, prasadam timings and other notes go here',notesTa:'வாகன நிறுத்தம், ப்ரஸாத நேரம் போன்ற விவரங்கள் இங்கே வரும்'},
+  programme:[[1,'6:30 AM','Sample: Morning pooja','','done','மாதிரி: காலை பூஜை'],[1,'9:00 AM','Sample: Ashtapathi bhajanai','Name of the bhagavathar','now','மாதிரி: அஷ்டபதி பஜனை'],[1,'6:00 PM','Sample: Divyanamam','','','மாதிரி: திவ்யநாமம்'],[2,'7:00 AM','Sample: Unchavrithi','','','மாதிரி: உஞ்சவிருத்தி'],[2,'10:00 AM','Sample: Radha Kalyanam','','','மாதிரி: ராதா கல்யாணம்'],[2,'12:30 PM','Sample: Prasadam','','','மாதிரி: ப்ரஸாதம்']].map((r,i)=>({row:i+2,day:String(r[0]),time:r[1],title:r[2],note:r[3],status:r[4],titleTa:r[5]})),
+  updates:[{id:'a',time:ago(4),text:'Sample update: the first ashtapathi has begun. Please join us in the main hall.',textTa:'மாதிரி: முதல் அஷ்டபதி தொடங்கியது. அனைவரும் வருக.',photo:''},{id:'b',time:ago(38),text:'Sample update: the kolam at the entrance is ready.',textTa:'மாதிரி: வாசலில் கோலம் தயார்.',photo:tile('#86102F','#fff',3)},{id:'c',time:ago(95),text:'Sample update: volunteers for nivedhyam, please assemble near the kitchen.',textTa:'மாதிரி: நைவேத்ய கைங்கர்யம் செய்பவர்கள் சமையலறை அருகே வரவும்.',photo:''}],
   gallery:[['#F5BE1B','#86102F',2,1],['#86102F','#FFF3C4',4,1],['#1C6B41','#FFF3C4',3,1],['#FFF3C4','#86102F',5,2],['#33101A','#F5BE1B',3,2],['#86102F','#F5BE1B',2,2]].map((g,i)=>({id:'g'+i,photo:tile(g[0],g[1],g[2]),caption:'Sample photo '+(i+1),day:String(g[3])}))
 };};
 let demo=DEMO?demoData():null;
 function demoCall(b){ // same actions as Code.gs, kept in this tab only
   const now=new Date().toISOString(),id=String(Date.now())+Math.random();
-  if(b.action==='update')demo.updates.unshift({id,time:now,text:b.text,photo:b.image||''});
+  if(b.action==='update')demo.updates.unshift({id,time:now,text:b.text,textTa:b.textTa,photo:b.image||''});
   if(b.action==='photo')demo.gallery.unshift({id,photo:b.image,caption:b.caption,day:b.day});
   if(b.action==='relay'){demo.settings.relayLink=b.link;demo.settings.relayOn=b.on?'yes':'no';}
   if(b.action==='now'){let hit=false;demo.programme.forEach(p=>{if(p.row===b.row){p.status='now';hit=true}else p.status=hit?'':'done';});}
@@ -291,17 +359,17 @@ async function load(){
     else{const r=await fetch(API_URL,{redirect:'follow'});d=await r.json();if(!d.ok)throw new Error(d.error);}
     if(v!==ver)return; // an organiser change landed while this was loading
     failed=false;apply(d);
-  }catch(e){failed=true;$('stale').hidden=false;$('stale').textContent=data?'Not able to refresh just now. Showing the last update received.':'Not able to load yet. Check your internet connection; trying again shortly.';}
+  }catch(e){failed=true;$('stale').hidden=false;$('stale').textContent=t(data?'stale':'noload');}
 }
 async function send(body){
   ver++;
   if(DEMO){const d=demoCall(body);if(body.action!=='check')apply(d,true);return;}
-  if(OFFLINE)throw new Error('Connect the Google Sheet first. The steps are in the README.');
+  if(OFFLINE)throw new Error(t('eSheet'));
   let j;
   try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,code})});j=await r.json();}
-  catch(e){throw new Error('Could not reach the sheet. Check your internet and try again.');}
+  catch(e){throw new Error(t('eNet'));}
   finally{ver++;}
-  if(!j.ok)throw new Error(j.error||'That did not work. Please try again.');
+  if(!j.ok)throw new Error(/passcode is not right/.test(j.error)?t('ePass'):j.error||t('eAny'));
   apply(j,true);
 }
 let last='';
@@ -310,7 +378,7 @@ function apply(d,mine){
   const sig=JSON.stringify(d);if(sig===last)return;
   const old=data&&data.updates[0]&&data.updates[0].id,fresh=d.updates[0];
   last=sig;data=d;
-  if(!mine&&data&&old&&fresh&&fresh.id!==old)toast('New update: '+(fresh.text||'photo added').slice(0,70));
+  if(!mine&&data&&old&&fresh&&fresh.id!==old)toast(t('newUp')+(pick(fresh,'text')||t('photoAdded')).slice(0,70));
   draw();
 }
 
@@ -319,67 +387,67 @@ const src=(p,w)=>/^(data:|https?:)/.test(p)?p:`https://drive.google.com/thumbnai
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:live\/|embed\/|shorts\/|watch\?(?:.*&)?v=))([\w-]{11})/);return m?m[1]:'';}
 function when(iso){const d=new Date(iso);if(isNaN(d))return '';const m=Math.round((Date.now()-d)/6e4);
-  if(m<1)return 'Just now';if(m<60)return m+' min ago';
-  return d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
+  if(m<1)return t('justNow');if(m<60)return t('minAgo',{n:m});
+  return d.toLocaleString(lang==='ta'?'ta-IN':'en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
 const removeBtn=(kind,id)=>signedIn?el('button',{class:'link del',onclick:async e=>{const b=e.target;
-  if(b.dataset.sure){b.disabled=true;try{await send({action:'remove',kind,id});toast('Removed')}catch(x){b.disabled=false;toast(x.message)}}
-  else{b.dataset.sure=1;b.textContent='Tap again to remove';setTimeout(()=>{delete b.dataset.sure;b.textContent='Remove'},4000);}}},'Remove'):null;
+  if(b.dataset.sure){b.disabled=true;try{await send({action:'remove',kind,id});toast(t('removed'))}catch(x){b.disabled=false;toast(x.message)}}
+  else{b.dataset.sure=1;b.textContent=t('sure');setTimeout(()=>{delete b.dataset.sure;b.textContent=t('remove')},4000);}}},t('remove')):null;
 
 let relayKey=null;
 function drawRelay(){
-  const s=data.settings,on=/^(yes|true|on)$/i.test(s.relayOn||''),link=safeUrl(s.relayLink),id=ytId(link),key=on+'|'+link;
+  const s=data.settings,on=/^(yes|true|on)$/i.test(s.relayOn||''),link=safeUrl(s.relayLink),id=ytId(link),key=on+'|'+link+(on&&id?'':lang);
   if(key===relayKey)return;relayKey=key; // never rebuild a playing video
   const p=$('player');p.replaceChildren();
   if(on&&id)p.append(el('iframe',{src:`https://www.youtube.com/embed/${id}?playsinline=1&rel=0`,title:'Radha Kalyanam live relay',allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:'',referrerpolicy:'strict-origin-when-cross-origin'}));
-  else if(on&&link)p.append(el('div',{class:'off'},el('b',{},'The live relay is on'),el('a',{class:'btn yellow',href:link,target:'_blank',rel:'noopener'},'Watch the relay')));
-  else p.append(el('div',{class:'off'},el('b',{},'The live relay will play here'),'It begins when the celebrations start. Keep this page open.'));
+  else if(on&&link)p.append(el('div',{class:'off'},el('b',{},t('relayOn')),el('a',{class:'btn yellow',href:link,target:'_blank',rel:'noopener'},t('watch'))));
+  else p.append(el('div',{class:'off'},el('b',{},t('relayOff')),t('relayWait')));
 }
 function drawNow(){
   const i=data.programme.findIndex(p=>/^now$/i.test(p.status)),n=data.programme[i],nx=data.programme[i+1],box=$('now');
   box.hidden=!n;if(!n)return;
-  box.replaceChildren(el('span',{class:'lab'},'Happening now'),el('b',{},n.title),n.note||'',nx?el('p',{class:'next'},'Next: '+nx.title+(nx.time?', '+nx.time:'')):'');
+  box.replaceChildren(el('span',{class:'lab'},t('now')),el('b',{},pick(n,'title')),pick(n,'note'),nx?el('p',{class:'next'},t('next')+pick(nx,'title')+(nx.time?', '+nx.time:'')):'');
 }
 function drawFeed(){
   const u=data.updates;
-  $('feed').replaceChildren(...(u.length?u.slice(0,shown).map(x=>el('li',{},el('time',{datetime:x.time},when(x.time)),x.text&&el('p',{},x.text),
-    x.photo&&el('button',{class:'pic','aria-label':'Open photo',onclick:()=>openLb([{photo:x.photo,caption:x.text}],0)},el('img',{src:src(x.photo,900),alt:'Photo with this update',loading:'lazy'})),removeBtn('updates',x.id))):[el('li',{class:'empty'},'Updates will appear here as the event unfolds.')]));
+  $('feed').replaceChildren(...(u.length?u.slice(0,shown).map(x=>el('li',{},el('time',{datetime:x.time},when(x.time)),pick(x,'text')&&el('p',{},pick(x,'text')),
+    x.photo&&el('button',{class:'pic','aria-label':t('open'),onclick:()=>openLb([{photo:x.photo,caption:pick(x,'text')}],0)},el('img',{src:src(x.photo,900),alt:t('photo'),loading:'lazy'})),removeBtn('updates',x.id))):[el('li',{class:'empty'},t('noUp'))]));
   $('more').hidden=u.length<=shown;
 }
 function drawProgramme(){
   const ds=[...new Set(data.programme.map(p=>p.day))];
-  $('days').replaceChildren(...(ds.length?ds.map(d=>el('div',{class:'day'},el('h3',{},DAYS[d]||'Day '+d),el('ol',{class:'prog'},...data.programme.filter(p=>p.day===d).map(p=>{
+  $('days').replaceChildren(...(ds.length?ds.map(d=>el('div',{class:'day'},el('h3',{},d==='1'||d==='2'?t('day'+d):t('day')+' '+d),el('ol',{class:'prog'},...data.programme.filter(p=>p.day===d).map(p=>{
     const st=(p.status||'').toLowerCase();
-    return el('li',{class:st==='now'?'is-now':st==='done'?'is-done':''},el('span',{class:'t'},p.time),el('div',{},el('strong',{},p.title),p.note?el('small',{},p.note):null,st==='now'?el('div',{class:'tag'},'Happening now'):st==='done'?el('div',{},el('small',{},'Finished')):null));
-  })))):[el('p',{class:'empty'},'The programme will be posted here soon.')]));
+    return el('li',{class:st==='now'?'is-now':st==='done'?'is-done':''},el('span',{class:'t'},p.time),el('div',{},el('strong',{},pick(p,'title')),pick(p,'note')?el('small',{},pick(p,'note')):null,st==='now'?el('div',{class:'tag'},t('now')):st==='done'?el('div',{},el('small',{},t('finished'))):null));
+  })))):[el('p',{class:'empty'},t('noProg'))]));
 }
 function drawGallery(){
   const has=d=>data.gallery.some(g=>g.day===d);
-  const opts=[['all','All'],['1','Day 1'],['2','Day 2']].filter(o=>o[0]==='all'||has(o[0]));
+  const opts=[['all',t('all')],['1',t('f1')],['2',t('f2')]].filter(o=>o[0]==='all'||has(o[0]));
   if(!opts.some(o=>o[0]===dayFilter))dayFilter='all';
   $('filters').hidden=opts.length<3;
   $('filters').replaceChildren(...opts.map(o=>el('button',{'aria-pressed':String(o[0]===dayFilter),onclick:()=>{dayFilter=o[0];drawGallery()}},o[1])));
   const list=data.gallery.filter(g=>dayFilter==='all'||g.day===dayFilter);
-  $('grid').replaceChildren(...(list.length?list.map((g,i)=>el('div',{},el('button',{class:'pic','aria-label':'Open photo'+(g.caption?': '+g.caption:''),onclick:()=>openLb(list,i)},el('img',{src:src(g.photo,480),alt:g.caption||'Radha Kalyanam photo',loading:'lazy'})),removeBtn('gallery',g.id))):[el('p',{class:'empty',style:'grid-column:1/-1'},'Photos will appear here during the event.')]));
+  $('grid').replaceChildren(...(list.length?list.map((g,i)=>el('div',{},el('button',{class:'pic','aria-label':t('open')+(g.caption?': '+g.caption:''),onclick:()=>openLb(list,i)},el('img',{src:src(g.photo,480),alt:g.caption||t('photo'),loading:'lazy'})),removeBtn('gallery',g.id))):[el('p',{class:'empty',style:'grid-column:1/-1'},t('noPhoto'))]));
 }
 function drawVisit(){
   const s={...data.settings,signupLink:data.settings.signupLink||SIGNUP_LINK},parts=[],add=(h,t,u,l)=>{u=safeUrl(u);if(t||u)parts.push(el('div',{},el('h3',{},h),t?el('p',{},t):null,u?el('a',{class:'btn main',href:u,target:'_blank',rel:'noopener'},l):null));};
-  add('Where',s.venue,s.mapLink,'Open in Maps');
-  add('Nivedhyam',safeUrl(s.signupLink)?'Offer a dish for the poojai or ashtapathi.':'',s.signupLink,'Sign up to bring a dish');
-  add('Contact',s.contact);add('Good to know',s.notes);
-  $('visitbox').replaceChildren(...(parts.length?parts:[el('p',{class:'empty'},'Venue and contact details will be posted here soon.')]));
+  add(t('where'),pick(s,'venue'),s.mapLink,t('maps'));
+  add(t('niv'),safeUrl(s.signupLink)?t('nivText'):'',s.signupLink,t('nivBtn'));
+  add(t('contact'),s.contact);add(t('notes'),pick(s,'notes'));
+  $('visitbox').replaceChildren(...(parts.length?parts:[el('p',{class:'empty'},t('noVisit'))]));
 }
 function drawOrg(){
   $('login').hidden=signedIn;$('panel').hidden=!signedIn;if(!signedIn||!data)return;
   const sel=$('fNow').row;
   if(document.activeElement!==sel){const cur=data.programme.find(p=>/^now$/i.test(p.status));
-    sel.replaceChildren(...data.programme.map(p=>el('option',{value:p.row},`Day ${p.day}, ${p.time} ${p.title}`)));if(cur)sel.value=cur.row;}
+    sel.replaceChildren(...data.programme.map(p=>el('option',{value:p.row},`${t('day')} ${p.day}, ${p.time} ${pick(p,'title')}`)));if(cur)sel.value=cur.row;}
   const f=$('fRelay');if(!f.contains(document.activeElement)&&!f.dataset.dirty){f.link.value=data.settings.relayLink||'';f.on.checked=/^(yes|true|on)$/i.test(data.settings.relayOn||'');}
 }
 function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();drawVisit();drawOrg();}
 
 function countdown(){
   const ist=new Date(Date.now()+5.5*36e5),today=Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate()),n=Math.round((Date.UTC(2027,0,9)-today)/864e5);
-  $('count').textContent=n>1?n+' days to go':n===1?'Begins tomorrow':n===0?'Today is day 1':n===-1?'Today is day 2':'Radhe Krishna! See the photos in the gallery';
+  $('count').textContent=n>1?t('days',{n}):t(n===1?'tomorrow':n===0?'today1':n===-1?'today2':'over');
 }
 
 /* ---------- moving around ---------- */
@@ -391,10 +459,10 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(b)openTab(b.dataset.t
 document.querySelector('[data-go]').onclick=()=>openTab('organiser');
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 $('more').onclick=()=>{shown+=15;drawFeed()};
-$('share').onclick=()=>open('https://wa.me/?text='+encodeURIComponent('33rd Sri Radha Kalyanam, Thiruvanaikoil, 9 and 10 January 2027. Watch the live relay, updates and photos here: '+location.href.split(/[?#]/)[0]),'_blank','noopener');
+$('share').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(t('shareText')+location.href.split(/[?#]/)[0]),'_blank','noopener');
 
 function openLb(list,i){photos=list;lbi=i;showLb();$('lightbox').showModal()}
-function showLb(){const p=photos[lbi];$('lbimg').src=src(p.photo,1600);$('lbimg').alt=p.caption||'Radha Kalyanam photo';$('lbcap').textContent=p.caption||'';$('lbn').textContent=photos.length>1?`${lbi+1} of ${photos.length}`:'';
+function showLb(){const p=photos[lbi];$('lbimg').src=src(p.photo,1600);$('lbimg').alt=p.caption||t('photo');$('lbcap').textContent=p.caption||'';$('lbn').textContent=photos.length>1?t('of',{a:lbi+1,b:photos.length}):'';
   document.querySelectorAll('[data-lb=prev],[data-lb=next]').forEach(b=>b.hidden=photos.length<2);}
 const step=n=>{lbi=(lbi+n+photos.length)%photos.length;showLb()};
 $('lightbox').onclick=e=>{const a=e.target.dataset.lb;if(a==='close')$('lightbox').close();if(a==='prev')step(-1);if(a==='next')step(1)};
@@ -410,28 +478,28 @@ async function shrink(file){ // phone photos are large: resize before upload
   try{const im=new Image();im.src=url;await im.decode();
     const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82);
-  }catch(e){throw new Error('This photo could not be read: '+file.name+'. Try a JPG or a screenshot of it.')}finally{URL.revokeObjectURL(url)}
+  }catch(e){throw new Error(t('ePhoto')+file.name)}finally{URL.revokeObjectURL(url)}
 }
-function onForm(id,busy,fn){const f=$(id);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),t=b.textContent;b.disabled=true;b.textContent=busy;
-  try{const m=await fn(f,b);if(m)toast(m)}catch(x){toast(x.message)}finally{b.disabled=false;b.textContent=t}}}
-onForm('login','Signing in...',async f=>{code=f.code.value.trim();await send({action:'check'});signedIn=true;store.set('rk-code',DEMO?null:code);f.reset();draw();return DEMO?'Preview: any passcode works here':'Signed in'});
-onForm('fUpdate','Posting...',async f=>{const text=f.text.value.trim(),file=f.photo.files[0];if(!text&&!file)throw new Error('Write a line or choose a photo first.');
-  await send({action:'update',text,image:file?await shrink(file):''});f.reset();return 'Update posted'});
-onForm('fNow','Saving...',async f=>{const row=+f.row.value,p=data.programme.find(x=>x.row===row);if(!p)throw new Error('Add the programme to the sheet first.');await send({action:'now',row,title:p.title});return 'Now: '+p.title});
+function onForm(id,busy,fn){const f=$(id);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent=t(busy);
+  try{const m=await fn(f,b);if(m)toast(m)}catch(x){toast(x.message)}finally{b.disabled=false;b.textContent=t(b.dataset.t)}}}
+onForm('login','bSign',async f=>{code=f.code.value.trim();await send({action:'check'});signedIn=true;store.set('rk-code',DEMO?null:code);f.reset();draw();return t(DEMO?'okDemo':'okSign')});
+onForm('fUpdate','bPost',async f=>{const text=f.text.value.trim(),textTa=f.textTa.value.trim(),file=f.photo.files[0];if(!text&&!textTa&&!file)throw new Error(t('eEmpty'));
+  await send({action:'update',text,textTa,image:file?await shrink(file):''});f.reset();return t('okPost')});
+onForm('fNow','bSave',async f=>{const row=+f.row.value,p=data.programme.find(x=>x.row===row);if(!p)throw new Error(t('eProg'));await send({action:'now',row,title:p.title});return t('okNow')+pick(p,'title')});
 $('fRelay').oninput=()=>$('fRelay').dataset.dirty=1;
-onForm('fRelay','Saving...',async f=>{const link=f.link.value.trim(),on=f.on.checked;if(on&&!link)throw new Error('Paste the link first.');await send({action:'relay',link,on});delete f.dataset.dirty;return on?'The relay is showing':'The relay is hidden'});
-onForm('fPhotos','Adding...',async(f,b)=>{const files=[...f.photos.files];let n=0;
-  try{for(const x of files){b.textContent=`Adding ${n+1} of ${files.length}...`;await send({action:'photo',image:await shrink(x),caption:f.caption.value.trim(),day:f.day.value});n++;}}
-  catch(e){throw new Error((n?n+' added, then stopped. ':'')+e.message)}
-  f.reset();return n+(n===1?' photo added':' photos added')});
+onForm('fRelay','bSave',async f=>{const link=f.link.value.trim(),on=f.on.checked;if(on&&!link)throw new Error(t('eLink'));await send({action:'relay',link,on});delete f.dataset.dirty;return t(on?'okOn':'okOff')});
+onForm('fPhotos','bAdd',async(f,b)=>{const files=[...f.photos.files];let n=0;
+  try{for(const x of files){b.textContent=t('bAddN',{a:n+1,b:files.length});await send({action:'photo',image:await shrink(x),caption:f.caption.value.trim(),day:f.day.value});n++;}}
+  catch(e){throw new Error((n?t('partPhotos',{n}):'')+e.message)}
+  f.reset();return t('okPhotos',{n})});
 $('logout').onclick=()=>{signedIn=false;code='';store.set('rk-code',null);draw()};
 
 /* ---------- start ---------- */
-$('demo').hidden=!DEMO;countdown();go(location.hash.slice(1));
+$('demo').hidden=!DEMO;setLang(lang);if(mustAsk)$('ask').showModal();go(location.hash.slice(1));
 load().then(()=>{if(code&&!DEMO)send({action:'check'}).then(()=>{signedIn=true;draw()}).catch(()=>{})});
 if(!DEMO&&!OFFLINE){(function tick(){setTimeout(async()=>{if(!document.hidden)await load();tick()},25000+Math.random()*10000)})();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});}
-setInterval(()=>{countdown();if(data)document.querySelectorAll('.feed time').forEach(t=>t.textContent=when(t.dateTime))},60000);
+setInterval(()=>{countdown();if(data)document.querySelectorAll('.feed time').forEach(n=>n.textContent=when(n.dateTime))},60000);
 </script>
 </body>
 </html>

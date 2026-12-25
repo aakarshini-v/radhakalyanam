@@ -27,8 +27,9 @@ Use a personal Gmail account. Some office accounts block public sharing.
 3. The live app picks it up in a few minutes.
 
 ### C. Fill in the sheet
-- **Programme**: Day (1 or 2), Time, Title, Note. Leave Status empty; the app fills it.
-- **Settings**: venue, mapLink, contact, signupLink (leave empty to use the current nivedhyam page), notes. Empty ones stay hidden.
+- **Programme**: Day (1 or 2), Time, Title, Note. Leave Status empty; the app fills it. Add Title Tamil and Note Tamil for the Tamil version.
+- **Settings**: venue, mapLink, contact, signupLink (leave empty to use the current nivedhyam page), notes, and venueTa and notesTa for Tamil. Empty ones stay hidden.
+- If only one language is filled in, both versions show that one.
 
 Everything on the app is public to anyone with the link, including the contact number and photos.
 
