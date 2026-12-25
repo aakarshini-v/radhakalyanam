@@ -48,7 +48,7 @@ a{color:var(--kumkum)}
 
 /* header: the turmeric-yellow, kumkum-printed wedding invitation */
 header{background:var(--manjal);color:var(--kumkum);overflow:hidden;position:relative}
-header .wrap{position:relative;padding-top:26px;padding-bottom:30px;min-height:228px}
+header .wrap{position:relative;padding-top:26px;padding-bottom:30px;min-height:176px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
 .tamil{font:700 20px/1.4 var(--display)}
 .switch{display:flex;flex:none;margin-left:auto;background:#fff;border-radius:8px;padding:3px}
@@ -57,7 +57,6 @@ header .wrap{position:relative;padding-top:26px;padding-bottom:30px;min-height:2
 html[lang=ta] h1{font-size:clamp(30px,8.2vw,54px);line-height:1.3}
 html[lang=ta] nav button{font-size:13.5px}
 html[lang=ta] .tamil{display:none}
-html[lang=ta] .when{max-width:11em}
 #ask{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:var(--manjal);color:var(--kumkum)}
 #ask .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
 #ask svg{width:190px;height:190px;margin-bottom:20px}
@@ -66,8 +65,7 @@ html[lang=ta] .when{max-width:11em}
 #ask .btn{width:min(320px,100%);min-height:58px;font-size:20px;margin-bottom:12px;border-color:var(--kumkum)}
 h1{font:700 clamp(38px,10.5vw,68px)/1.02 var(--display);margin:2px 0 12px;max-width:7em}
 .when{font-weight:600;max-width:17em}
-.count{display:inline-block;margin-top:14px;background:var(--kumkum);color:#fff;font-weight:600;padding:5px 14px;border-radius:6px}
-.kolam{position:absolute;right:-118px;top:50%;width:270px;height:270px;transform:translateY(-50%);opacity:.5}
+.kolam{position:absolute;right:-118px;top:50%;width:230px;height:230px;transform:translateY(-50%);opacity:.5}
 .kolam path,.kolam-ask path{fill:none;stroke:var(--kumkum);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 .kolam circle,.kolam-ask circle{fill:var(--kumkum)}
 @media(prefers-reduced-motion:no-preference){header .kolam path{animation:draw 1.8s ease-out both}@keyframes draw{from{stroke-dashoffset:1}}}
@@ -81,6 +79,18 @@ nav button[aria-current=page]{color:var(--kumkum);border-top-color:var(--kumkum)
 main.wrap{padding-top:22px;padding-bottom:36px}
 section>h2{margin-bottom:12px}
 
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:178px;padding:16px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--manjal-pale);color:var(--kumkum);font:700 20px/1.25 var(--display);text-align:center;text-decoration:none}
+.tile svg{width:104px;height:104px;fill:none}
+.tile.wide{grid-column:1/-1;flex-direction:row;gap:16px;min-height:124px;background:var(--leaf-pale);border-color:#BFDDC8;color:var(--leaf)}
+.tile.wide svg{width:142px;height:88px;flex:none}
+.tile:active{transform:scale(.98)}
+html[lang=ta] .tile{font-size:18px}
+.dates{font-weight:600;font-size:19px;margin-bottom:6px}
+.lead{color:var(--quiet);margin-bottom:20px;max-width:36em}
+.uv{list-style:none;margin:0;padding:0;max-width:620px}
+.uv li{padding:14px 0;border-bottom:1px solid var(--line)}
+.uv b{display:block;color:var(--kumkum)}
 .now{background:var(--leaf-pale);border-radius:10px;padding:14px 16px;margin-bottom:18px}
 .now b{display:block;font:700 23px/1.25 var(--display);color:var(--leaf)}
 .now .lab{font-weight:600;color:var(--leaf)}
@@ -155,17 +165,18 @@ section>h2{margin-bottom:12px}
 .stale{color:var(--quiet);font-size:15px;margin-bottom:10px}
 
 @media(min-width:820px){
+  .tiles{grid-template-columns:1fr 1fr 1.25fr;gap:18px;margin-bottom:38px}
+  .tile.wide{grid-column:auto}
   body{padding-bottom:0}
   nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;gap:26px;padding:0 18px}
   html[lang=ta] nav button{font-size:16px}
-  html[lang=ta] .when{max-width:none}
   nav button{border-top:0;border-bottom:4px solid transparent;min-height:54px;font-size:17px;padding:4px 0 0}
   nav button[aria-current=page]{border-bottom-color:var(--kumkum)}
   nav button svg{display:none}
   header .wrap{padding-top:40px;padding-bottom:44px}
   h1{max-width:none}.when{max-width:none}
-  .kolam{right:190px;width:280px;height:280px;opacity:.85}
+  .kolam{right:165px;width:200px;height:200px;opacity:.85}
   main.wrap{padding-top:30px}
   .livecols{display:grid;grid-template-columns:1.65fr 1fr;gap:34px}
   .days{display:grid;grid-template-columns:1fr 1fr;gap:34px}
@@ -182,12 +193,11 @@ section>h2{margin-bottom:12px}
   <div class="top"><p class="tamil" lang="ta">ஸ்ரீ ராதா கல்யாணம்</p>
     <div class="switch" role="group" aria-label="Language / மொழி"><button data-lang="ta" lang="ta">தமிழ்</button><button data-lang="en" lang="en">English</button></div></div>
   <h1 data-t="title"></h1>
-  <p class="when"><span data-t="when1"></span><br><span data-t="when2"></span></p>
-  <p class="count" id="count"></p>
+  <p class="when" data-t="place"></p>
 </div></header>
 
 <nav aria-label="Main"><div class="wrap" id="nav">
-  <button data-tab="live"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span data-t="live"></span></button>
+  <button data-tab="live"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span data-t="home"></span></button>
   <button data-tab="programme"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span data-t="programme"></span></button>
   <button data-tab="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4"/></svg><span data-t="gallery"></span></button>
   <button data-tab="visit"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg><span data-t="visit"></span></button>
@@ -197,6 +207,11 @@ section>h2{margin-bottom:12px}
   <p class="stale" id="stale" role="status" hidden></p>
 
   <section id="live" hidden>
+    <div class="tiles">
+      <button class="tile" data-go="programme"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(24 60 60)"><path d="M60 114V52" stroke="#1C6B41" stroke-width="4" stroke-linecap="round"/><path d="M60 100l-13-9M60 100l13-9M60 88l-16-11M60 88l16-11M60 76l-18-12M60 76l18-12" stroke="#1C6B41" stroke-width="3" stroke-linecap="round"/><path d="M60 4C82 18 88 38 80 54 75 64 67 68 60 68s-15-4-20-14C32 38 38 18 60 4z" fill="#1C6B41"/><ellipse cx="60" cy="41" rx="14.500" ry="19" fill="#F5BE1B"/><ellipse cx="60" cy="45" rx="10" ry="13" fill="#2A8FA8"/><path d="M60 57c-6 0-7.500-5-7-9 .4-4 3-7 7-3 4-4 6.600-1 7 3 .5 4-1 9-7 9z" fill="#1D2F6F"/></g><g transform="rotate(-24 60 84)"><rect x="6" y="78" width="108" height="12" rx="6" fill="#86102F"/><path d="M18 78v12M102 78v12" stroke="#F5BE1B" stroke-width="4"/><g fill="#FFF3C4"><circle cx="34" cy="84" r="2.600"/><circle cx="52" cy="84" r="2.600"/><circle cx="62" cy="84" r="2.600"/><circle cx="72" cy="84" r="2.600"/><circle cx="82" cy="84" r="2.600"/><circle cx="92" cy="84" r="2.600"/></g></g></svg><span data-t="rk"></span></button>
+      <button class="tile" data-go="unchavruthi"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M36 28c3-13 13-19 24-19s21 6 24 19z" fill="#fff" stroke="#E3CF93" stroke-width="2"/><g fill="#E3CF93"><circle cx="51" cy="20" r="1.700"/><circle cx="60" cy="15" r="1.700"/><circle cx="69" cy="20" r="1.700"/><circle cx="60" cy="23" r="1.700"/></g><path d="M44 36h32l3 11c16 6 25 18 25 32 0 19-19 32-44 32S16 98 16 79c0-14 9-26 25-32z" fill="#B8741A"/><path d="M44 36h32l3 11c-12-3-26-3-38 0z" fill="#965B10"/><rect x="29" y="27" width="62" height="10" rx="5" fill="#D9952F"/><path d="M24 82c2 12 11 19 22 22" stroke="#E9B75E" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M22 56c10 21 66 21 76 0" fill="none" stroke="#1C6B41" stroke-width="3"/><circle cx="29" cy="61" r="5" fill="#F5BE1B"/><circle cx="38" cy="68" r="5" fill="#fff"/><circle cx="48" cy="72.5" r="5" fill="#F5BE1B"/><circle cx="60" cy="74" r="5" fill="#fff"/><circle cx="72" cy="72.5" r="5" fill="#F5BE1B"/><circle cx="82" cy="68" r="5" fill="#fff"/><circle cx="91" cy="61" r="5" fill="#F5BE1B"/></svg><span data-t="uv"></span></button>
+      <a class="tile wide" id="nivTile"><svg viewBox="0 0 180 110" aria-hidden="true"><path d="M6 58C24 20 78 8 122 14c26 4 44 20 52 42-10 24-32 40-62 43C68 104 22 94 6 58z" fill="#1C6B41"/><path d="M6 58c50-5 110-6 168-2" stroke="#8CC29D" stroke-width="3" fill="none"/><path d="M40 57l10-31M66 55l8-37M94 54l5-40M122 54l2-39M148 55l-4-31M40 58l12 30M66 58l9 39M94 57l5 42M122 57l2 40M148 57l-5 31" stroke="#2F8557" stroke-width="2"/><path d="M58 80c2-20 14-30 27-30s25 10 27 30c-14 6-40 6-54 0z" fill="#fff"/><g fill="#DCCB98"><circle cx="85" cy="56" r="1.600"/><circle cx="77" cy="62" r="1.600"/><circle cx="92" cy="63" r="1.600"/><circle cx="84" cy="67" r="1.600"/><circle cx="71" cy="72" r="1.600"/><circle cx="97" cy="73" r="1.600"/><circle cx="85" cy="77" r="1.600"/></g><g fill="#F5BE1B" stroke="#D9952F" stroke-width="2"><circle cx="126" cy="74" r="9"/><circle cx="143" cy="72" r="9"/><circle cx="134" cy="60" r="9"/></g><g fill="none" stroke="#B8741A" stroke-width="6"><circle cx="40" cy="70" r="7"/><circle cx="50" cy="41" r="7"/></g><ellipse cx="78" cy="32" rx="11" ry="7" fill="#86102F"/><ellipse cx="106" cy="31" rx="11" ry="7" fill="#E9B75E"/><ellipse cx="134" cy="34" rx="10" ry="7" fill="#fff"/></svg><span data-t="nivPlan"></span></a>
+    </div>
     <div class="livecols">
       <div>
         <div class="now" id="now" hidden></div>
@@ -213,7 +228,8 @@ section>h2{margin-bottom:12px}
     </div>
   </section>
 
-  <section id="programme" hidden><h2 data-t="programme"></h2><div class="days" id="days"></div></section>
+  <section id="unchavruthi" hidden><h2 data-t="uv"></h2><div id="uvbox"></div></section>
+  <section id="programme" hidden><h2 data-t="rk"></h2><p class="dates" data-t="when2"></p><p class="lead" data-t="rkLead"></p><div class="days" id="days"></div></section>
   <section id="gallery" hidden><h2 data-t="gallery"></h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
   <section id="visit" hidden><h2 data-t="visitH"></h2><div class="visit" id="visitbox"></div>
     <p style="margin-top:30px"><button class="link" data-go="organiser" data-t="orgLink"></button></p></section>
@@ -273,23 +289,22 @@ let data=null,code=store.get('rk-code')||'',signedIn=false,shown=15,dayFilter='a
 
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
-en:{title:'Sri Radha Kalyanam',when1:'33rd year, Thiruvanaikoil',when2:'9 and 10 January 2027',demo:'Preview with sample content. Nothing here is the real programme.',
- live:'Live',programme:'Programme',gallery:'Gallery',visit:'Visit',share:'Share on WhatsApp',latest:'Latest updates',older:'Show older updates',visitH:'Visit and take part',
+en:{title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',home:'Home',rk:'Radha Kalyanam',uv:'Unchavruthi',nivPlan:'Nivedhyam planner',rkLead:'33rd year. The live relay will play on the home page of this app.',noUv:'Unchavruthi details will be posted here soon.',when2:'9 and 10 January 2027',demo:'Preview with sample content. Nothing here is the real programme.',
+ programme:'Programme',gallery:'Gallery',visit:'Visit',share:'Share on WhatsApp',latest:'Latest updates',older:'Show older updates',visitH:'Visit and take part',
  orgLink:'Organiser sign in',org:'Organiser',pass:'Passcode',signin:'Sign in',postH:'Post an update',what:'What is happening?',whatTa:'The same update in Tamil (optional)',photoOpt:'Photo (optional)',post:'Post update',
  now:'Happening now',nowHint:'Everything before the chosen item is marked as finished.',item:'Programme item',setNow:'Set as happening now',relay:'Live relay',yt:'YouTube link',relayShow:'Show the relay to everyone',relaySave:'Save relay',
  addH:'Add photos to the gallery',photos:'Photos',day:'Day',d1:'Day 1, 9 January',d2:'Day 2, 10 January',cap:'Caption (optional)',add:'Add photos',remH:'Remove something',remHint:'While you are signed in, a Remove button appears under each update and photo.',signout:'Sign out',
  close:'Close',prev:'Previous',nextB:'Next',day1:'Day 1, Saturday 9 January',day2:'Day 2, Sunday 10 January',all:'All',f1:'Day 1',f2:'Day 2',
- days:'{n} days to go',tomorrow:'Begins tomorrow',today1:'Today is day 1',today2:'Today is day 2',over:'Radhe Krishna! See the photos in the gallery',
  stale:'Not able to refresh just now. Showing the last update received.',noload:'Not able to load yet. Check your internet connection; trying again shortly.',
  newUp:'New update: ',photoAdded:'photo added',justNow:'Just now',minAgo:'{n} min ago',remove:'Remove',sure:'Tap again to remove',removed:'Removed',
- relayOn:'The live relay is on',watch:'Watch the relay',relayOff:'The live relay will play here',relayWait:'It begins when the celebrations start. Keep this page open.',next:'Next: ',finished:'Finished',
+ relayOn:'The live relay is on',watch:'Watch the relay',next:'Next: ',finished:'Finished',
  noUp:'Updates will appear here as the event unfolds.',noProg:'The programme will be posted here soon.',noPhoto:'Photos will appear here during the event.',noVisit:'Venue and contact details will be posted here soon.',
  where:'Where',maps:'Open in Maps',niv:'Nivedhyam',nivText:'Offer a dish for the poojai or ashtapathi.',nivBtn:'Sign up to bring a dish',contact:'Contact',notes:'Good to know',photo:'Radha Kalyanam photo',open:'Open photo',of:'{a} of {b}',
  shareText:'33rd Sri Radha Kalyanam, Thiruvanaikoil, 9 and 10 January 2027. Watch the live relay, updates and photos here: ',
  eSheet:'Connect the Google Sheet first. The steps are in the README.',eNet:'Could not reach the sheet. Check your internet and try again.',eAny:'That did not work. Please try again.',ePass:'That passcode is not right.',eEmpty:'Write a line or choose a photo first.',eProg:'Add the programme to the sheet first.',eLink:'Paste the link first.',ePhoto:'This photo could not be read. Try a JPG or a screenshot of it: ',
  bSign:'Signing in...',bPost:'Posting...',bSave:'Saving...',bAdd:'Adding...',bAddN:'Adding {a} of {b}...',okSign:'Signed in',okDemo:'Preview: any passcode works here',okPost:'Update posted',okNow:'Now: ',okOn:'The relay is showing',okOff:'The relay is hidden',okPhotos:'Photos added: {n}',partPhotos:'Added {n}, then stopped. '},
-ta:{title:'ஸ்ரீ ராதா கல்யாணம்',when1:'33-ஆம் ஆண்டு, திருவானைக்கோவில்',when2:'ஜனவரி 9 & 10, 2027',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
- live:'நேரலை',programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',visit:'விவரங்கள்',share:'WhatsApp-இல் பகிர',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',visitH:'இடம் மற்றும் விவரங்கள்',
+ta:{title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',home:'முகப்பு',rk:'ராதா கல்யாணம்',uv:'உஞ்சவ்ருத்தி',nivPlan:'நைவேத்ய திட்டம்',rkLead:'33-ஆம் ஆண்டு. நேரலை இந்த செயலியின் முகப்புப் பக்கத்தில் ஒளிபரப்பாகும்.',noUv:'உஞ்சவ்ருத்தி விவரங்கள் விரைவில் இங்கே வெளியிடப்படும்.',when2:'ஜனவரி 9 & 10, 2027',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
+ programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',visit:'விவரங்கள்',share:'WhatsApp-இல் பகிர',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',visitH:'இடம் மற்றும் விவரங்கள்',
  orgLink:'ஒருங்கிணைப்பாளர் உள்நுழைவு',org:'ஒருங்கிணைப்பாளர்',pass:'கடவுச்சொல்',signin:'உள்நுழைக',postH:'செய்தி பதிவிட',what:'என்ன நடக்கிறது? (ஆங்கிலம்)',whatTa:'அதே செய்தி தமிழில் (விருப்பம்)',photoOpt:'படம் (விருப்பம்)',post:'பதிவிடுக',
  now:'இப்போது நடப்பது',nowHint:'தேர்ந்தெடுத்த நிகழ்ச்சிக்கு முந்தையவை நிறைவடைந்ததாகக் காட்டப்படும்.',item:'நிகழ்ச்சி',setNow:'இப்போது நடப்பதாகக் காட்டுக',relay:'நேரலை ஒளிபரப்பு',yt:'YouTube இணைப்பு',relayShow:'நேரலையை அனைவருக்கும் காட்டுக',relaySave:'சேமிக்க',
  addH:'படங்களைச் சேர்க்க',photos:'படங்கள்',day:'நாள்',d1:'முதல் நாள், ஜனவரி 9',d2:'இரண்டாம் நாள், ஜனவரி 10',cap:'படக்குறிப்பு (விருப்பம்)',add:'படங்களைச் சேர்க்க',remH:'நீக்க',remHint:'நீங்கள் உள்நுழைந்திருக்கும்போது ஒவ்வொரு செய்தி மற்றும் படத்தின் கீழும் "நீக்கு" பொத்தான் தோன்றும்.',signout:'வெளியேறுக',
@@ -297,7 +312,7 @@ ta:{title:'ஸ்ரீ ராதா கல்யாணம்',when1:'33-ஆம�
  days:'இன்னும் {n} நாட்கள்',tomorrow:'நாளை ஆரம்பம்',today1:'இன்று முதல் நாள்',today2:'இன்று இரண்டாம் நாள்',over:'ராதே கிருஷ்ணா! படங்களைக் காணுங்கள்',
  stale:'இப்போது புதுப்பிக்க இயலவில்லை. கடைசியாகக் கிடைத்த தகவல் காட்டப்படுகிறது.',noload:'தகவலைப் பெற இயலவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்; மீண்டும் முயற்சிக்கிறோம்.',
  newUp:'புதிய செய்தி: ',photoAdded:'படம் சேர்க்கப்பட்டது',justNow:'இப்போது',minAgo:'{n} நிமிடம் முன்பு',remove:'நீக்கு',sure:'நீக்க மீண்டும் தொடவும்',removed:'நீக்கப்பட்டது',
- relayOn:'நேரலை நடைபெறுகிறது',watch:'நேரலையைக் காண',relayOff:'நேரலை இங்கே ஒளிபரப்பாகும்',relayWait:'விழா தொடங்கியதும் நேரலை ஆரம்பமாகும். இந்தப் பக்கத்தைத் திறந்து வைத்திருங்கள்.',next:'அடுத்து: ',finished:'நிறைவடைந்தது',
+ relayOn:'நேரலை நடைபெறுகிறது',watch:'நேரலையைக் காண',next:'அடுத்து: ',finished:'நிறைவடைந்தது',
  noUp:'விழாவின் செய்திகள் இங்கே தோன்றும்.',noProg:'நிகழ்ச்சி நிரல் விரைவில் இங்கே வெளியிடப்படும்.',noPhoto:'விழாவின் படங்கள் இங்கே தோன்றும்.',noVisit:'இடம் மற்றும் தொடர்பு விவரங்கள் விரைவில் வெளியிடப்படும்.',
  where:'இடம்',maps:'வரைபடத்தில் காண',niv:'நைவேத்யம்',nivText:'பூஜை அல்லது அஷ்டபதிக்கு ஒரு பதார்த்தம் ஸமர்ப்பிக்கலாம்.',nivBtn:'பதார்த்தத்தைத் தேர்ந்தெடுக்க',contact:'தொடர்புக்கு',notes:'மேலும் விவரங்கள்',photo:'ராதா கல்யாணம் படம்',open:'படத்தைத் திறக்க',of:'{a} / {b}',
  shareText:'33-ஆம் ஆண்டு ஸ்ரீ ராதா கல்யாணம், திருவானைக்கோவில், ஜனவரி 9 & 10, 2027. நேரலை, செய்திகள் மற்றும் படங்களை இங்கே காணுங்கள்: ',
@@ -312,7 +327,7 @@ const pick=(o,k)=>lang==='ta'?(o[k+'Ta']||o[k]||''):(o[k]||o[k+'Ta']||''); // po
 function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
   document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
-  countdown();if(data)draw();}
+  if(data)draw();}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang,true);if($('ask').open)$('ask').close()});
 
 /* ---------- sikku kolam: one looping line drawn around a diamond of dots ---------- */
@@ -336,7 +351,8 @@ $('kolam').innerHTML=kolam(4,300);document.querySelector('.kolam-ask').innerHTML
 const tile=(bg,fg,r)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="${bg}"/><g fill="none" stroke="${fg}" stroke-width="3">${kolam(r,300)}</g></svg>`);
 const demoData=()=>{const ago=m=>new Date(Date.now()-m*6e4).toISOString();return{
   settings:{relayLink:'',relayOn:'no',venue:'Your venue name and address go here',venueTa:'இடத்தின் பெயரும் முகவரியும் இங்கே வரும்',mapLink:'https://maps.google.com/?q=Thiruvanaikoil',contact:'Contact name and number go here',signupLink:SIGNUP_LINK,notes:'Parking, prasadam timings and other notes go here',notesTa:'வாகன நிறுத்தம், ப்ரஸாத நேரம் போன்ற விவரங்கள் இங்கே வரும்'},
-  programme:[[1,'6:30 AM','Sample: Morning pooja','','done','மாதிரி: காலை பூஜை'],[1,'9:00 AM','Sample: Ashtapathi bhajanai','Name of the bhagavathar','now','மாதிரி: அஷ்டபதி பஜனை'],[1,'6:00 PM','Sample: Divyanamam','','','மாதிரி: திவ்யநாமம்'],[2,'7:00 AM','Sample: Unchavrithi','','','மாதிரி: உஞ்சவிருத்தி'],[2,'10:00 AM','Sample: Radha Kalyanam','','','மாதிரி: ராதா கல்யாணம்'],[2,'12:30 PM','Sample: Prasadam','','','மாதிரி: ப்ரஸாதம்']].map((r,i)=>({row:i+2,day:String(r[0]),time:r[1],title:r[2],note:r[3],status:r[4],titleTa:r[5]})),
+  programme:[[1,'6:30 AM','Sample: Morning pooja','','done','மாதிரி: காலை பூஜை'],[1,'9:00 AM','Sample: Ashtapathi bhajanai','Name of the bhagavathar','now','மாதிரி: அஷ்டபதி பஜனை'],[1,'6:00 PM','Sample: Divyanamam','','','மாதிரி: திவ்யநாமம்'],[2,'7:00 AM','Sample: Unchavruthi','','','மாதிரி: உஞ்சவ்ருத்தி'],[2,'10:00 AM','Sample: Radha Kalyanam','','','மாதிரி: ராதா கல்யாணம்'],[2,'12:30 PM','Sample: Prasadam','','','மாதிரி: ப்ரஸாதம்']].map((r,i)=>({row:i+2,day:String(r[0]),time:r[1],title:r[2],note:r[3],status:r[4],titleTa:r[5]})),
+  unchavruthi:[{date:'Sample date',time:'6:30 AM',place:'Sample: starting point and streets',placeTa:'மாதிரி: தொடங்கும் இடம், வீதிகள்',note:'',noteTa:''}],
   updates:[{id:'a',time:ago(4),text:'Sample update: the first ashtapathi has begun. Please join us in the main hall.',textTa:'மாதிரி: முதல் அஷ்டபதி தொடங்கியது. அனைவரும் வருக.',photo:''},{id:'b',time:ago(38),text:'Sample update: the kolam at the entrance is ready.',textTa:'மாதிரி: வாசலில் கோலம் தயார்.',photo:tile('#86102F','#fff',3)},{id:'c',time:ago(95),text:'Sample update: volunteers for nivedhyam, please assemble near the kitchen.',textTa:'மாதிரி: நைவேத்ய கைங்கர்யம் செய்பவர்கள் சமையலறை அருகே வரவும்.',photo:''}],
   gallery:[['#F5BE1B','#86102F',2,1],['#86102F','#FFF3C4',4,1],['#1C6B41','#FFF3C4',3,1],['#FFF3C4','#86102F',5,2],['#33101A','#F5BE1B',3,2],['#86102F','#F5BE1B',2,2]].map((g,i)=>({id:'g'+i,photo:tile(g[0],g[1],g[2]),caption:'Sample photo '+(i+1),day:String(g[3])}))
 };};
@@ -399,10 +415,9 @@ let relayKey=null;
 function drawRelay(){
   const s=data.settings,on=/^(yes|true|on)$/i.test(s.relayOn||''),link=safeUrl(s.relayLink),id=ytId(link),key=on+'|'+link+(on&&id?'':lang);
   if(key===relayKey)return;relayKey=key; // never rebuild a playing video
-  const p=$('player');p.replaceChildren();
+  const p=$('player');p.replaceChildren();p.hidden=!(on&&link);
   if(on&&id)p.append(el('iframe',{src:`https://www.youtube.com/embed/${id}?playsinline=1&rel=0`,title:'Radha Kalyanam live relay',allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:'',referrerpolicy:'strict-origin-when-cross-origin'}));
   else if(on&&link)p.append(el('div',{class:'off'},el('b',{},t('relayOn')),el('a',{class:'btn yellow',href:link,target:'_blank',rel:'noopener'},t('watch'))));
-  else p.append(el('div',{class:'off'},el('b',{},t('relayOff')),t('relayWait')));
 }
 function drawNow(){
   const i=data.programme.findIndex(p=>/^now$/i.test(p.status)),n=data.programme[i],nx=data.programme[i+1],box=$('now');
@@ -431,6 +446,12 @@ function drawGallery(){
   const list=data.gallery.filter(g=>dayFilter==='all'||g.day===dayFilter);
   $('grid').replaceChildren(...(list.length?list.map((g,i)=>el('div',{},el('button',{class:'pic','aria-label':t('open')+(g.caption?': '+g.caption:''),onclick:()=>openLb(list,i)},el('img',{src:src(g.photo,480),alt:g.caption||t('photo'),loading:'lazy'})),removeBtn('gallery',g.id))):[el('p',{class:'empty',style:'grid-column:1/-1'},t('noPhoto'))]));
 }
+function drawUv(){
+  const s=data.settings,text=pick(s,'unchavruthi'),list=data.unchavruthi||[];
+  $('uvbox').replaceChildren(...(text?[el('p',{class:'lead',style:'white-space:pre-line'},text)]:[]),
+    ...(list.length?[el('ul',{class:'uv'},...list.map(u=>el('li',{},el('b',{},[u.date,u.time].filter(Boolean).join(', ')),el('div',{},pick(u,'place')),pick(u,'note')?el('small',{},pick(u,'note')):'')))]:text?[]:[el('p',{class:'empty'},t('noUv'))]));
+  $('nivTile').href=safeUrl(s.signupLink)||SIGNUP_LINK;
+}
 function drawVisit(){
   const s={...data.settings,signupLink:data.settings.signupLink||SIGNUP_LINK},parts=[],add=(h,t,u,l)=>{u=safeUrl(u);if(t||u)parts.push(el('div',{},el('h3',{},h),t?el('p',{},t):null,u?el('a',{class:'btn main',href:u,target:'_blank',rel:'noopener'},l):null));};
   add(t('where'),pick(s,'venue'),s.mapLink,t('maps'));
@@ -445,21 +466,17 @@ function drawOrg(){
     sel.replaceChildren(...data.programme.map(p=>el('option',{value:p.row},`${t('day')} ${p.day}, ${p.time} ${pick(p,'title')}`)));if(cur)sel.value=cur.row;}
   const f=$('fRelay');if(!f.contains(document.activeElement)&&!f.dataset.dirty){f.link.value=data.settings.relayLink||'';f.on.checked=/^(yes|true|on)$/i.test(data.settings.relayOn||'');}
 }
-function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();drawVisit();drawOrg();}
+function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();drawVisit();drawUv();drawOrg();}
 
-function countdown(){
-  const ist=new Date(Date.now()+5.5*36e5),today=Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate()),n=Math.round((Date.UTC(2027,0,9)-today)/864e5);
-  $('count').textContent=n>1?t('days',{n}):t(n===1?'tomorrow':n===0?'today1':n===-1?'today2':'over');
-}
 
 /* ---------- moving around ---------- */
-const TABS=['live','programme','gallery','visit','organiser'];
+const TABS=['live','unchavruthi','programme','gallery','visit','organiser'];
 function go(t){if(!TABS.includes(t))t='live';TABS.forEach(x=>$(x).hidden=x!==t);
   document.querySelectorAll('#nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));}
-function openTab(t){try{history.replaceState(null,'','#'+t)}catch(e){}go(t);const y=document.querySelector('main').getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo(0,y);}
+function openTab(t){try{if(location.hash.slice(1)!==t)history.pushState(null,'','#'+t)}catch(e){}go(t);const y=document.querySelector('main').getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo(0,y);}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)openTab(b.dataset.tab)};
-document.querySelector('[data-go]').onclick=()=>openTab('organiser');
-addEventListener('hashchange',()=>go(location.hash.slice(1)));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go));
+addEventListener('popstate',()=>go(location.hash.slice(1))); // the phone's Back button returns to the icons
 $('more').onclick=()=>{shown+=15;drawFeed()};
 $('share').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(t('shareText')+location.href.split(/[?#]/)[0]),'_blank','noopener');
 
@@ -497,11 +514,11 @@ onForm('fPhotos','bAdd',async(f,b)=>{const files=[...f.photos.files];let n=0;
 $('logout').onclick=()=>{signedIn=false;code='';store.set('rk-code',null);draw()};
 
 /* ---------- start ---------- */
-$('demo').hidden=!DEMO;setLang(lang);if(mustAsk)$('ask').showModal();go(location.hash.slice(1));
+$('demo').hidden=!DEMO;$('nivTile').href=SIGNUP_LINK;setLang(lang);if(mustAsk)$('ask').showModal();go(location.hash.slice(1));
 load().then(()=>{if(code&&!DEMO)send({action:'check'}).then(()=>{signedIn=true;draw()}).catch(()=>{})});
 if(!DEMO&&!OFFLINE){(function tick(){setTimeout(async()=>{if(!document.hidden)await load();tick()},25000+Math.random()*10000)})();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});}
-setInterval(()=>{countdown();if(data)document.querySelectorAll('.feed time').forEach(n=>n.textContent=when(n.dateTime))},60000);
+setInterval(()=>{if(data)document.querySelectorAll('.feed time').forEach(n=>n.textContent=when(n.dateTime))},60000);
 </script>
 </body>
 </html>

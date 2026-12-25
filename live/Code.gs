@@ -6,10 +6,11 @@
 const TABS = {
   Settings: ['Key', 'Value'],
   Programme: ['Day', 'Time', 'Title', 'Note', 'Status', 'Title Tamil', 'Note Tamil'],
+  Unchavruthi: ['Date', 'Time', 'Place', 'Note', 'Place Tamil', 'Note Tamil'],
   Updates: ['Id', 'Time', 'Text', 'Photo', 'Text Tamil'],
   Gallery: ['Id', 'Time', 'Photo', 'Caption', 'Day']
 };
-const SETTINGS = ['relayLink', 'relayOn', 'venue', 'mapLink', 'contact', 'signupLink', 'notes', 'venueTa', 'notesTa'];
+const SETTINGS = ['relayLink', 'relayOn', 'venue', 'mapLink', 'contact', 'signupLink', 'notes', 'venueTa', 'notesTa', 'unchavruthi', 'unchavruthiTa'];
 const CACHE_KEY = 'public-data';
 
 function onOpen() {
@@ -129,6 +130,8 @@ function read_() {
   });
   return {
     ok: true, settings: settings, programme: programme,
+    unchavruthi: rows_('Unchavruthi').filter(function (r) { return r[0] || r[2] || r[4]; })
+      .map(function (r) { return { date: r[0], time: r[1], place: r[2], note: r[3], placeTa: r[4], noteTa: r[5] }; }),
     updates: rows_('Updates').filter(function (r) { return r[0]; }).slice(-60).reverse()
       .map(function (r) { return { id: r[0], time: r[1], text: r[2], photo: r[3], textTa: r[4] || '' }; }),
     gallery: rows_('Gallery').filter(function (r) { return r[0] && r[2]; }).slice(-300).reverse()

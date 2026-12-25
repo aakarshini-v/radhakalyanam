@@ -28,6 +28,7 @@ Use a personal Gmail account. Some office accounts block public sharing.
 
 ### C. Fill in the sheet
 - **Programme**: Day (1 or 2), Time, Title, Note. Leave Status empty; the app fills it. Add Title Tamil and Note Tamil for the Tamil version.
+- **Unchavruthi**: Date, Time, Place, Note, and the Tamil columns. For a general message, use unchavruthi and unchavruthiTa in Settings.
 - **Settings**: venue, mapLink, contact, signupLink (leave empty to use the current nivedhyam page), notes, and venueTa and notesTa for Tamil. Empty ones stay hidden.
 - If only one language is filled in, both versions show that one.
 
