@@ -1,0 +1,170 @@
+/**
+ * Radha Kalyanam Live: the Google Sheet side of the app.
+ * Paste this into Extensions > Apps Script of a new Google Sheet, then see README.md.
+ * The passcode is NOT stored in this file, so the file is safe to keep on GitHub.
+ */
+const TABS = {
+  Settings: ['Key', 'Value'],
+  Programme: ['Day', 'Time', 'Title', 'Note', 'Status'],
+  Updates: ['Id', 'Time', 'Text', 'Photo'],
+  Gallery: ['Id', 'Time', 'Photo', 'Caption', 'Day']
+};
+const SETTINGS = ['relayLink', 'relayOn', 'venue', 'mapLink', 'contact', 'signupLink', 'notes'];
+const CACHE_KEY = 'public-data';
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Radha Kalyanam')
+    .addItem('1. Set up this sheet', 'setup')
+    .addItem('2. Set organiser passcode', 'setPasscode')
+    .addToUi();
+}
+
+function setup() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  Object.keys(TABS).forEach(function (name) {
+    if (ss.getSheetByName(name)) return;
+    const s = ss.insertSheet(name);
+    s.getRange(1, 1, s.getMaxRows(), TABS[name].length).setNumberFormat('@'); // plain text, so times stay as typed
+    s.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold');
+    s.setFrozenRows(1);
+    if (name === 'Settings') {
+      s.getRange(2, 1, SETTINGS.length, 1).setValues(SETTINGS.map(function (k) { return [k]; }));
+    }
+  });
+  photoFolder_();
+  SpreadsheetApp.getUi().alert('The sheet is ready. Next, choose "2. Set organiser passcode" from the same menu.');
+}
+
+function setPasscode() {
+  const ui = SpreadsheetApp.getUi();
+  const r = ui.prompt('Organiser passcode', 'At least 8 characters. Share it only with people who should post updates.', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const code = r.getResponseText().trim();
+  if (code.length < 8) { ui.alert('Please use at least 8 characters.'); return; }
+  PropertiesService.getScriptProperties().setProperty('PASSCODE', code);
+  ui.alert('Passcode saved.');
+}
+
+/** Everyone: read the public content. */
+function doGet() {
+  try {
+    const cache = CacheService.getScriptCache();
+    const hit = cache.get(CACHE_KEY);
+    return text_(hit || remember_(JSON.stringify(read_())));
+  } catch (e) {
+    return text_(JSON.stringify({ ok: false, error: String(e.message || e) }));
+  }
+}
+
+/** Organisers: every change needs the passcode. */
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    const b = JSON.parse(e.postData.contents);
+    const code = PropertiesService.getScriptProperties().getProperty('PASSCODE');
+    if (!code) throw new Error('Set the organiser passcode from the sheet menu first.');
+    if (String(b.code || '') !== code) { Utilities.sleep(700); throw new Error('That passcode is not right.'); }
+    if (b.action !== 'check') {
+      const photo = b.image ? savePhoto_(b.image) : ''; // slow part, done before taking the lock
+      lock.waitLock(20000);
+      change_(b, photo);
+      SpreadsheetApp.flush();
+    }
+    return text_(remember_(JSON.stringify(read_())));
+  } catch (err) {
+    return text_(JSON.stringify({ ok: false, error: String(err.message || err) }));
+  } finally {
+    if (lock.hasLock()) lock.releaseLock();
+  }
+}
+
+function change_(b, photo) {
+  const now = new Date().toISOString();
+  if (b.action === 'update') {
+    if (!b.text && !photo) throw new Error('The update is empty.');
+    append_('Updates', [Utilities.getUuid(), now, String(b.text || '').slice(0, 600), photo]);
+  } else if (b.action === 'photo') {
+    if (!photo) throw new Error('No photo was received.');
+    append_('Gallery', [Utilities.getUuid(), now, photo, String(b.caption || '').slice(0, 140), b.day === '2' ? '2' : '1']);
+  } else if (b.action === 'relay') {
+    setting_('relayLink', String(b.link || ''));
+    setting_('relayOn', b.on ? 'yes' : 'no');
+  } else if (b.action === 'now') {
+    const s = tab_('Programme');
+    const n = s.getLastRow() - 1;
+    const i = Number(b.row) - 2;
+    if (!(i >= 0 && i < n) || s.getRange(i + 2, 3).getDisplayValue() !== b.title) {
+      throw new Error('The programme has just changed. Wait a few seconds and choose again.');
+    }
+    const status = [];
+    for (let k = 0; k < n; k++) status.push([k < i ? 'done' : k === i ? 'now' : '']);
+    s.getRange(2, 5, n, 1).setValues(status);
+  } else if (b.action === 'remove') {
+    const name = { updates: 'Updates', gallery: 'Gallery' }[b.kind];
+    if (!name) throw new Error('Unknown item.');
+    const s = tab_(name);
+    const rows = s.getDataRange().getDisplayValues();
+    for (let r = rows.length - 1; r > 0; r--) {
+      if (rows[r][0] === b.id) { s.deleteRow(r + 1); return; } // the photo itself stays in your Drive folder
+    }
+  } else {
+    throw new Error('Unknown action.');
+  }
+}
+
+function read_() {
+  const settings = {};
+  rows_('Settings').forEach(function (r) { if (SETTINGS.indexOf(r[0]) >= 0) settings[r[0]] = r[1]; });
+  const programme = [];
+  rows_('Programme').forEach(function (r, i) {
+    if (r[2]) programme.push({ row: i + 2, day: r[0].replace(/\D/g, '') || '1', time: r[1], title: r[2], note: r[3], status: r[4] });
+  });
+  return {
+    ok: true, settings: settings, programme: programme,
+    updates: rows_('Updates').filter(function (r) { return r[0]; }).slice(-60).reverse()
+      .map(function (r) { return { id: r[0], time: r[1], text: r[2], photo: r[3] }; }),
+    gallery: rows_('Gallery').filter(function (r) { return r[0] && r[2]; }).slice(-300).reverse()
+      .map(function (r) { return { id: r[0], photo: r[2], caption: r[3], day: r[4] }; })
+  };
+}
+
+function remember_(json) {
+  try { CacheService.getScriptCache().put(CACHE_KEY, json, 15); } catch (e) { /* too big to cache: still works, only slower */ }
+  return json;
+}
+function text_(json) { return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON); }
+function tab_(name) {
+  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  if (!s) throw new Error('Run "1. Set up this sheet" from the sheet menu first.');
+  return s;
+}
+function rows_(name) { return tab_(name).getDataRange().getDisplayValues().slice(1); }
+function append_(name, row) {
+  const s = tab_(name);
+  const at = s.getLastRow() + 1;
+  if (at > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), 100);
+  const safe = row.map(function (v) { return /^[=+]/.test(v) ? ' ' + v : v; }); // never let text become a formula
+  s.getRange(at, 1, 1, row.length).setNumberFormat('@').setValues([safe]);
+}
+function setting_(key, value) {
+  const s = tab_('Settings');
+  const keys = s.getDataRange().getDisplayValues().map(function (r) { return r[0]; });
+  const i = keys.indexOf(key);
+  s.getRange(i < 0 ? s.getLastRow() + 1 : i + 1, 1, 1, 2).setNumberFormat('@').setValues([[key, value]]);
+}
+function photoFolder_() {
+  const p = PropertiesService.getScriptProperties();
+  const id = p.getProperty('FOLDER');
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) { /* make a new one */ } }
+  const f = DriveApp.createFolder('Radha Kalyanam photos');
+  p.setProperty('FOLDER', f.getId());
+  return f;
+}
+function savePhoto_(dataUrl) {
+  const m = String(dataUrl).match(/^data:image\/jpeg;base64,(.+)$/);
+  if (!m) throw new Error('That photo format is not supported.');
+  const name = 'rk-' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd-HHmmss') + '.jpg';
+  const file = photoFolder_().createFile(Utilities.newBlob(Utilities.base64Decode(m[1]), 'image/jpeg', name));
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return file.getId();
+}
