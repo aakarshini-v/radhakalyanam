@@ -53,7 +53,7 @@ const SIGNUP_LINK = "https://aakarshini-v.github.io/radha-kalyanam-nivedhyam/";
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);padding-bottom:env(safe-area-inset-bottom)}
 h1,h2,h3,p{margin:0}
 h2{font:700 25px/1.25 var(--display);color:var(--red);text-wrap:balance}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -98,11 +98,25 @@ h1{font:700 clamp(38px,10.5vw,68px)/1.02 var(--display);margin:2px 0 12px;max-wi
 .kolam circle,.kolam-ask circle{fill:currentColor}
 @media(prefers-reduced-motion:no-preference){header .kolam path{animation:draw 1.8s ease-out both}@keyframes draw{from{stroke-dashoffset:1}}}
 
-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav .wrap{display:flex;padding:0 4px}
-nav button{flex:1 1 auto;background:none;border:0;border-top:4px solid transparent;min-height:56px;padding:0 4px 4px;color:var(--quiet);font-weight:600;font-size:15px}
-html[lang=ta] nav button{font-size:13px}
-nav button[aria-current=page]{color:var(--red);border-top-color:var(--red)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:0 auto}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:148px;padding:16px 8px 14px;background:var(--beige);border:1px solid var(--line);border-radius:14px;color:var(--red);font:700 20px/1.3 var(--display);text-align:center}
+.tile svg{width:84px;height:76px}
+html[lang=ta] .tile{font-size:18px}
+.tile:active{background:var(--beige-deep)}
+
+/* activities: who is doing what */
+.actNote{color:var(--quiet);margin-bottom:16px;max-width:620px}
+.act{background:var(--beige);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;max-width:620px}
+.act h3{margin:0;font:700 20px/1.35 var(--display);color:var(--red);overflow-wrap:anywhere}
+.act .meta{color:var(--quiet);font-size:15.5px}
+.act ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.act li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 14px;font-weight:600;overflow-wrap:anywhere}
+.act .btn{margin-top:14px}
+.act .none{margin-top:8px}
+.act form{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.act label{flex:1 1 100%;font-weight:600}
+.act input{display:block;width:100%;min-height:48px;margin-top:4px;border:1.5px solid #B99A69;border-radius:8px;background:#fff;padding:8px 12px;font-weight:400}
+.act form .btn{margin:0}
 .gap{margin-top:30px}
 .slip{max-width:620px;margin-bottom:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .boxlink{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:620px;min-height:62px;margin-bottom:16px;border:0;border-radius:10px;background:var(--red);color:#fff;font:700 19px/1.35 var(--display);padding:11px 16px;text-align:left}
@@ -132,8 +146,9 @@ body.inner h1{font-size:19px;line-height:1.3;margin:9px 0;max-width:calc(100% - 
 .book li.got b{color:var(--quiet);font-weight:400;text-decoration:line-through}
 
 /* the nivedhyam planner, shown whole inside the app */
+body.niv #toHome{margin-left:18px}
 body.niv main.wrap{padding:0;max-width:none}
-#nivedhyam iframe{display:block;width:100%;height:calc(100dvh - 131px - env(safe-area-inset-bottom));min-height:420px;border:0;background:var(--beige)}
+#nivedhyam iframe{display:block;width:100%;height:calc(100dvh - 112px);min-height:420px;border:0;background:var(--beige)}
 
 main.wrap{padding-top:22px;padding-bottom:36px}
 section>h2,#slipPage h2{margin-bottom:12px}
@@ -204,7 +219,7 @@ section>h2,#slipPage h2{margin-bottom:12px}
 .lb .imgbox{min-height:0}
 .lb iframe,.lb video{width:100%;height:100%;border:0;background:#000}
 
-.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;width:max-content;max-width:calc(100vw - 32px)}
+.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;width:max-content;max-width:calc(100vw - 32px)}
 .stale{color:var(--quiet);font-size:15px;margin-bottom:10px}
 
 @media(min-width:820px){
@@ -212,6 +227,7 @@ section>h2,#slipPage h2{margin-bottom:12px}
   h1{max-width:none}.when{max-width:none}
   .kolam{right:165px;width:200px;height:200px;opacity:.85}
   main.wrap{padding-top:30px}
+  .tiles{grid-template-columns:repeat(3,1fr);gap:18px}
   .days{display:grid;grid-template-columns:1fr 1fr;gap:34px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 }
@@ -241,16 +257,24 @@ section>h2,#slipPage h2{margin-bottom:12px}
   <p class="when" data-t="place"></p>
 </div></header>
 
-<nav aria-label="Main"><div class="wrap" id="nav">
-  <button data-tab="updates" data-t="tUpdates"></button>
-  <button data-tab="live" data-t="tLive"></button>
-  <button data-tab="gallery" data-t="gallery"></button>
-  <button data-tab="accounts" data-t="accounts"></button>
-  <button data-tab="nivedhyam" data-t="niv"></button>
-</div></nav>
-
 <main class="wrap">
   <p class="stale" id="stale" role="status" hidden></p>
+  <button class="back" id="toHome" hidden></button>
+
+  <section id="home" hidden><div class="tiles" id="nav">
+    <button class="tile" data-tab="updates"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M16 38h16l36-20v52L32 52H16z" fill="#A3182B"/><path d="M16 38h16v14H16z" fill="#7F1020"/><path d="M26 52h12l5 24H32z" fill="#C9962B"/><path d="M76 32c5 7 5 17 0 24M83 25c9 11 9 27 0 38" fill="none" stroke="#F0B93A" stroke-width="5" stroke-linecap="round"/></svg><span data-t="tUpdates"></span></button>
+    <button class="tile" data-tab="live"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="10" y="20" width="76" height="50" rx="7" fill="#33101A"/><rect x="16" y="26" width="64" height="38" rx="3" fill="#A3182B"/><path d="M41 34v22l19-11z" fill="#fff"/><path d="M34 80h28M48 70v10" stroke="#33101A" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="18" r="7" fill="#F0B93A"/></svg><span data-t="tLive"></span></button>
+    <button class="tile" data-tab="gallery"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="22" y="14" width="62" height="50" rx="5" fill="#E9D8BD" stroke="#C9962B" stroke-width="3"/><rect x="12" y="28" width="66" height="54" rx="5" fill="#fff" stroke="#A3182B" stroke-width="4"/><path d="M17 77l18-23 12 14 9-9 17 18z" fill="#2F7A3B"/><circle cx="60" cy="43" r="7" fill="#F0B93A"/></svg><span data-t="gallery"></span></button>
+    <button class="tile" data-tab="nivedhyam"><svg viewBox="0 0 180 110" aria-hidden="true"><path d="M6 58C24 20 78 8 122 14c26 4 44 20 52 42-10 24-32 40-62 43C68 104 22 94 6 58z" fill="#1C6B41"/><path d="M6 58c50-5 110-6 168-2" stroke="#8CC29D" stroke-width="3" fill="none"/><path d="M40 57l10-31M66 55l8-37M94 54l5-40M122 54l2-39M148 55l-4-31M40 58l12 30M66 58l9 39M94 57l5 42M122 57l2 40M148 57l-5 31" stroke="#2F8557" stroke-width="2"/><path d="M58 80c2-20 14-30 27-30s25 10 27 30c-14 6-40 6-54 0z" fill="#fff"/><g fill="#DCCB98"><circle cx="85" cy="56" r="1.600"/><circle cx="77" cy="62" r="1.600"/><circle cx="92" cy="63" r="1.600"/><circle cx="84" cy="67" r="1.600"/><circle cx="71" cy="72" r="1.600"/><circle cx="97" cy="73" r="1.600"/><circle cx="85" cy="77" r="1.600"/></g><g fill="#F5BE1B" stroke="#D9952F" stroke-width="2"><circle cx="126" cy="74" r="9"/><circle cx="143" cy="72" r="9"/><circle cx="134" cy="60" r="9"/></g><g fill="none" stroke="#B8741A" stroke-width="6"><circle cx="40" cy="70" r="7"/><circle cx="50" cy="41" r="7"/></g><ellipse cx="78" cy="32" rx="11" ry="7" fill="#86102F"/><ellipse cx="106" cy="31" rx="11" ry="7" fill="#E9B75E"/><ellipse cx="134" cy="34" rx="10" ry="7" fill="#fff"/></svg><span data-t="niv"></span></button>
+    <button class="tile" data-tab="activities"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="24" cy="40" r="10" fill="#C9962B"/><path d="M8 78c0-16 6-24 16-24s16 8 16 24z" fill="#C9962B"/><circle cx="72" cy="40" r="10" fill="#2F7A3B"/><path d="M56 78c0-16 6-24 16-24s16 8 16 24z" fill="#2F7A3B"/><circle cx="48" cy="30" r="13" fill="#A3182B"/><path d="M26 82c0-22 8-33 22-33s22 11 22 33z" fill="#A3182B"/><path d="M38 65l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="acts"></span></button>
+    <button class="tile" data-tab="accounts"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M20 12h50a6 6 0 016 6v66H26a8 8 0 01-8-8V16z" fill="#A3182B"/><path d="M26 72h50v12H26a6 6 0 010-12z" fill="#F6ECDC"/><path d="M35 28h26M35 37h26M57 28c0 12-10 13-20 13l18 18M35 28c14 0 14 17 0 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span data-t="accounts"></span></button>
+  </div></section>
+
+  <section id="activities" hidden>
+    <h2 data-t="acts"></h2>
+    <p class="actNote" data-t="actNote"></p>
+    <div id="actList"></div>
+  </section>
 
   <section id="updates" hidden>
     <div id="uvbox"></div>
@@ -315,7 +339,7 @@ let data=null,shown=15,ready=DEMO,folder=null,photos=[],lbi=0;
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
 en:{yr:'33rd',title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip:'{d} Unchavruthi Samarpanam',sAll:'Total collections',sNote:'Note',sCount:'Count',sAmt:'Amount',sCoins:'Coins',sCash:'Cash total',sTotal:'Total',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
- programme:'Programme',gallery:'Gallery',fUv:'{d} Unchavruthi',fRk:'Radha Kalyanam',fP:'{n} photos',fP1:'1 photo',fV:'{n} videos',fV1:'1 video',fSoon:'Photos will be added soon.',latest:'Latest updates',older:'Show older updates',
+ home:'Home',acts:'Activities',actNote:'Choose an activity and add your name. Everyone can see who is doing what.',actSoon:'The list of activities will be added soon.',actNone:'No one yet',actJoin:'I will do this',actName:'Your name',actAdd:'Add my name',actCancel:'Cancel',actFull:'Full',actNeed:'{n} of {m} people',actCount:'{n} people',actShort:'Please write your full name.',actDone:'Thank you! Your name has been added.',actErrfull:'This activity is already full. Please choose another one.',actErralready:'This name is already on the list for this activity.',actErrgone:'The list has changed. Please look again.',actErr:'Your name could not be added. Check the internet connection and try again.',bWait:'Adding...',programme:'Programme',gallery:'Gallery',fUv:'{d} Unchavruthi',fRk:'Radha Kalyanam',fP:'{n} photos',fP1:'1 photo',fV:'{n} videos',fV1:'1 video',fSoon:'Photos will be added soon.',latest:'Latest updates',older:'Show older updates',
  noSaman:'The unchavruthi saman list will be uploaded soon.',accLater:'These accounts will be uploaded later.',samanLeft:'{n} of {m} ready',
  now:'Happening now',relay:'Live relay',
  video:'Radha Kalyanam video',day:'Day',
@@ -329,7 +353,7 @@ en:{yr:'33rd',title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyan
  
  },
 ta:{yr:'33-ஆம் ஆண்டு',title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip:'{d} உஞ்சவ்ருத்தி ஸமர்ப்பணம்',sAll:'மொத்த வசூல்',sNote:'நோட்டு',sCount:'எண்ணிக்கை',sAmt:'தொகை',sCoins:'நாணயங்கள்',sCash:'ரொக்கம் மொத்தம்',sTotal:'மொத்தம்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
- programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',fUv:'{d} உஞ்சவ்ருத்தி',fRk:'ராதா கல்யாணம்',fP:'{n} படங்கள்',fP1:'1 படம்',fV:'{n} வீடியோக்கள்',fV1:'1 வீடியோ',fSoon:'படங்கள் விரைவில் சேர்க்கப்படும்.',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
+ home:'முகப்பு',acts:'பொறுப்புகள்',actNote:'ஒரு பொறுப்பைத் தேர்ந்தெடுத்து உங்கள் பெயரைச் சேர்க்கவும். யார் எதைச் செய்கிறார்கள் என்பதை அனைவரும் காணலாம்.',actSoon:'பொறுப்புகளின் பட்டியல் விரைவில் சேர்க்கப்படும்.',actNone:'இன்னும் யாரும் இல்லை',actJoin:'நான் செய்கிறேன்',actName:'உங்கள் பெயர்',actAdd:'பெயரைச் சேர்க்க',actCancel:'வேண்டாம்',actFull:'நிறைவடைந்தது',actNeed:'{m} பேரில் {n} பேர்',actCount:'{n} பேர்',actShort:'உங்கள் முழுப் பெயரை எழுதவும்.',actDone:'நன்றி! உங்கள் பெயர் சேர்க்கப்பட்டது.',actErrfull:'இந்தப் பொறுப்பு நிறைவடைந்துவிட்டது. வேறொன்றைத் தேர்ந்தெடுக்கவும்.',actErralready:'இந்தப் பெயர் ஏற்கனவே இந்தப் பொறுப்பில் உள்ளது.',actErrgone:'பட்டியல் மாறியுள்ளது. மீண்டும் பாருங்கள்.',actErr:'பெயரைச் சேர்க்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',bWait:'சேர்க்கிறது...',programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',fUv:'{d} உஞ்சவ்ருத்தி',fRk:'ராதா கல்யாணம்',fP:'{n} படங்கள்',fP1:'1 படம்',fV:'{n} வீடியோக்கள்',fV1:'1 வீடியோ',fSoon:'படங்கள் விரைவில் சேர்க்கப்படும்.',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
  noSaman:'உஞ்சவ்ருத்தி சாமான்கள் பட்டியல் விரைவில் பதிவேற்றப்படும்.',accLater:'இந்தக் கணக்குகள் பின்னர் பதிவேற்றப்படும்.',samanLeft:'{m}-இல் {n} தயார்',
  now:'இப்போது நடப்பது',relay:'நேரலை ஒளிபரப்பு',
  video:'ராதா கல்யாணம் வீடியோ',day:'நாள்',
@@ -349,10 +373,10 @@ let lang=TEXT[asked]?asked:store.get('rk_lang'); // same key as the nivedhyam si
 const mustAsk=!TEXT[lang];if(mustAsk)lang='ta';
 const t=(k,v)=>{let s=TEXT[lang][k]||TEXT.en[k]||k;for(const x in v||{})s=s.replace('{'+x+'}',v[x]);return s};
 const pick=(o,k)=>lang==='ta'?(o[k+'Ta']||o[k]||''):(o[k]||o[k+'Ta']||''); // posted content: use the other language if one is missing
-function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;$('back').textContent='‹ '+t('accounts');$('backG').textContent='‹ '+t('gallery');drawSlips();
+function setLang(l,save){lang=l;if(save)store.set('rk_lang',l);document.documentElement.lang=l;$('toHome').textContent='‹ '+t('home');$('back').textContent='‹ '+t('accounts');$('backG').textContent='‹ '+t('gallery');drawSlips();
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
   document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
-  if(data)draw();syncNiv();}
+  joining=null;$('actList').replaceChildren();if(data)draw();syncNiv();}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang,true);if($('ask').open)$('ask').close()});
 
 /* ---------- sikku kolam: one looping line drawn around a diamond of dots ---------- */
@@ -378,13 +402,14 @@ const demoData=()=>{const ago=m=>new Date(Date.now()-m*6e4).toISOString();return
   settings:{relayLink:'',relayOn:'no',},
   programme:[[1,'6:30 AM','Sample: Morning pooja','','done','மாதிரி: காலை பூஜை'],[1,'9:00 AM','Sample: Ashtapathi bhajanai','Name of the bhagavathar','now','மாதிரி: அஷ்டபதி பஜனை'],[1,'6:00 PM','Sample: Divyanamam','','','மாதிரி: திவ்யநாமம்'],[2,'7:00 AM','Sample: Unchavruthi','','','மாதிரி: உஞ்சவ்ருத்தி'],[2,'10:00 AM','Sample: Radha Kalyanam','','','மாதிரி: ராதா கல்யாணம்'],[2,'12:30 PM','Sample: Prasadam','','','மாதிரி: ப்ரஸாதம்']].map((r,i)=>({row:i+2,day:String(r[0]),time:r[1],title:r[2],note:r[3],status:r[4],titleTa:r[5]})),
   unchavruthi:[{date:'Sample date',time:'6:30 AM',place:'Sample: starting point and streets',placeTa:'மாதிரி: தொடங்கும் இடம், வீதிகள்',note:'',noteTa:''}],
+  activities:[{id:2,title:'Sample: flower garlands',titleTa:'',when:'9 Jan, 6 AM',need:3,names:['Name one','Name two']},{id:3,title:'Sample: serving food',titleTa:'',when:'10 Jan, 12 PM',need:1,names:['Name three']},{id:4,title:'Sample: cleaning',titleTa:'',when:'',need:0,names:[]}],
   saman:[{item:'Sample: rice',qty:'5 kg',done:true},{item:'Sample: sombu',qty:'2',done:false}],accountsLink:'',
   updates:[{id:'a',time:ago(4),text:'Sample update: the first ashtapathi has begun. Please join us in the main hall.',textTa:'மாதிரி: முதல் அஷ்டபதி தொடங்கியது. அனைவரும் வருக.',photo:''},{id:'b',time:ago(38),text:'Sample update: the kolam at the entrance is ready.',textTa:'மாதிரி: வாசலில் கோலம் தயார்.',photo:tile('#A3182B','#fff',3)},{id:'c',time:ago(95),text:'Sample update: volunteers for nivedhyam, please assemble near the kitchen.',textTa:'மாதிரி: நைவேத்ய கைங்கர்யம் செய்பவர்கள் சமையலறை அருகே வரவும்.',photo:''}],
   gallery:[['#F6ECDC','#A3182B',2],['#A3182B','#F6ECDC',4],['#7F1020','#FFFFFF',3],['#FFFFFF','#A3182B',5],['#E9D8BD','#7F1020',3],['#A3182B','#FFFFFF',2]].map((g,i)=>({id:'g'+i,photo:tile(g[0],g[1],g[2]),caption:'Sample photo '+(i+1)}))
 };};
 let demo=DEMO?demoData():null;
 /* ---------- talking to the sheet ---------- */
-const EMPTY={settings:{},programme:[],unchavruthi:[],saman:[],updates:[],gallery:[]};
+const EMPTY={settings:{},activities:[],programme:[],unchavruthi:[],saman:[],updates:[],gallery:[]};
 async function load(){
   try{
     let d;
@@ -487,6 +512,35 @@ function drawSlips(){
   if(slip)drawSlip();
 }
 /* ---------- unchavruthi saman ---------- */
+/* ---------- activities: anyone can add their name, and everyone sees the names ---------- */
+let joining=null; // the activity whose form is open; the list is not redrawn under someone who is typing
+async function join_(a,name){
+  if(DEMO){demo.activities.find(x=>x.id===a.id).names.push(name);return JSON.parse(JSON.stringify(demo));}
+  let j;
+  try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'volunteer',id:a.id,activity:a.title||a.titleTa,name})});j=await r.json();}
+  catch(e){throw new Error(t('actErr'));}
+  if(!j.ok)throw new Error(['full','already','gone'].includes(j.error)?t('actErr'+j.error):t('actErr'));
+  return j;
+}
+function actForm(a){
+  const input=el('input',{name:'person',maxlength:'60',autocomplete:'name',required:'',value:store.get('rk_name')||''}),ok=el('button',{class:'btn main'},t('actAdd'));
+  const f=el('form',{},el('label',{},t('actName'),input),ok,el('button',{type:'button',class:'btn',onclick:()=>{joining=null;drawActs()}},t('actCancel')));
+  f.onsubmit=async e=>{e.preventDefault();const name=input.value.replace(/[,\s]+/g,' ').trim();
+    if(name.length<2){toast(t('actShort'));return;}
+    ok.disabled=true;ok.textContent=t('bWait');
+    try{const d=await join_(a,name);store.set('rk_name',name);joining=null;apply(d);drawActs();toast(t('actDone'));}
+    catch(x){toast(x.message);ok.disabled=false;ok.textContent=t('actAdd');}};
+  return f;
+}
+function drawActs(){
+  if(joining!=null&&$('actList').querySelector('form'))return;
+  const list=data&&data.activities||[];
+  $('actList').replaceChildren(...(list.length?list.map(a=>{const n=a.names.length,full=a.need>0&&n>=a.need;
+    return el('div',{class:'act'},el('h3',{},lang==='ta'?a.titleTa||a.title:a.title||a.titleTa),
+      el('p',{class:'meta'},[a.when,a.need>0?t('actNeed',{n,m:a.need}):n?t('actCount',{n}):''].filter(Boolean).join(' \u00b7 ')),
+      n?el('ul',{},...a.names.map(x=>el('li',{},x))):el('p',{class:'none meta'},t('actNone')),
+      joining===a.id?actForm(a):full?el('button',{class:'btn',disabled:''},t('actFull')):el('button',{class:'btn main',onclick:()=>{joining=a.id;$('actList').replaceChildren();drawActs();const i=$('actList').querySelector('input');if(i)i.focus()}},t('actJoin')));}):[el('p',{class:'empty'},t('actSoon'))]));
+}
 function drawSaman(){
   const rows=data.saman||[];
   $('saman').replaceChildren(...(rows.length?[el('p',{class:'dates'},t('samanLeft',{n:rows.filter(r=>r.done).length,m:rows.length})),
@@ -500,20 +554,20 @@ function syncNiv(){ // same website address, so the chosen language can be passe
     else if(d.documentElement.lang!==lang)d.querySelector('[data-act=lang]').click();}catch(e){}
 }
 function openNiv(){if(!document.querySelector('#nivedhyam iframe'))$('nivedhyam').append(el('iframe',{src:SIGNUP_LINK,title:'Nivedhyam',onload:syncNiv}));}
-function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();drawUv();drawSaman();}
+function draw(){drawRelay();drawNow();drawFeed();drawProgramme();drawGallery();drawUv();drawSaman();drawActs();}
 
 
 /* ---------- moving around ---------- */
-const PAGES=['updates','live','gallery','accounts','nivedhyam','samarpanam','folder'];
+const PAGES=['home','activities','updates','live','gallery','accounts','nivedhyam','samarpanam','folder'];
 let slip=null;
 function go(p){folder=FOLDERS.find(x=>p==='gallery-'+x.id)||null;if(folder){p='folder';if(data)drawFolder();}else if(p==='folder')p='gallery';
-  slip=SLIPS.find(x=>p==='samarpanam-'+x.date.replace('/','-'));p=slip?'samarpanam':p==='samarpanam'?'accounts':p;if(slip)drawSlip();if(!PAGES.includes(p))p='updates';PAGES.forEach(x=>$(x).hidden=x!==p);
-  document.body.classList.toggle('inner',p!=='updates');document.body.classList.toggle('niv',p==='nivedhyam');
-  document.querySelectorAll('#nav button').forEach(b=>b.dataset.tab===(p==='samarpanam'?'accounts':p==='folder'?'gallery':p)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  slip=SLIPS.find(x=>p==='samarpanam-'+x.date.replace('/','-'));p=slip?'samarpanam':p==='samarpanam'?'accounts':p;if(slip)drawSlip();if(!PAGES.includes(p))p='home';PAGES.forEach(x=>$(x).hidden=x!==p);
+  document.body.classList.toggle('inner',p!=='home');document.body.classList.toggle('niv',p==='nivedhyam');
+  $('toHome').hidden=['home','samarpanam','folder'].includes(p);
   if(p==='nivedhyam')openNiv();}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;open_(b.dataset.tab)};
 function open_(p){try{if(location.hash.slice(1)!==p)history.pushState(null,'','#'+p)}catch(x){}go(p);scrollTo(0,0);}
-$('back').onclick=()=>open_('accounts');$('backG').onclick=()=>open_('gallery');
+$('toHome').onclick=()=>open_('home');$('back').onclick=()=>open_('accounts');$('backG').onclick=()=>open_('gallery');
 addEventListener('popstate',()=>go(location.hash.slice(1)));
 $('more').onclick=()=>{shown+=15;drawFeed()};
 
@@ -543,7 +597,8 @@ setInterval(()=>{if(data)document.querySelectorAll('.feed time').forEach(n=>n.te
    Never while someone is filling in the form or watching the relay. */
 (function(){
   var loaded=Date.parse(document.lastModified),url=location.href.split('#')[0];
-  function busy(){try{var f=document.querySelector('#nivedhyam iframe');
+  function busy(){try{if(document.querySelector('#actList form'))return true;
+    var f=document.querySelector('#nivedhyam iframe');
     if(!document.getElementById('live').hidden&&document.querySelector('#player iframe'))return true;
     if(!document.getElementById('nivedhyam').hidden&&f)return !f.contentDocument.querySelector('#home.on,#lang.on');
     return document.getElementById('lightbox').open||document.getElementById('ask').open}catch(e){return false}}
