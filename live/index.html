@@ -127,8 +127,13 @@ html[lang=ta] .tile{font-size:15px}
 .act .meta{color:var(--quiet);font-size:15.5px}
 .act ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .act li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 14px;font-weight:600;overflow-wrap:anywhere}
-.act .btn{margin-top:14px}
-.act .none{margin-top:8px}
+.act{position:relative}
+.actTap{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.actTap::before{content:"";position:absolute;inset:0;border-radius:12px}
+.act.open .actTap::before{display:none}
+.actTap::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.act.open .actTap::after{transform:rotate(-135deg);margin-top:4px}
+.act.open{border-color:var(--red)}
 .act form{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .act label{flex:1 1 100%;font-weight:600}
 .act input{display:block;width:100%;min-height:48px;margin-top:4px;border:1.5px solid #B99A69;border-radius:8px;background:#fff;padding:8px 12px;font-weight:400}
@@ -354,7 +359,7 @@ let data=null,shown=15,ready=DEMO,folder=null,photos=[],lbi=0;
 /* ---------- the two languages: change any wording here ---------- */
 const TEXT={
 en:{yr:'33rd',title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyanam accounts',uv:'Unchavruthi accounts',tLive:'Live',tUpdates:'Updates',slip:'{d} Unchavruthi Samarpanam',sAll:'Total collections',sNote:'Note',sCount:'Count',sAmt:'Amount',sCoins:'Coins',sCash:'Cash total',sTotal:'Total',samanH:'Unchavruthi saman',noRelay:'The live relay will play here.',accounts:'Accounts',demo:'Preview with sample content. Nothing here is the real programme.',
- home:'Home',acts:'Activities',actNote:'Choose an activity and add your name. Everyone can see who is doing what.',actWait:'You will be able to add your name here soon.',actSoon:'The list of activities will be added soon.',actNone:'No one yet',actJoin:'I will do this',actName:'Your name',actAdd:'Add my name',actCancel:'Cancel',actFull:'Full',actNeed:'{n} of {m} people',actCount:'{n} people',actShort:'Please write your full name.',actDone:'Thank you! Your name has been added.',actErrfull:'This activity is already full. Please choose another one.',actErralready:'This name is already on the list for this activity.',actErrgone:'The list has changed. Please look again.',actErr:'Your name could not be added. Check the internet connection and try again.',bWait:'Adding...',programme:'Programme',gallery:'Gallery',fUv:'{d} Unchavruthi',fRk:'Radha Kalyanam',fP:'{n} photos',fP1:'1 photo',fV:'{n} videos',fV1:'1 video',fSoon:'Photos will be added soon.',latest:'Latest updates',older:'Show older updates',
+ home:'Home',acts:'Activities',actNote:'Tap an activity and put your name under it. Everyone can see the names.',actWait:'You will be able to add your name here soon.',actSoon:'The list of activities will be added soon.',actNone:'No one yet',actJoin:'I will do this',actName:'Your name',actAdd:'Add my name',actCancel:'Cancel',actFull:'Full',actNeed:'{n} of {m} people',actCount:'{n} people',actShort:'Please write your full name.',actDone:'Thank you! Your name has been added.',actErrfull:'This activity is already full. Please choose another one.',actErralready:'This name is already on the list for this activity.',actErrgone:'The list has changed. Please look again.',actErr:'Your name could not be added. Check the internet connection and try again.',bWait:'Adding...',programme:'Programme',gallery:'Gallery',fUv:'{d} Unchavruthi',fRk:'Radha Kalyanam',fP:'{n} photos',fP1:'1 photo',fV:'{n} videos',fV1:'1 video',fSoon:'Photos will be added soon.',latest:'Latest updates',older:'Show older updates',
  noSaman:'The unchavruthi saman list will be uploaded soon.',accLater:'These accounts will be uploaded later.',samanLeft:'{n} of {m} ready',
  now:'Happening now',relay:'Live relay',
  video:'Radha Kalyanam video',day:'Day',
@@ -368,7 +373,7 @@ en:{yr:'33rd',title:'Sri Radha Kalyanam',place:'Thiruvanaikoil',rk:'Radha Kalyan
  
  },
 ta:{yr:'33-ஆம் ஆண்டு',title:'ஸ்ரீ ராதா கல்யாணம்',place:'திருவானைக்கோவில்',rk:'ராதா கல்யாணம் கணக்கு',uv:'உஞ்சவ்ருத்தி கணக்கு',tLive:'நேரலை',tUpdates:'செய்திகள்',slip:'{d} உஞ்சவ்ருத்தி ஸமர்ப்பணம்',sAll:'மொத்த வசூல்',sNote:'நோட்டு',sCount:'எண்ணிக்கை',sAmt:'தொகை',sCoins:'நாணயங்கள்',sCash:'ரொக்கம் மொத்தம்',sTotal:'மொத்தம்',samanH:'உஞ்சவ்ருத்தி சாமான்',noRelay:'நேரலை இங்கே ஒளிபரப்பாகும்.',accounts:'கணக்கு',demo:'இது மாதிரி மட்டுமே. உண்மையான நிகழ்ச்சி நிரல் அல்ல.',
- home:'முகப்பு',acts:'பொறுப்புகள்',actNote:'ஒரு பொறுப்பைத் தேர்ந்தெடுத்து உங்கள் பெயரைச் சேர்க்கவும். யார் எதைச் செய்கிறார்கள் என்பதை அனைவரும் காணலாம்.',actWait:'உங்கள் பெயரை விரைவில் இங்கே சேர்க்கலாம்.',actSoon:'பொறுப்புகளின் பட்டியல் விரைவில் சேர்க்கப்படும்.',actNone:'இன்னும் யாரும் இல்லை',actJoin:'நான் செய்கிறேன்',actName:'உங்கள் பெயர்',actAdd:'பெயரைச் சேர்க்க',actCancel:'வேண்டாம்',actFull:'நிறைவடைந்தது',actNeed:'{m} பேரில் {n} பேர்',actCount:'{n} பேர்',actShort:'உங்கள் முழுப் பெயரை எழுதவும்.',actDone:'நன்றி! உங்கள் பெயர் சேர்க்கப்பட்டது.',actErrfull:'இந்தப் பொறுப்பு நிறைவடைந்துவிட்டது. வேறொன்றைத் தேர்ந்தெடுக்கவும்.',actErralready:'இந்தப் பெயர் ஏற்கனவே இந்தப் பொறுப்பில் உள்ளது.',actErrgone:'பட்டியல் மாறியுள்ளது. மீண்டும் பாருங்கள்.',actErr:'பெயரைச் சேர்க்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',bWait:'சேர்க்கிறது...',programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',fUv:'{d} உஞ்சவ்ருத்தி',fRk:'ராதா கல்யாணம்',fP:'{n} படங்கள்',fP1:'1 படம்',fV:'{n} வீடியோக்கள்',fV1:'1 வீடியோ',fSoon:'படங்கள் விரைவில் சேர்க்கப்படும்.',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
+ home:'முகப்பு',acts:'பொறுப்புகள்',actNote:'ஒரு பொறுப்பைத் தொட்டு, அதன் கீழ் உங்கள் பெயரைச் சேர்க்கவும். பெயர்களை அனைவரும் காணலாம்.',actWait:'உங்கள் பெயரை விரைவில் இங்கே சேர்க்கலாம்.',actSoon:'பொறுப்புகளின் பட்டியல் விரைவில் சேர்க்கப்படும்.',actNone:'இன்னும் யாரும் இல்லை',actJoin:'நான் செய்கிறேன்',actName:'உங்கள் பெயர்',actAdd:'பெயரைச் சேர்க்க',actCancel:'வேண்டாம்',actFull:'நிறைவடைந்தது',actNeed:'{m} பேரில் {n} பேர்',actCount:'{n} பேர்',actShort:'உங்கள் முழுப் பெயரை எழுதவும்.',actDone:'நன்றி! உங்கள் பெயர் சேர்க்கப்பட்டது.',actErrfull:'இந்தப் பொறுப்பு நிறைவடைந்துவிட்டது. வேறொன்றைத் தேர்ந்தெடுக்கவும்.',actErralready:'இந்தப் பெயர் ஏற்கனவே இந்தப் பொறுப்பில் உள்ளது.',actErrgone:'பட்டியல் மாறியுள்ளது. மீண்டும் பாருங்கள்.',actErr:'பெயரைச் சேர்க்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',bWait:'சேர்க்கிறது...',programme:'நிகழ்ச்சிகள்',gallery:'படங்கள்',fUv:'{d} உஞ்சவ்ருத்தி',fRk:'ராதா கல்யாணம்',fP:'{n} படங்கள்',fP1:'1 படம்',fV:'{n} வீடியோக்கள்',fV1:'1 வீடியோ',fSoon:'படங்கள் விரைவில் சேர்க்கப்படும்.',latest:'அண்மைச் செய்திகள்',older:'முந்தைய செய்திகள்',
  noSaman:'உஞ்சவ்ருத்தி சாமான்கள் பட்டியல் விரைவில் பதிவேற்றப்படும்.',accLater:'இந்தக் கணக்குகள் பின்னர் பதிவேற்றப்படும்.',samanLeft:'{m}-இல் {n} தயார்',
  now:'இப்போது நடப்பது',relay:'நேரலை ஒளிபரப்பு',
  video:'ராதா கல்யாணம் வீடியோ',day:'நாள்',
@@ -539,7 +544,7 @@ async function join_(a,name){
 }
 function actForm(a){
   const input=el('input',{name:'person',maxlength:'60',autocomplete:'name',required:'',value:store.get('rk_name')||''}),ok=el('button',{class:'btn main'},t('actAdd'));
-  const f=el('form',{},el('label',{},t('actName'),input),ok,el('button',{type:'button',class:'btn',onclick:()=>{joining=null;drawActs()}},t('actCancel')));
+  const f=el('form',{},el('label',{},t('actName'),input),ok);
   f.onsubmit=async e=>{e.preventDefault();const name=input.value.replace(/[,\s]+/g,' ').trim();
     if(name.length<2){toast(t('actShort'));return;}
     ok.disabled=true;ok.textContent=t('bWait');
@@ -552,10 +557,14 @@ function drawActs(){
   const list=data?data.activities&&(DEMO||data.app)?data.activities:ACTS:[],soon=list===ACTS;
   $('actNote').textContent=t(soon?'actWait':'actNote');
   $('actList').replaceChildren(...(list.length?list.map(a=>{const n=a.names.length,full=a.need>0&&n>=a.need;
-    return el('div',{class:'act'},el('h3',{},lang==='ta'?a.titleTa||a.title:a.title||a.titleTa),
-      el('p',{class:'meta'},[a.when,a.need>0?t('actNeed',{n,m:a.need}):n?(n===1&&lang==='en'?'1 person':t('actCount',{n})):''].filter(Boolean).join(' \u00b7 ')),
-      soon?null:n?el('ul',{},...a.names.map(x=>el('li',{},x))):el('p',{class:'none meta'},t('actNone')),
-      soon?null:joining===a.id?actForm(a):full?el('button',{class:'btn',disabled:''},t('actFull')):el('button',{class:'btn main',onclick:()=>{joining=a.id;$('actList').replaceChildren();drawActs();const i=$('actList').querySelector('input');if(i)i.focus()}},t('actJoin')));}):[el('p',{class:'empty'},t('actSoon'))]));
+const open=joining===a.id,name=lang==='ta'?a.titleTa||a.title:a.title||a.titleTa;
+    // the whole box is the button: tap it to open the name box under it, tap the title again to close
+    const tap=()=>{joining=open?null:a.id;$('actList').replaceChildren();drawActs();const i=$('actList').querySelector('input');if(i)i.focus()};
+    const meta=[a.when,full?t('actFull'):a.need>0?t('actNeed',{n,m:a.need}):''].filter(Boolean).join(' \u00b7 ');
+    return el('div',{class:'act'+(open?' open':'')},el('h3',{},soon||full?name:el('button',{class:'actTap','aria-expanded':String(open),onclick:tap},name)),
+      meta?el('p',{class:'meta'},meta):null,
+      n?el('ul',{},...a.names.map(x=>el('li',{},x))):null,
+      open&&!full?actForm(a):null);}):[el('p',{class:'empty'},t('actSoon'))]));
 }
 function drawSaman(){
   const rows=data.saman||[];
