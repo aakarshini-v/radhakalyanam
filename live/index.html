@@ -553,7 +553,7 @@ function drawActs(){
   $('actNote').textContent=t(soon?'actWait':'actNote');
   $('actList').replaceChildren(...(list.length?list.map(a=>{const n=a.names.length,full=a.need>0&&n>=a.need;
     return el('div',{class:'act'},el('h3',{},lang==='ta'?a.titleTa||a.title:a.title||a.titleTa),
-      el('p',{class:'meta'},[a.when,a.need>0?t('actNeed',{n,m:a.need}):n?t('actCount',{n}):''].filter(Boolean).join(' \u00b7 ')),
+      el('p',{class:'meta'},[a.when,a.need>0?t('actNeed',{n,m:a.need}):n?(n===1&&lang==='en'?'1 person':t('actCount',{n})):''].filter(Boolean).join(' \u00b7 ')),
       soon?null:n?el('ul',{},...a.names.map(x=>el('li',{},x))):el('p',{class:'none meta'},t('actNone')),
       soon?null:joining===a.id?actForm(a):full?el('button',{class:'btn',disabled:''},t('actFull')):el('button',{class:'btn main',onclick:()=>{joining=a.id;$('actList').replaceChildren();drawActs();const i=$('actList').querySelector('input');if(i)i.focus()}},t('actJoin')));}):[el('p',{class:'empty'},t('actSoon'))]));
 }
