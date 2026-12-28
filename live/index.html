@@ -602,7 +602,9 @@ $('lightbox').ontouchend=e=>{if(tx===null||photos.length<2)return;const d=e.chan
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)}
 
 /* ---------- start ---------- */
-$('demo').hidden=!DEMO;setLang(lang);if(mustAsk){const ask=()=>$('ask').showModal();if($('splash')&&!$('splash').classList.contains('out'))addEventListener('splashend',ask,{once:true});else ask();}go(location.hash.slice(1));
+$('demo').hidden=!DEMO;setLang(lang);if(mustAsk){const ask=()=>$('ask').showModal();if($('splash')&&!$('splash').classList.contains('out'))addEventListener('splashend',ask,{once:true});else ask();}// Opening the app always starts on the home page. Only when it refreshes itself does it stay on the same page.
+{let keep=false;try{keep=sessionStorage.getItem('rk_keep')==='1';sessionStorage.removeItem('rk_keep')}catch(e){}
+  if(!keep&&location.hash)history.replaceState(null,'',location.pathname+location.search);go(location.hash.slice(1));}
 load();
 if(!DEMO){(function tick(){setTimeout(async()=>{if(!document.hidden)await load();tick()},25000+Math.random()*10000)})();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});}
@@ -624,11 +626,14 @@ setInterval(()=>{if(data)document.querySelectorAll('.feed time').forEach(n=>n.te
       var now=Date.parse(r.headers.get('last-modified'));
       if(!r.ok||!(now>loaded+1000)||sessionStorage.getItem('rk_v_app')===String(now))return;
       sessionStorage.setItem('rk_v_app',String(now)); // only one refresh for each new version
-      return fetch(url,{cache:'reload'}).then(function(){if(!busy())location.reload()});
+      return fetch(url,{cache:'reload'}).then(function(){if(!busy()){sessionStorage.setItem('rk_keep','1');location.reload()}});
     }).catch(function(){});
   }
   check();setInterval(check,120000);
   document.addEventListener('visibilitychange',check);
+  var left=0;document.addEventListener('visibilitychange',function(){ // coming back after half an hour counts as opening it again
+    if(document.hidden){left=Date.now();return}
+    if(left&&Date.now()-left>18e5&&location.hash&&!busy())open_('home');});
   addEventListener('pageshow',function(e){if(e.persisted)check()});
 })();
 </script>
